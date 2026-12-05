@@ -55,12 +55,17 @@ body{padding-top:46px}
 #plus{font-size:22px;padding:4px 16px;line-height:1.2}
 body[data-p=p]{--bg:#ffd43b}
 .wt{margin:8px 0}.wt .row{gap:6px}.wt input[type=range]{flex:1}.det ul{margin:4px 0 8px;padding-left:18px}
+.hero{font-size:34px;margin:4px 2px 4px}.sec{color:var(--ac);font-size:19px;margin:16px 2px 8px}
+#fclr{background:#c92a2a;color:#fff;font-weight:700;flex-shrink:0}
+.plan{display:block;width:100%;text-align:left;margin-bottom:8px;border:2px solid transparent}.plan small{display:block}.plan.on{border-color:var(--ac)}
+.off{opacity:.4;pointer-events:none}
 </style></head><body>
 
 <section id="v-timer">
  <div id="setup">
-  <h2>Training</h2>
-  <div class="card">
+  <h1 class="hero">Leg los!</h1>
+  <h3 class="sec">Wähle deine Trainingsart</h3>
+  <div class="card" id="c1">
    <div class="row"><b>Übung</b><b id="workv"></b></div>
    <input type="range" id="work" min="0" max="120" step="10">
    <div class="row" style="margin-top:10px"><b>Pause</b><b id="restv"></b></div>
@@ -71,7 +76,10 @@ body[data-p=p]{--bg:#ffd43b}
    <div class="seg"><button id="m-seq" data-act="mode" data-m="seq">Sequenz</button><button id="m-block" data-act="mode" data-m="block">Block</button></div>
    <small id="mdesc"></small>
   </div>
-  <div class="card"><b>Übungen auswählen</b><div id="flt" class="chips"></div><div id="exsel"></div></div>
+  <h3 class="sec">Wähle deine Übungen</h3>
+  <div class="card" id="c2"><div class="row" style="align-items:flex-start"><div id="flt" class="chips" style="flex:1;margin-top:0"></div><button class="s" id="fclr" data-act="fltAll">Filter löschen</button></div><div id="exsel"></div></div>
+  <h3 class="sec">Wähle einen Trainingsplan</h3>
+  <div class="card" id="plans"></div>
   <p class="mu" id="est" style="text-align:center"></p>
   <button class="p big" data-act="start">Start</button>
   <p><small id="bkhint"></small></p>
@@ -108,7 +116,8 @@ body[data-p=p]{--bg:#ffd43b}
   <label class="f" for="eeq">Ausstattung</label><select id="eeq"><option>Eigengewicht</option><option>Kurzhantel</option><option>Kabelzug</option><option>Sonstiges</option></select>
   <label class="f" for="ehow">Ausführung und Worauf achten (eine Zeile pro Stichpunkt, wichtigste zuerst)</label><textarea id="ehow" rows="4"></textarea>
   <label class="f" for="emis">Häufige Fehler (eine Zeile pro Stichpunkt)</label><textarea id="emis" rows="3"></textarea>
-  <div class="row" style="margin-top:10px"><button class="p" data-act="saveEx" style="flex:1">Speichern</button><button data-act="cancelEx">Neu</button></div>
+  <div class="row" style="margin-top:10px"><button class="p" data-act="saveEx" style="flex:1">Speichern</button><button data-act="cancelEx">Neu</button><button data-act="ai" id="aibtn">KI</button></div>
+  <label class="f" for="akey">KI-Schlüssel (Anthropic API, optional, bleibt nur auf diesem Gerät)</label><input type="password" id="akey" placeholder="sk-ant-..." autocomplete="off">
  </div>
  <div class="card" id="exlist"></div>
 </section>
@@ -125,7 +134,7 @@ body[data-p=p]{--bg:#ffd43b}
 </section>
 
 <nav>
- <button data-tab="timer" class="on">Timer</button><button data-tab="routines">Pläne</button>
+ <button data-tab="timer" class="on">Start</button><button data-tab="routines">Pläne</button>
  <button data-tab="ex">Übungen</button><button data-tab="log">Historie</button>
 </nav>
 <button id="back" data-act="back" hidden>‹ Zurück</button>
@@ -210,6 +219,11 @@ const ui={
  cur:"timer",hist:[],pl:null,flt:new Set(),
  paint(){const p=Eng.ph[Eng.i];if(Eng.run&&ui.cur==="timer"&&p)document.body.dataset.p=p.t;else delete document.body.dataset.p},
  mg(e){return(e.muscles||"").split(",").map(s=>s.trim()).filter(Boolean)},
+ plans(){const d=Store.d,c=d.cfg;if(c.plan&&!d.routines.some(r=>r.id===c.plan))c.plan=null;
+  const sel=c.plan&&d.routines.find(r=>r.id===c.plan),cnt=r=>r.exIds.filter(id=>d.ex.some(e=>e.id===id)).length;
+  $("#plans").innerHTML=d.routines.length?d.routines.map(r=>`<button class="plan ${r.id===c.plan?"on":""}" data-act="pickPlan" data-id="${r.id}"><b>${esc(r.name)}</b><small>${cnt(r)} Übungen · ${r.rounds} Runden · ${r.work}s / ${r.rest}s · ${r.mode==="block"?"Block":"Sequenz"}</small></button>`).join("")+(sel?"<small>Plan aktiv: Trainingsart und Übungen oben werden ignoriert. Tippe den Plan erneut an, um ihn abzuwählen.</small>":""):'<p class="mu">Noch keine Pläne. Lege sie im Tab „Pläne“ mit + an.</p>';
+  $("#c1").classList.toggle("off",!!sel);$("#c2").classList.toggle("off",!!sel);
+  if(sel){const k=cnt(sel)*sel.rounds;$("#est").textContent=`${sel.name}: ${cnt(sel)} Übungen · ${sel.rounds} Runden · ca. ${fmt(k*eff(sel.work)+Math.max(0,k-1)*eff(sel.rest))} min`}},
  kg:v=>String(v).replace(".",",")+" kg",
  last(id){const L=Store.d.log.filter(l=>l.wt&&l.wt[id]).sort((a,b)=>b.ts-a.ts)[0];return L?{v:L.wt[id],ts:L.ts}:null},
  wcur(id){const w=(Store.d.cfg.w||{})[id];if(w!=null)return w;const l=ui.last(id);return l?l.v:0},
@@ -254,8 +268,9 @@ const ui={
   $("#loglist").innerHTML=L.length?L.map(l=>`<div class="it"><div class="row"><div><b>${esc(l.name)}</b> ${l.done?"✓":"<small>(abgebrochen)</small>"}<br><small>${new Date(l.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${fmt(l.secs)} min · ${l.rounds} Runden · ${l.work}s/${l.rest}s</small><br><small>${esc(l.ex.join(", "))}</small></div><button class="s" data-act="delLog" data-id="${l.id}" data-t="Löschen">Löschen</button></div></div>`).join(""):'<p class="mu">Noch keine Einträge.</p>'}};
 
 /* ===== Aktionen ===== */
-function begin(name){const d=Store.d,c=d.cfg,ex=d.ex.filter(e=>c.sel.includes(e.id));
- if(!ex.length){toast("Wähle mindestens eine Übung.");return}Snd.init();Eng.start(ex,c,name)}
+function begin(name){const d=Store.d,c=d.cfg,r=c.plan&&d.routines.find(x=>x.id===c.plan),
+ s=r?{work:r.work,rest:r.rest,rounds:r.rounds,mode:r.mode||"seq"}:c,ex=d.ex.filter(e=>(r?r.exIds:c.sel).includes(e.id));
+ if(!ex.length){toast(r?"Dieser Plan enthält keine vorhandenen Übungen.":"Wähle mindestens eine Übung.");return}Snd.init();Eng.start(ex,s,r?r.name:name)}
 const armed=(b,fn)=>{if(b.dataset.a){fn();return}b.dataset.a=1;b.textContent="Sicher?";setTimeout(()=>{delete b.dataset.a;b.textContent=b.dataset.t},3000)};
 const A={
  start:()=>begin("Freies Training"),pause:()=>Eng.pause(),skip:()=>Eng.skip(),reset:()=>Eng.finish(false),
@@ -270,8 +285,7 @@ const A={
  info(b){const d=b.closest(".xi").querySelector(".det");d.hidden=!d.hidden},editFromTimer(b){ui.tab("ex");A.editEx(b)},
  saveRoutine(){const n=$("#rname").value.trim(),c=Store.d.cfg;if(!n||!c.sel.length){toast("Name und Übungen im Timer wählen.");return}
   Store.d.routines.push({id:uid(),name:n,exIds:c.sel.slice(),rounds:c.rounds,work:c.work,rest:c.rest,mode:c.mode||"seq"});Store.save();$("#rname").value="";ui.routines()},
- runRoutine(b){const r=Store.d.routines.find(x=>x.id===b.dataset.id);if(!r)return;
-  Object.assign(Store.d.cfg,{mode:r.mode||"seq",work:r.work,rest:r.rest,rounds:r.rounds,sel:r.exIds.filter(id=>Store.d.ex.some(e=>e.id===id))});Store.save();ui.tab("timer");begin(r.name)},
+ runRoutine(b){const r=Store.d.routines.find(x=>x.id===b.dataset.id);if(!r)return;Store.d.cfg.plan=r.id;Store.save();ui.tab("timer");begin()},
  delRoutine(b){armed(b,()=>{Store.d.routines=Store.d.routines.filter(x=>x.id!==b.dataset.id);Store.save();ui.routines()})},
  saveEx(){const n=$("#ename").value.trim();if(!n){toast("Bitte einen Namen eingeben.");return}
   const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),id=$("#eid").value,o={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value)};
@@ -309,5 +323,28 @@ $("#rf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.
  ui.setup=function(){s.call(ui);const d=Store.d,n=bkDays();$("#bkhint").textContent=(d.log.length||d.routines.length)&&(n===null||n>=14)?"Tipp: Sicherung f\u00e4llig (Historie \u2192 Daten sichern).":""}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+{const l0=ui.lbl;ui.lbl=function(){l0.call(ui);ui.plans()}}
+Object.assign(A,{
+ pickPlan(b){const c=Store.d.cfg;c.plan=c.plan===b.dataset.id?null:b.dataset.id;Store.save();ui.lbl()},
+ async ai(){const k=$("#akey").value.trim(),n=$("#ename").value.trim();
+  if(!n){toast("Bitte zuerst einen Namen eingeben.");return}
+  if(!k){toast("Bitte unten den KI-Schlüssel eintragen.");return}
+  const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),
+   cur={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value)},
+   ex=Store.d.ex.find(e=>e.how&&e.how.length&&e.mistakes&&e.mistakes.length),b=$("#aibtn");
+  b.disabled=true;b.textContent="KI ...";
+  try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1000,messages:[{role:"user",content:`Du bist Fitness-Coach. Vervollständige diese Übung. Vorhandene Angaben: ${JSON.stringify(cur)}. Fülle nur leere Felder (muscles: kommagetrennte Muskelgruppen; equip: eins aus Eigengewicht, Kurzhantel, Kabelzug, Sonstiges; notes: ein kurzer Tipp; how: 5 kurze Stichpunkte zu Ausführung und Worauf achten, wichtigste zuerst; mistakes: 3 häufige Fehler). Vorhandene Einträge nicht ändern. Stil und Länge wie im Beispiel${ex?": "+JSON.stringify({how:ex.how,mistakes:ex.mistakes}):""}. Antworte nur mit JSON {"muscles":"","equip":"","notes":"","how":[],"mistakes":[]} auf Deutsch.`}]})});
+   const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
+   const t=j.content.map(x=>x.text||"").join(""),o=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+   if(!cur.muscles&&o.muscles)$("#emus").value=o.muscles;
+   if(!cur.notes&&o.notes)$("#enot").value=o.notes;
+   if(cur.equip==="Eigengewicht"&&["Eigengewicht","Kurzhantel","Kabelzug","Sonstiges"].includes(o.equip))$("#eeq").value=o.equip;
+   if(!cur.how.length&&o.how)$("#ehow").value=o.how.join("\n");
+   if(!cur.mistakes.length&&o.mistakes)$("#emis").value=o.mistakes.join("\n");
+   toast("KI hat leere Felder ergänzt. Bitte prüfen und speichern.")}catch(e){toast("KI-Fehler: "+String(e.message||e).slice(0,80))}
+  b.disabled=false;b.textContent="KI"}});
+try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
+$("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
 Store.load();ui.sync();
 </script></body></html>
