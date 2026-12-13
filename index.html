@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.5">
+<meta name="app-version" content="1.6">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -115,6 +115,8 @@ nav{padding-left:calc(6px + env(safe-area-inset-left,0px));padding-right:calc(6p
 #upd{left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px))}
 .esb{padding-left:calc(16px + env(safe-area-inset-left,0px));padding-right:calc(16px + env(safe-area-inset-right,0px))}
 input[switch]{width:auto;height:auto}.chk.sw{flex-direction:row-reverse}.chk.sw label{flex:1}
+html{background:var(--card)}
+nav{padding-bottom:max(8px,calc(env(safe-area-inset-bottom,0px) - 14px));box-shadow:0 100px 0 var(--card)}
 </style></head><body>
 
 <main id="main">
@@ -232,7 +234,8 @@ input[switch]{width:auto;height:auto}.chk.sw{flex-direction:row-reverse}.chk.sw 
   <label class="f" for="cmem">Notizen des Coaches (aus deinem Feedback, du kannst sie ändern)</label><textarea id="cmem" rows="5" placeholder="z. B. 2026-12-13 Plank: Schulterschmerz links, vermeiden"></textarea>
   <button style="margin-top:10px;width:100%" data-act="clearChat" data-t="Chatverlauf löschen">Chatverlauf löschen</button>
  </div>
- <p class="mu" id="verp" style="text-align:center;font-size:12px;margin:18px 0 8px"></p>
+ <p class="mu" id="verp" style="text-align:center;font-size:12px;margin:18px 0 2px"></p>
+ <p class="mu" id="diag" style="text-align:center;font-size:11px;margin:0 0 8px"></p>
 </section>
 
 <section id="v-backup" hidden>
@@ -271,6 +274,7 @@ input[switch]{width:auto;height:auto}.chk.sw{flex-direction:row-reverse}.chk.sw 
  <button data-tab="timer" class="on">Start</button><button data-tab="routines">Pläne</button>
  <button data-tab="ex">Übungen</button><button data-tab="ai">AI Coach</button><button data-tab="settings">Settings</button>
 </nav>
+<div id="probe" style="position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)"></div>
 <div id="upd" hidden><span>Neue Version verfügbar</span><button class="s p" data-act="reload">Neu laden</button></div>
 <div id="rs" hidden><div class="esb"><b>Unterbrochenes Training gefunden</b><div id="rsx" class="mu"></div>
  <button class="p big" data-act="resumeRun">Fortsetzen</button><button class="big" data-act="dropRun">Verwerfen</button></div></div>
@@ -294,7 +298,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.5";
+const APP_VER="1.6";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
@@ -447,7 +451,7 @@ const ui={
   $("#plans").innerHTML=d.routines.length?d.routines.map(r=>`<button class="plan ${r.id===c.plan?"on":""}" data-act="pickPlan" data-id="${r.id}"><b>${esc(r.name)}</b><small>${cnt(r)} Übungen · ${r.rounds} Runden · ${r.work}s / ${r.rest}s · ${r.mode==="block"?"Block":"Sequenz"}</small></button>`).join("")+(sel?"<small>Plan aktiv: Trainingsart und Übungen oben werden ignoriert. Tippe den Plan erneut an, um ihn abzuwählen.</small>":""):'<p class="mu">Noch keine Pläne. Lege sie im Tab „Pläne“ mit + an.</p>';
   $("#c1").classList.toggle("off",!!sel);$("#c2").classList.toggle("off",!!sel);
   if(sel){const k=cnt(sel)*sel.rounds;$("#est").textContent=`${sel.name}: ${cnt(sel)} Übungen · ${sel.rounds} Runden · ca. ${fmt(k*eff(sel.work)+Math.max(0,k-1)*eff(sel.rest))} min`}},
- settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#equip").value=localStorage.getItem("hiit.equip")||"";$("#uname").value=localStorage.getItem("hiit.name")||"";$("#wgoal").value=localStorage.getItem("hiit.goal")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER},
+ settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#equip").value=localStorage.getItem("hiit.equip")||"";$("#uname").value=localStorage.getItem("hiit.name")||"";$("#wgoal").value=localStorage.getItem("hiit.goal")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag()},
  msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>"),tt=m.ts?`<div style="font-size:11px;opacity:.65;margin-top:4px">${new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</div>`:"";if(m.r==="u")return`<div class="msg u">${t}${tt}</div>`;
   let h=`<div class="msg c">${t}`;
   if(m.plan){const p=m.plan,b=p.mode==="block";h+=`<div class="plc"><b>${esc(p.name)}</b><br><small>${p.ids.length} Übungen · ${p.rounds} ${b?"Sätze":"Runden"} · ${p.work} Sek. / ${p.rest} Sek. Pause · ${b?"Block":"Sequenz"} · ca. ${Math.round(p.total/60)} min</small><ol>${p.ids.map(id=>{const e=Store.d.ex.find(x=>x.id===id);return`<li>${esc(e?e.name:"?")}</li>`}).join("")}</ol>${p.note?`<small>${esc(p.note)}</small><br>`:""}<div class="row" style="justify-content:flex-start;gap:8px;margin-top:8px"><button class="s p" data-act="goStart">Zum Startbildschirm</button><button class="s" data-act="savePlanAI" data-i="${i}">Als Plan speichern</button></div></div>`}
@@ -566,6 +570,7 @@ const ui={
   if(c>=500)return"Google ist gerade überlastet. Versuche es in einer Minute erneut.";
   if(e.name==="TypeError"||/failed to fetch|network/i.test(m))return"Keine Verbindung zu Google. Prüfe dein Netz.";
   return"Fehler: "+m.slice(0,160)},
+ diag(){try{const c=getComputedStyle($("#probe"));$("#diag").textContent="Anzeige "+innerWidth+"×"+innerHeight+" · Bildschirm "+screen.width+"×"+screen.height+" · Rand oben/unten "+c.paddingTop+"/"+c.paddingBottom+" · Home-App: "+(navigator.standalone?"ja":"nein")}catch(e){}},
  hw(e){return!!(e&&e.equip&&e.equip!=="Eigengewicht")},
  swvis(){$("#swrow").hidden=$("#eeq").value==="Eigengewicht";$("#swv").textContent=ui.kg(+$("#esw").value)},
  setOrder(ids){if(ui.po)ui.po.ids=ids;else Store.d.cfg.sel=ids;Store.save();ui.order()},
