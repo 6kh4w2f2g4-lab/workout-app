@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.4">
+<meta name="app-version" content="1.5">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -19,7 +19,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,"Helvetica Neue",sans-serif;padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+body::before{content:"";position:fixed;inset:0 0 auto;height:calc(env(safe-area-inset-top,0px) + 46px);background:var(--bg);z-index:10}
 h2{font-size:20px;margin:6px 0 10px}small,.mu{color:var(--mu)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
 label.f{display:block;font-size:14px;color:var(--mu);margin:10px 0 4px}
@@ -53,7 +53,7 @@ body[data-p] #run button{background:rgba(255,255,255,.65)}
 #tips{text-align:left;font-size:15px;margin:10px 0}#tips ul{margin:4px 0 8px;padding-left:20px}#tips small{display:block}
 #end,body[data-p] #run #end{background:#7a0000;color:#fff;font-weight:800}
 body{padding-top:46px}
-#back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:10px;z-index:11;padding:6px 14px;font-size:14px}
+#back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);left:10px;z-index:11;padding:7px 14px;font-size:14px}
 #plus{font-size:22px;padding:4px 16px;line-height:1.2}
 body[data-p=p]{--bg:#ffd43b}
 .wt{margin:8px 0}.wt .row{gap:6px}.wt input[type=range]{flex:1}.det ul{margin:4px 0 8px;padding-left:18px}
@@ -77,7 +77,10 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 #cur{font-size:19px;font-weight:600;margin:6px 0 8px}#meta,#cur{color:var(--mu)}body[data-p] #run #meta,body[data-p] #run #cur{color:rgba(0,0,0,.55)}#ib{margin:6px 0}
 .vol{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0}.vol button{padding:8px 18px;font-size:20px}#vi{font-size:15px;min-width:52px;text-align:center}
 html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none;user-select:none}
-.tight{justify-content:flex-start;gap:8px}.tight>b:first-child{min-width:310px}.numi{width:46px;padding:4px 2px;font-size:16px}
+.tight{justify-content:flex-start;gap:8px}.tight{flex-wrap:nowrap}.tight>b:first-child{min-width:70px;flex-shrink:0}
+.tight>b.mu{order:1;flex:1;min-width:0;font-size:12px;font-weight:600}
+.tight>.numi{order:2;width:138px;height:42px;padding:6px 8px;font-size:18px;flex-shrink:0}
+.tight>span{order:3;white-space:nowrap;flex-shrink:0}.numi{width:46px;padding:4px 2px;font-size:16px}
 #aib{background:#000;color:#fff;font-weight:700;padding:10px 16px;display:inline-flex;align-items:center;gap:8px}#aib img{width:20px;height:20px}
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%;line-height:1.45}.msg.u{background:var(--ac);color:#fff;margin-left:auto}.msg.c{background:var(--card);border:1px solid var(--bd)}
 .plc{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg)}.plc ol{margin:6px 0;padding-left:20px}
@@ -291,7 +294,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.4";
+const APP_VER="1.5";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
@@ -779,7 +782,7 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
  document.addEventListener("touchend",e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);sx=null;
   if(dx>70&&dy<60&&ui.hist.length&&$("#es").hidden&&$("#rs").hidden)A.back()},{passive:true})}
 document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();ui.send()}});
-if(window.visualViewport){const vv=visualViewport,b=document.body,f=()=>{b.style.top=vv.offsetTop+"px";b.style.bottom="auto";b.style.height=vv.height+"px"};vv.addEventListener("resize",f);vv.addEventListener("scroll",f);f()}
+if(window.visualViewport){const vv=visualViewport,b=document.body,f=()=>{if(innerHeight-vv.height>120){b.style.top=Math.round(vv.offsetTop)+"px";b.style.bottom="auto";b.style.height=Math.round(vv.height)+"px"}else{b.style.top="";b.style.bottom="";b.style.height=""}};vv.addEventListener("resize",f);vv.addEventListener("scroll",f)}
 Store.load().then(()=>{ui.sync();ui.vcheck();ui.resume()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-(ui.vt||0)>3e5){ui.vt=Date.now();ui.vcheck()}});
 </script></body></html>
