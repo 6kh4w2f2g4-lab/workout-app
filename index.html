@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.14">
+<meta name="app-version" content="1.16">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -36,7 +36,7 @@ button.s{padding:7px 12px;font-size:14px}
 .seg{display:flex;gap:6px}.seg button{flex:1}.seg button.on{background:var(--ac);color:#fff;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{padding:6px 12px;font-size:14px;border-radius:16px}.chip.on{background:var(--ac);color:#fff}
 nav{position:relative;flex-shrink:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{flex:1;background:none;font-size:13px;padding:10px 2px;color:var(--mu)}nav button.on{background:var(--ac);color:#fff;font-weight:700}
+nav button{flex:1;background:none;font-size:13px;padding:10px 2px;color:var(--mu)}nav button.on{background:var(--ac);color:#fff;font-weight:700}nav button.ico{display:flex;align-items:center;justify-content:center;padding:0 2px}nav button.ico svg{display:block}
 #run{text-align:center}#run[data-t=w]{--c:var(--ac)}#run[data-t=r]{--c:var(--rs)}
 #ph{font-size:22px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
 #big{font-size:clamp(84px,30vw,150px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;color:var(--c)}
@@ -267,7 +267,7 @@ input[switch]{width:auto;height:auto}.chk.sw{flex-direction:row-reverse}.chk.sw 
 </main>
 <nav>
  <button data-tab="timer" class="on">Start</button><button data-tab="routines">Pläne</button>
- <button data-tab="ex">Übungen</button><button data-tab="ai">AI Coach</button><button data-tab="settings">Settings</button>
+ <button data-tab="ex">Übungen</button><button data-tab="ai" class="ico" aria-label="AI Coach"><svg xmlns="http://www.w3.org/2000/svg" width="49" height="49" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="gemini-coach-helvetica-xs"><rect width="24" height="24" fill="white"/><text x="12" y="12.45" text-anchor="middle" fill="black" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="1.43" font-weight="700" letter-spacing="0.05">Coach</text></mask></defs><path d="M12 2C12 8.2 15.8 12 22 12C15.8 12 12 15.8 12 22C12 15.8 8.2 12 2 12C8.2 12 12 8.2 12 2Z" fill="currentColor" mask="url(#gemini-coach-helvetica-xs)"/></svg></button><button data-tab="settings">Settings</button>
 </nav>
 <div id="probe" style="position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)"></div>
 <div id="upd" hidden><span>Neue Version verfügbar</span><button class="s p" data-act="reload">Neu laden</button></div>
@@ -293,7 +293,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.14";
+const APP_VER="1.16";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
