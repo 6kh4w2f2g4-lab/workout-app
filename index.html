@@ -56,7 +56,7 @@ body{padding-top:46px}
 body[data-p=p]{--bg:#ffd43b}
 .wt{margin:8px 0}.wt .row{gap:6px}.wt input[type=range]{flex:1}.det ul{margin:4px 0 8px;padding-left:18px}
 .hero{font-size:34px;margin:4px 2px 4px}.sec{color:var(--ac);font-size:19px;margin:16px 2px 8px}
-#fclr{background:#c92a2a;color:#fff;font-weight:700;flex-shrink:0}
+#fclr,#rst{background:#c92a2a;color:#fff;font-weight:700;flex-shrink:0}
 .plan{display:block;width:100%;text-align:left;margin-bottom:8px;border:2px solid transparent}.plan small{display:block}.plan.on{border-color:var(--ac)}
 .off{opacity:.4;pointer-events:none}
 #exsel{max-height:348px;overflow-y:auto;overscroll-behavior:contain}
@@ -75,6 +75,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 #cur{font-size:19px;font-weight:600;margin:6px 0 8px}#meta,#cur{color:var(--mu)}body[data-p] #run #meta,body[data-p] #run #cur{color:rgba(0,0,0,.55)}#ib{margin:6px 0}
 .vol{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0}.vol button{padding:8px 18px;font-size:20px}#vi{font-size:15px;min-width:52px;text-align:center}
 html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none;user-select:none}
+.tight{justify-content:flex-start;gap:8px}.numi{width:64px;padding:8px 4px}
 </style></head><body>
 
 <section id="v-timer">
@@ -82,9 +83,9 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
   <h1 class="hero">Leg los!</h1>
   <h3 class="sec">Wähle deine Trainingsart</h3>
   <div class="card" id="c1">
-   <div class="row"><b>Übung</b><span><b id="workv" class="mu"></b> <input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric"> s</span></div>
+   <div class="row tight"><b>Übung</b><input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric"> <span>Sek.</span><b id="workv" class="mu"></b></div>
    <input type="range" id="work" min="0" max="120" step="5">
-   <div class="row" style="margin-top:10px"><b>Pause</b><span><b id="restv" class="mu"></b> <input type="number" class="numi" id="restn" min="0" max="600" inputmode="numeric"> s</span></div>
+   <div class="row tight" style="margin-top:10px"><b>Pause</b><input type="number" class="numi" id="restn" min="0" max="600" inputmode="numeric"> <span>Sek.</span><b id="restv" class="mu"></b></div>
    <input type="range" id="rest" min="0" max="120" step="5">
    <label class="f" for="rounds">Runden</label>
    <div class="seg" id="rseg"><button data-act="rounds" data-n="1">1</button><button data-act="rounds" data-n="2">2</button><button data-act="rounds" data-n="3">3</button><button data-act="rounds" data-n="4">4</button><button data-act="rounds" data-n="5">5</button></div>
@@ -96,7 +97,7 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
   <div class="card" id="c2"><div class="row"><button class="s" id="fbtn" data-act="fltToggle">Muskelgruppen filtern</button><button class="s" id="fclr" data-act="fltAll">Filter löschen</button></div><div id="flt" class="chips" hidden></div><div id="exsel"></div></div>
   <h3 class="sec">Wähle einen Trainingsplan</h3>
   <div class="card" id="plans"></div>
-  <div id="own" hidden><h3 class="sec">Dein Training</h3><div class="card" id="order"></div></div>
+  <div id="own" hidden><div class="row"><h3 class="sec">Dein Training</h3><button class="s" id="rst" data-act="resetTraining">Reset</button></div><div class="card" id="order"></div></div>
   <p class="mu" id="est" style="text-align:center"></p>
   <button class="p big" data-act="start">Start</button>
   <p><small id="bkhint"></small></p>
@@ -288,7 +289,7 @@ const ui={
   ({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;ui.paint()},
  pedit(){const p=ui.pl,e=$("#pedit");if(!p){e.hidden=true;return}e.hidden=false;
   const sg=(k,a)=>`<div class="seg">`+a.map(([v,l])=>`<button class="${p[k]===v?"on":""}" data-act="pset" data-k="${k}" data-v="${v}">${l}</button>`).join("")+`</div>`,tm=v=>v===0?"1s Übergang":"";
-  e.innerHTML=`<label class="f" for="pname">Name des Plans</label><input type="text" id="pname" data-p="name" value="${esc(p.name)}" placeholder="z. B. Ganzkörper 20 min"><div class="row" style="margin-top:10px"><b>Übung</b><span><b id="pwv" class="mu">${tm(p.work)}</b> <input type="number" class="numi" min="0" max="600" value="${p.work}" data-p="work"> s</span></div><input type="range" min="0" max="120" step="5" value="${p.work}" data-p="work"><div class="row"><b>Pause</b><span><b id="prv" class="mu">${tm(p.rest)}</b> <input type="number" class="numi" min="0" max="600" value="${p.rest}" data-p="rest"> s</span></div><input type="range" min="0" max="120" step="5" value="${p.rest}" data-p="rest"><label class="f">Runden</label>${sg("rounds",[[1,1],[2,2],[3,3],[4,4],[5,5]])}<label class="f">Reihenfolge</label>${sg("mode",[["seq","Sequenz"],["block","Block"]])}<label class="f">Übungen</label>${Store.d.ex.map(x=>`<div class="chk"><input type="checkbox" id="pe${x.id}" data-pe="${x.id}" ${p.sel.includes(x.id)?"checked":""}><label for="pe${x.id}"><b>${esc(x.name)}</b><small>${esc(x.muscles)}</small></label></div>`).join("")}<div class="row" style="margin-top:10px"><button class="p" style="flex:1" data-act="savePlan">Plan speichern</button><button data-act="cancelPlan">Abbrechen</button></div>`},
+  e.innerHTML=`<label class="f" for="pname">Name des Plans</label><input type="text" id="pname" data-p="name" value="${esc(p.name)}" placeholder="z. B. Ganzkörper 20 min"><div class="row tight" style="margin-top:10px"><b>Übung</b><input type="number" class="numi" min="0" max="600" value="${p.work}" data-p="work"> <span>Sek.</span><b id="pwv" class="mu">${tm(p.work)}</b></div><input type="range" min="0" max="120" step="5" value="${p.work}" data-p="work"><div class="row tight"><b>Pause</b><input type="number" class="numi" min="0" max="600" value="${p.rest}" data-p="rest"> <span>Sek.</span><b id="prv" class="mu">${tm(p.rest)}</b></div><input type="range" min="0" max="120" step="5" value="${p.rest}" data-p="rest"><label class="f">Runden</label>${sg("rounds",[[1,1],[2,2],[3,3],[4,4],[5,5]])}<label class="f">Reihenfolge</label>${sg("mode",[["seq","Sequenz"],["block","Block"]])}<label class="f">Übungen</label>${Store.d.ex.map(x=>`<div class="chk"><input type="checkbox" id="pe${x.id}" data-pe="${x.id}" ${p.sel.includes(x.id)?"checked":""}><label for="pe${x.id}"><b>${esc(x.name)}</b><small>${esc(x.muscles)}</small></label></div>`).join("")}<div class="row" style="margin-top:10px"><button class="p" style="flex:1" data-act="savePlan">Plan speichern</button><button data-act="cancelPlan">Abbrechen</button></div>`},
  sync(){$("#run").hidden=!Eng.run;$("#setup").hidden=Eng.run||!!Eng.sum;$("#sum").hidden=!Eng.sum;if(Eng.run)ui.run();else if(Eng.sum)ui.sumr();else ui.setup();ui.paint()},
  setup(){const c=Store.d.cfg;$("#work").value=c.work;$("#rest").value=c.rest;ui.sel()},
  sel(){const c=Store.d.cfg,all=new Map();
@@ -406,7 +407,7 @@ Object.assign(A,{
   b.disabled=false;b.textContent="KI"}});
 try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
 $("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
-Object.assign(A,{endSum(){Eng.sum=null;ui.sync()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
+Object.assign(A,{endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.d.cfg;c.sel=[];c.plan=null;ui.po=null;Store.save();ui.sel()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
  vol(d){Snd.lv=Math.max(0,Math.min(10,Snd.lv+d));try{localStorage.setItem("hiit.vol",Snd.lv)}catch(e){}Snd.count();ui.run()},volm(){A.vol(-1)},volp(){A.vol(1)}});
 {const L=$("#order");let tm,drag=null,sx=0,sy=0;
  const end=()=>{clearTimeout(tm);if(!drag)return;drag.classList.remove("drag");const ids=[...L.querySelectorAll(".ord")].map(x=>x.dataset.id);drag=null;ui.setOrder(ids)};
