@@ -76,11 +76,15 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 .vol{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0}.vol button{padding:8px 18px;font-size:20px}#vi{font-size:15px;min-width:52px;text-align:center}
 html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none;user-select:none}
 .tight{justify-content:flex-start;gap:8px}.numi{width:64px;padding:8px 4px}
+#aib{background:#2b9348;color:#fff;font-weight:700;padding:10px 16px}
+.msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%;line-height:1.45}.msg.u{background:var(--ac);color:#fff;margin-left:auto}.msg.c{background:var(--card);border:1px solid var(--bd)}
+.plc{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg)}.plc ol{margin:6px 0;padding-left:20px}
+.chatin{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:8px 0;margin-top:10px}.chatin textarea{flex:1}
 </style></head><body>
 
 <section id="v-timer">
  <div id="setup">
-  <h1 class="hero">Leg los!</h1>
+  <div class="row"><h1 class="hero">Leg los!</h1><button id="aib" data-act="goAI">AI Coach</button></div>
   <h3 class="sec">Wähle deine Trainingsart</h3>
   <div class="card" id="c1">
    <div class="row tight"><b>Übung</b><input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric"> <span>Sek.</span><b id="workv" class="mu"></b></div>
@@ -149,6 +153,23 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
  <div class="card" id="exlist"></div>
 </section>
 
+<section id="v-ai" hidden>
+ <h2>AI Coach</h2>
+ <div id="chat"></div>
+ <div class="chatin"><textarea id="cin" rows="2" placeholder="z. B. Mach einen 10-Minuten-Plan für Schulter und Rücken"></textarea><button class="p" data-act="send">Senden</button></div>
+</section>
+
+<section id="v-settings" hidden>
+ <h2>Settings</h2>
+ <div class="card"><b>Gemini (AI Coach)</b>
+  <label class="f" for="gkey">API-Schlüssel</label><input type="password" id="gkey" autocomplete="off" placeholder="AIza...">
+  <label class="f" for="gmodel">Modell</label><input type="text" id="gmodel" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <datalist id="gml"></datalist>
+  <button style="margin-top:10px;width:100%" data-act="gtest">Verbindung testen und Modelle laden</button>
+  <p class="mu" style="font-size:13px;margin-bottom:0">Der Schlüssel bleibt nur auf diesem Gerät und ist nicht in der Datensicherung. Bei jeder Coach-Anfrage gehen deine Nachricht und deine Übungsliste direkt an Google.</p>
+ </div>
+</section>
+
 <section id="v-log" hidden>
  <h2>Historie</h2>
  <div class="card"><b>Datensicherung</b>
@@ -162,7 +183,7 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
 
 <nav>
  <button data-tab="timer" class="on">Start</button><button data-tab="routines">Pläne</button>
- <button data-tab="ex">Übungen</button><button data-tab="log">Historie</button>
+ <button data-tab="ex">Übungen</button><button data-tab="log">Historie</button><button data-tab="settings">Settings</button>
 </nav>
 <button id="back" data-act="back" hidden>‹ Zurück</button>
 <div id="toast" hidden></div>
@@ -180,6 +201,14 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
+const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
+REGELN:
+- Nutze für Pläne ausschließlich Übungen aus der Liste (Angabe per id). Erfinde keine Übungen. Fehlen passende Übungen, sag das ehrlich und nimm die besten verfügbaren.
+- Wähle passend zu Zielbereich, Ausstattung und Dauer aus und bringe die Übungen in eine fachlich sinnvolle Reihenfolge: zuerst Mobilisation und Aktivierung, dann anspruchsvollere Übungen, kräftigende vor dehnenden; statische Dehnungen und Entspannung zum Schluss; direkt aufeinanderfolgende Übungen sollen nicht denselben Bereich überlasten; bei Mobility Region für Region ohne Hin-und-Her (z. B. von zentral nach peripher oder von oben nach unten).
+- Lege Übungsdauer, Pause, Runden und Modus fest. Pause: immer 20 Sekunden, außer der Nutzer nennt ausdrücklich etwas anderes. Nennt der Nutzer eine Gesamtdauer, wähle Übungsdauer (5er-Schritte, 10 bis 120 Sek.) und Runden (1 bis 5) so, dass gilt: Gesamtzeit = (Anzahl Übungen x Runden) x Übungsdauer + (Anzahl Übungen x Runden - 1) x Pause, und zwar möglichst nahe an der gewünschten Dauer. Modus "sequenz": alle Übungen der Reihe nach, dann nächste Runde; "block": jede Übung mehrfach hintereinander. Für Mobility und Dehnen meist 1 Runde, für Kraft und HIIT meist "sequenz".
+- Erkläre kurz, warum du die Reihenfolge so gewählt hast, und gib 2 bis 4 konkrete Hinweise zur sauberen Ausführung (stütze dich auf die hinterlegten Hinweise und Fehler, ergänze Fachwissen nur, wenn es sicher ist). Bei Schmerzen, Verletzungen oder Vorerkrankungen empfiehl, das mit Arzt oder Physiotherapeut abzuklären; stelle keine Diagnosen.
+- Bei reinen Fragen ohne Planwunsch setze "plan" auf null. Will der Nutzer den aktuellen Plan ändern (siehe AKTUELLER PLAN), gib den vollständigen neuen Plan zurück.
+ANTWORTFORMAT: Antworte ausschließlich mit JSON ohne Markdown: {"antwort":"Text für den Nutzer","plan":null oder {"name":"kurzer Planname","uebungen_ids":["id1","id2"],"uebung_sek":40,"pause_sek":20,"runden":1,"modus":"sequenz" oder "block","ziel_minuten":Zahl oder null}}`;
 const GRP=["Nacken","Schultern","Brust","Rücken","Arme","Core","Hüfte","Gesäß","Beine","Waden & Füße","Ganzkörper"];
 const normMus=s=>{const g=new Set(),x=[];
  String(s||"").split(",").forEach(raw=>{const o=raw.trim();if(!o)return;const t=o.toLowerCase().replace("schienbein","unterschenkel");let h=0;
@@ -258,7 +287,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 
 /* ===== UI ===== */
 const ui={
- cur:"timer",hist:[],pl:null,flt:new Set(),
+ cur:"timer",hist:[],pl:null,flt:new Set(),chat:[],busy:false,
  paint(){const p=Eng.ph[Eng.i];if(Eng.run&&ui.cur==="timer"&&p)document.body.dataset.p=p.t;else delete document.body.dataset.p},
  mg(e){return(e.muscles||"").split(",").map(s=>s.trim()).filter(Boolean)},
  plans(){const d=Store.d,c=d.cfg;if(c.plan&&!d.routines.some(r=>r.id===c.plan))c.plan=null;
@@ -266,6 +295,39 @@ const ui={
   $("#plans").innerHTML=d.routines.length?d.routines.map(r=>`<button class="plan ${r.id===c.plan?"on":""}" data-act="pickPlan" data-id="${r.id}"><b>${esc(r.name)}</b><small>${cnt(r)} Übungen · ${r.rounds} Runden · ${r.work}s / ${r.rest}s · ${r.mode==="block"?"Block":"Sequenz"}</small></button>`).join("")+(sel?"<small>Plan aktiv: Trainingsart und Übungen oben werden ignoriert. Tippe den Plan erneut an, um ihn abzuwählen.</small>":""):'<p class="mu">Noch keine Pläne. Lege sie im Tab „Pläne“ mit + an.</p>';
   $("#c1").classList.toggle("off",!!sel);$("#c2").classList.toggle("off",!!sel);
   if(sel){const k=cnt(sel)*sel.rounds;$("#est").textContent=`${sel.name}: ${cnt(sel)} Übungen · ${sel.rounds} Runden · ca. ${fmt(k*eff(sel.work)+Math.max(0,k-1)*eff(sel.rest))} min`}},
+ settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest"}catch(e){}},
+ msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>");if(m.r==="u")return`<div class="msg u">${t}</div>`;
+  let h=`<div class="msg c">${t}`;
+  if(m.plan){const p=m.plan,b=p.mode==="block";h+=`<div class="plc"><b>${esc(p.name)}</b><br><small>${p.ids.length} Übungen · ${p.rounds} ${b?"Sätze":"Runden"} · ${p.work} Sek. / ${p.rest} Sek. Pause · ${b?"Block":"Sequenz"} · ca. ${Math.round(p.total/60)} min</small><ol>${p.ids.map(id=>{const e=Store.d.ex.find(x=>x.id===id);return`<li>${esc(e?e.name:"?")}</li>`}).join("")}</ol>${p.note?`<small>${esc(p.note)}</small><br>`:""}<div class="row" style="justify-content:flex-start;gap:8px;margin-top:8px"><button class="s p" data-act="goStart">Zum Startbildschirm</button><button class="s" data-act="savePlanAI" data-i="${i}">Als Plan speichern</button></div></div>`}
+  return h+"</div>"},
+ chatr(){const L=$("#chat");L.innerHTML=ui.chat.length?ui.chat.map((m,i)=>ui.msg(m,i)).join(""):'<p class="mu">Schreib dem Coach, was du trainieren möchtest, z. B. „Mach einen 10-Minuten-Plan für Schulter und Rücken“. Er wählt nur Übungen aus deiner App und achtet auf eine sinnvolle Reihenfolge. Den Plan findest du danach auf dem Startbildschirm.</p>';
+  if(ui.busy)L.innerHTML+='<div class="msg c"><span class="mu">Coach denkt nach ...</span></div>';window.scrollTo(0,document.body.scrollHeight)},
+ applyAI(p){const d=Store.d,c=d.cfg,r5=(v,lo,hi,df)=>Math.max(lo,Math.min(hi,Math.round((+v||df)/5)*5));
+  const ids=[...new Set(p.uebungen_ids)].filter(id=>d.ex.some(e=>e.id===id));if(!ids.length)return null;
+  const mode=p.modus==="block"?"block":"seq",rounds=Math.max(1,Math.min(5,Math.round(+p.runden)||1)),rest=p.pause_sek===0?0:r5(p.pause_sek,0,120,20);
+  let work=r5(p.uebung_sek,10,120,40),note="";const k=ids.length*rounds,tgt=(+p.ziel_minuten||0)*60;
+  if(tgt>0&&Math.abs(k*work+(k-1)*rest-tgt)>.12*tgt){const w=r5((tgt-(k-1)*rest)/k,10,120,work);if(w!==work){work=w;note="Übungszeit auf "+w+" Sek. angepasst, damit der Plan zur gewünschten Dauer passt."}}
+  const total=k*work+(k-1)*rest;if(tgt>0&&Math.abs(total-tgt)>.2*tgt)note+=(note?" ":"")+"Hinweis: Die Dauer weicht ab (ca. "+Math.round(total/60)+" min).";
+  Object.assign(c,{sel:ids,plan:null,work,rest,rounds,mode});ui.po=null;Store.save();
+  return{name:String(p.name||"Coach-Plan"),ids,rounds,work,rest,mode,total,note}},
+ async send(){const inp=$("#cin"),q=inp.value.trim();if(!q||ui.busy)return;
+  let key="",model="gemini-flash-latest";try{key=(localStorage.getItem("hiit.gkey")||"").trim();model=(localStorage.getItem("hiit.gmodel")||model).trim()}catch(e){}
+  ui.chat.push({r:"u",t:q});inp.value="";
+  if(!key){ui.chat.push({r:"c",t:"Bitte zuerst im Tab „Settings“ deinen Gemini-API-Schlüssel eintragen.",err:1});ui.chatr();return}
+  ui.busy=true;ui.chatr();
+  try{const d=Store.d,c=d.cfg,
+    list=d.ex.map(e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht",hinweise:(e.how||[]).slice(0,2),fehler:(e.mistakes||[]).slice(0,1)})),
+    cur=c.sel.map(id=>{const e=d.ex.find(x=>x.id===id);return e&&e.name}).filter(Boolean),
+    sys=SYS+"\n\nÜBUNGEN IN DER APP (nur diese ids erlaubt):\n"+JSON.stringify(list)+"\n\nAKTUELLER PLAN AUF DEM STARTBILDSCHIRM: "+JSON.stringify({uebungen:cur,uebung_sek:c.work,pause_sek:c.rest,runden:c.rounds,modus:c.mode==="block"?"block":"sequenz"}),
+    contents=ui.chat.filter(m=>!m.err).slice(-12).map(m=>({role:m.r==="u"?"user":"model",parts:[{text:m.r==="u"?m.t:(m.raw||m.t)}]}));
+   while(contents.length&&contents[0].role!=="user")contents.shift();
+   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{responseMimeType:"application/json",temperature:.4}})});
+   const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
+   const txt=(((j.candidates||[])[0]||{}).content&&j.candidates[0].content.parts||[]).map(x=>x.text||"").join("");
+   let o;try{o=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1))}catch(e){o={antwort:txt||"(keine Antwort)"}}
+   const m={r:"c",t:o.antwort||"",raw:txt};if(o.plan&&Array.isArray(o.plan.uebungen_ids))m.plan=ui.applyAI(o.plan);ui.chat.push(m)}
+  catch(e){ui.chat.push({r:"c",t:"Fehler: "+String(e.message||e).slice(0,200),err:1})}
+  ui.busy=false;ui.chatr()},
  hw(e){return!!(e&&e.equip&&e.equip!=="Eigengewicht")},
  swvis(){$("#swrow").hidden=$("#eeq").value==="Eigengewicht";$("#swv").textContent=ui.kg(+$("#esw").value)},
  setOrder(ids){if(ui.po)ui.po.ids=ids;else Store.d.cfg.sel=ids;Store.save();ui.order()},
@@ -284,9 +346,9 @@ const ui={
  tips(p,nx){const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x));if(!e)return"";const v=ui.wcur(e.id),m=esc(e.equip||"Eigengewicht")+(v?" · "+ui.kg(v):""),l=(e.how||[]).slice(0,3);
   if(p.t==="p")return `<b>Erste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`;
   return p.t==="w"?`<small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}`:`<b>Nächste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`},
- tab(n){["timer","routines","ex","log"].forEach(t=>$("#v-"+t).hidden=t!==n);
+ tab(n){["timer","routines","ex","log","settings","ai"].forEach(t=>$("#v-"+t).hidden=t!==n);
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===n));
-  ({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;ui.paint()},
+  ({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;ui.paint()},
  pedit(){const p=ui.pl,e=$("#pedit");if(!p){e.hidden=true;return}e.hidden=false;
   const sg=(k,a)=>`<div class="seg">`+a.map(([v,l])=>`<button class="${p[k]===v?"on":""}" data-act="pset" data-k="${k}" data-v="${v}">${l}</button>`).join("")+`</div>`,tm=v=>v===0?"1s Übergang":"";
   e.innerHTML=`<label class="f" for="pname">Name des Plans</label><input type="text" id="pname" data-p="name" value="${esc(p.name)}" placeholder="z. B. Ganzkörper 20 min"><div class="row tight" style="margin-top:10px"><b>Übung</b><input type="number" class="numi" min="0" max="600" value="${p.work}" data-p="work"> <span>Sek.</span><b id="pwv" class="mu">${tm(p.work)}</b></div><input type="range" min="0" max="120" step="5" value="${p.work}" data-p="work"><div class="row tight"><b>Pause</b><input type="number" class="numi" min="0" max="600" value="${p.rest}" data-p="rest"> <span>Sek.</span><b id="prv" class="mu">${tm(p.rest)}</b></div><input type="range" min="0" max="120" step="5" value="${p.rest}" data-p="rest"><label class="f">Runden</label>${sg("rounds",[[1,1],[2,2],[3,3],[4,4],[5,5]])}<label class="f">Reihenfolge</label>${sg("mode",[["seq","Sequenz"],["block","Block"]])}<label class="f">Übungen</label>${Store.d.ex.map(x=>`<div class="chk"><input type="checkbox" id="pe${x.id}" data-pe="${x.id}" ${p.sel.includes(x.id)?"checked":""}><label for="pe${x.id}"><b>${esc(x.name)}</b><small>${esc(x.muscles)}</small></label></div>`).join("")}<div class="row" style="margin-top:10px"><button class="p" style="flex:1" data-act="savePlan">Plan speichern</button><button data-act="cancelPlan">Abbrechen</button></div>`},
@@ -407,7 +469,13 @@ Object.assign(A,{
   b.disabled=false;b.textContent="KI"}});
 try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
 $("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
-Object.assign(A,{endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.d.cfg;c.sel=[];c.plan=null;ui.po=null;Store.save();ui.sel()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
+Object.assign(A,{goAI(){ui.tab("ai")},goStart(){ui.tab("timer")},send(){ui.send()},
+ savePlanAI(b){const m=ui.chat[+b.dataset.i];if(!m||!m.plan)return;const p=m.plan;Store.d.routines.push({id:uid(),name:p.name,exIds:p.ids.slice(),rounds:p.rounds,work:p.work,rest:p.rest,mode:p.mode});Store.save();toast("Plan gespeichert")},
+ async gtest(){const k=$("#gkey").value.trim();if(!k){toast("Bitte zuerst den Schlüssel eintragen.");return}
+  try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",{headers:{"x-goog-api-key":k}}),j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
+   const m=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(x.name)).map(x=>x.name.replace("models/",""));
+   $("#gml").innerHTML=m.map(x=>`<option value="${esc(x)}">`).join("");toast("Schlüssel ok. "+m.length+" Modelle geladen (Feld Modell antippen).")}catch(e){toast("Fehler: "+String(e.message||e).slice(0,80))}},
+ endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.d.cfg;c.sel=[];c.plan=null;ui.po=null;Store.save();ui.sel()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
  vol(d){Snd.lv=Math.max(0,Math.min(10,Snd.lv+d));try{localStorage.setItem("hiit.vol",Snd.lv)}catch(e){}Snd.count();ui.run()},volm(){A.vol(-1)},volp(){A.vol(1)}});
 {const L=$("#order");let tm,drag=null,sx=0,sy=0;
  const end=()=>{clearTimeout(tm);if(!drag)return;drag.classList.remove("drag");const ids=[...L.querySelectorAll(".ord")].map(x=>x.dataset.id);drag=null;ui.setOrder(ids)};
@@ -417,5 +485,6 @@ Object.assign(A,{endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.
   e.preventDefault();const o=document.elementFromPoint(t.clientX,t.clientY),q=o&&o.closest?o.closest(".ord"):null;
   if(q&&q!==drag&&q.parentNode===L){const r=q.getBoundingClientRect();L.insertBefore(drag,t.clientY<r.top+r.height/2?q:q.nextSibling)}},{passive:false});
  L.addEventListener("touchend",end);L.addEventListener("touchcancel",end)}
+for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}});
 Store.load();ui.sync();
 </script></body></html>
