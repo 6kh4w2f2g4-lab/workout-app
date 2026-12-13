@@ -10,9 +10,8 @@
 <meta name="theme-color" content="#e8590c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="apple-touch-startup-image" href="splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.13">
+<meta name="app-version" content="1.14">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -294,7 +293,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.13";
+const APP_VER="1.14";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
@@ -786,7 +785,6 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
   if(dx>70&&dy<60&&ui.hist.length&&$("#es").hidden&&$("#rs").hidden)A.back()},{passive:true})}
 document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();ui.send()}});
 addEventListener("resize",()=>ui.aip());
-if(window.visualViewport){const vv=visualViewport,b=document.body,f=()=>{if(innerHeight-vv.height>120){b.style.top=Math.round(vv.offsetTop)+"px";b.style.bottom="auto";b.style.height=Math.round(vv.height)+"px"}else{b.style.top="";b.style.bottom="";b.style.height=""}};vv.addEventListener("resize",f);vv.addEventListener("scroll",f);f()}
 Store.load().then(()=>{ui.sync();ui.vcheck();ui.resume()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-(ui.vt||0)>3e5){ui.vt=Date.now();ui.vcheck()}});
 </script></body></html>
