@@ -33,7 +33,7 @@ button.s{padding:7px 12px;font-size:14px}
 .seg{display:flex;gap:6px}.seg button{flex:1}.seg button.on{background:var(--ac);color:#fff;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{padding:6px 12px;font-size:14px;border-radius:16px}.chip.on{background:var(--ac);color:#fff}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{flex:1;background:none;font-size:13px;padding:10px 2px;color:var(--mu)}nav button.on{color:var(--ac);font-weight:700}
+nav button{flex:1;background:none;font-size:13px;padding:10px 2px;color:var(--mu)}nav button.on{background:var(--ac);color:#fff;font-weight:700}
 #run{text-align:center}#run[data-t=w]{--c:var(--ac)}#run[data-t=r]{--c:var(--rs)}
 #ph{font-size:22px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
 #big{font-size:clamp(84px,30vw,150px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.05;color:var(--c)}
@@ -75,7 +75,7 @@ input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;bac
 #cur{font-size:19px;font-weight:600;margin:6px 0 8px}#meta,#cur{color:var(--mu)}body[data-p] #run #meta,body[data-p] #run #cur{color:rgba(0,0,0,.55)}#ib{margin:6px 0}
 .vol{display:flex;justify-content:center;align-items:center;gap:14px;margin:10px 0}.vol button{padding:8px 18px;font-size:20px}#vi{font-size:15px;min-width:52px;text-align:center}
 html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none;user-select:none}
-.tight{justify-content:flex-start;gap:8px}.numi{width:64px;padding:8px 4px}
+.tight{justify-content:flex-start;gap:8px}.tight>b:first-child{min-width:104px}.numi{width:46px;padding:4px 2px;font-size:16px}
 #aib{background:#000;color:#fff;font-weight:700;padding:10px 16px;display:inline-flex;align-items:center;gap:8px}#aib img{width:20px;height:20px}
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%;line-height:1.45}.msg.u{background:var(--ac);color:#fff;margin-left:auto}.msg.c{background:var(--card);border:1px solid var(--bd)}
 .plc{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg)}.plc ol{margin:6px 0;padding-left:20px}
@@ -85,8 +85,17 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
 #aih{position:fixed;left:0;right:0;top:0;z-index:10;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;min-height:calc(env(safe-area-inset-top,0px) + 46px);background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
 #aih .star{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 8px)}
 #chat{padding-top:8px}
+body{padding:0!important;margin:0;position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
+#main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:calc(env(safe-area-inset-top,0px) + 46px) 14px 16px}
+nav{position:static;flex-shrink:0}
+.chatin{bottom:0}
+.acts{flex-wrap:wrap;max-width:190px;justify-content:flex-end}
+#es{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.esb{width:100%;max-width:520px;background:var(--card);color:var(--tx);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.esb [data-act=endNo]{background:#7a0000;color:#fff;font-weight:700}
 </style></head><body>
 
+<main id="main">
 <section id="v-timer">
  <div id="setup">
   <div class="row"><h1 class="hero">Leg los!</h1><button id="aib" data-act="goAI"><span class="star"></span>AI Coach</button></div>
@@ -113,7 +122,7 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
   <p><small>Hinweis: Halte das Display an. Beim Sperren pausiert iOS JavaScript, die Zeit springt aber beim Zurückkehren exakt auf den richtigen Stand. Töne kommen über Web Audio (Stumm-Schalter beachten).</small></p>
  </div>
  <div id="sum" class="card" hidden>
-  <h2 style="margin-top:0">Training geschafft!</h2>
+  <h2 id="sumh" style="margin-top:0">Training geschafft!</h2>
   <div id="sumi"></div><div id="suml"></div>
   <button class="p big" style="margin-top:14px" data-act="endSum">Training beenden</button>
  </div>
@@ -167,6 +176,7 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
 <section id="v-settings" hidden>
  <h2>Settings</h2>
  <button class="plan" style="background:var(--card);border:1px solid var(--bd)" data-act="goLog"><b>Historie ›</b><small>Absolvierte Trainings, Datensicherung</small></button>
+ <button class="plan" style="background:var(--card);border:1px solid var(--bd)" data-act="goChatlog"><b>Log ›</b><small>Chatverlauf ansehen und sichern</small></button>
  <div class="card"><b>Gemini (AI Coach)</b>
   <label class="f" for="gkey">API-Schlüssel</label><input type="password" id="gkey" autocomplete="off" placeholder="AIza...">
   <label class="f" for="gmodel">Modell</label><input type="text" id="gmodel" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -186,6 +196,12 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
  </div>
 </section>
 
+<section id="v-chatlog" hidden>
+ <h2>Log</h2>
+ <button class="p big" data-act="saveChatLog">Chatverlauf sichern (Textdatei)</button>
+ <div class="card" id="clog" style="margin-top:12px"></div>
+</section>
+
 <section id="v-log" hidden>
  <h2>Historie</h2>
  <div class="card"><b>Datensicherung</b>
@@ -197,10 +213,15 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
  <button data-act="clearLog" data-t="Alles löschen">Alles löschen</button>
 </section>
 
+</main>
 <nav>
  <button data-tab="timer" class="on">Start</button><button data-tab="routines">Pläne</button>
  <button data-tab="ex">Übungen</button><button data-tab="ai">AI Coach</button><button data-tab="settings">Settings</button>
 </nav>
+<div id="es" hidden><div class="esb"><b>Training beenden?</b>
+ <button class="p big" data-act="endSave">Training abbrechen &amp; speichern</button>
+ <button class="big" data-act="endNo">Beenden ohne Speichern</button>
+ <button class="big" data-act="endCancel">Abbrechen</button></div></div>
 <button id="back" data-act="back" hidden>‹ Zurück</button>
 <div id="toast" hidden></div>
 
@@ -291,9 +312,15 @@ const Eng={ph:[],i:0,end:0,left:0,run:false,paused:false,t0:0,name:"",beeped:-1,
   if(moved){this.beeped=rem;Snd.go();fx()}
   else if(rem>=1&&rem<=3&&rem!==this.beeped){this.beeped=rem;Snd.count()}
   ui.run()},
-  summary(){const m=new Map(),d=Store.d,wt=this.cfg.wt||{};
-  this.ph.forEach(p=>{if(p.t==="w"){const r=m.get(p.x)||{id:p.x,n:p.n,k:0,d:p.d};r.k++;m.set(p.x,r)}});
+  summary(n){const m=new Map(),d=Store.d,wt=this.cfg.wt||{};
+  (n==null?this.ph:this.ph.slice(0,n)).forEach(p=>{if(p.t==="w"){const r=m.get(p.x)||{id:p.x,n:p.n,k:0,d:p.d};r.k++;m.set(p.x,r)}});
   return{ts:this.t0,secs:Math.round((Date.now()-this.t0)/1000),rows:[...m.values()].map(r=>({...r,kg:wt[r.id]||0,hw:ui.hw(d.ex.find(x=>x.id===r.id))}))}},
+ stop(save){if(!this.run)return;let sm=null;
+  if(save){sm=this.summary(this.i);if(!sm.rows.length){save=false;toast("Noch keine Übung abgeschlossen, nichts gespeichert.")}}
+  this.run=false;clearInterval(this.iv);try{this.lock&&this.lock.release()}catch(e){}this.lock=null;
+  if(save){sm.stopped=true;Store.d.log.push({id:uid(),ts:this.t0,name:this.name,...this.cfg,ex:sm.rows.map(r=>r.n),done:false,secs:sm.secs});Store.save();this.sum=sm;toast("Training gespeichert")}
+  else{this.sum=null;if(sm===null)toast("Training beendet")}
+  ui.sync();ui.log()},
  quick(){const p=this.ph[this.i];if(!this.run||!p||p.t!=="p")return;if(this.paused)this.left=Math.min(this.left,5000);else this.end=Math.min(this.end,Date.now()+5000);this.beeped=-1;ui.run()},
  pause(){if(!this.run)return;if(this.paused){this.end=Date.now()+this.left;this.paused=false;Snd.wake()}
   else{this.left=this.end-Date.now();this.paused=true}ui.run()},
@@ -325,7 +352,7 @@ const ui={
   if(m.sug&&m.sug.length)h+=`<div class="plc"><b>Vorschläge zum Ergänzen</b>${m.sug.map((x,j)=>`<div class="sr"><div><b>${esc(x.name)}</b><br><small>${esc(x.muscles)} · ${esc(x.equip)}</small></div>${x.added?"<small>✓ hinzugefügt</small>":`<button class="s p" data-act="addSug" data-i="${i}" data-j="${j}">Hinzufügen</button>`}</div>`).join("")}${m.sug.some(x=>!x.added)?`<button class="s" style="margin-top:8px" data-act="addSugAll" data-i="${i}">Alle hinzufügen</button>`:""}</div>`;
   return h+tt+"</div>"},
  chatr(k){try{localStorage.setItem("hiit.chat",JSON.stringify(ui.chat.filter(m=>!m.err).slice(-300)))}catch(e){}const L=$("#chat");L.innerHTML=ui.chat.length?ui.chat.map((m,i)=>ui.msg(m,i)).join(""):ui.greet();
-  if(ui.busy)L.innerHTML+='<div class="msg c"><span class="mu">Coach denkt nach ...</span></div>';if(!k)window.scrollTo(0,document.body.scrollHeight)},
+  if(ui.busy)L.innerHTML+='<div class="msg c"><span class="mu">Coach denkt nach ...</span></div>';if(!k){const M=$("#main");M.scrollTop=M.scrollHeight}},
  applyAI(p){const d=Store.d,c=d.cfg,r5=(v,lo,hi,df)=>Math.max(lo,Math.min(hi,Math.round((+v||df)/5)*5));
   const ids=[...new Set(p.uebungen_ids)].filter(id=>d.ex.some(e=>e.id===id));if(!ids.length)return null;
   const mode=p.modus==="block"?"block":"seq",rounds=Math.max(1,Math.min(5,Math.round(+p.runden)||1)),rest=p.pause_sek===0?0:r5(p.pause_sek,0,120,20);
@@ -369,6 +396,7 @@ const ui={
  logSum(){const d=Store.d,L=d.log.slice().sort((a,b)=>b.ts-a.ts);if(!L.length)return"(noch keine Trainings)";const nm=id=>{const e=d.ex.find(x=>x.id===id);return e?e.name:"?"};
   return L.slice(0,20).map(l=>{const w=Object.entries(l.wt||{}).map(([id,v])=>nm(id)+" "+v+" kg").join(", ");
    return new Date(l.ts).toLocaleDateString("sv-SE")+" | "+l.name+" | "+(l.done?"abgeschlossen":"abgebrochen")+" | "+Math.max(1,Math.ceil(l.secs/60))+" min | "+l.rounds+" Runden | "+l.work+"s/"+l.rest+"s | "+(l.ex||[]).join(", ")+(w?" | Gewichte: "+w:"")}).join("\n")+"\n(insgesamt "+L.length+" Einträge)"},
+ clog(){const L=ui.chat.filter(m=>!m.err).slice().reverse();$("#clog").innerHTML=L.length?L.map(m=>`<div class="it"><small>${m.ts?new Date(m.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}):""} · ${m.r==="u"?"Du":"Coach"}</small><div>${esc(m.t).replace(/\n/g,"<br>")}</div></div>`).join(""):'<p class="mu">Noch kein Chatverlauf.</p>'},
  hw(e){return!!(e&&e.equip&&e.equip!=="Eigengewicht")},
  swvis(){$("#swrow").hidden=$("#eeq").value==="Eigengewicht";$("#swv").textContent=ui.kg(+$("#esw").value)},
  setOrder(ids){if(ui.po)ui.po.ids=ids;else Store.d.cfg.sel=ids;Store.save();ui.order()},
@@ -376,7 +404,7 @@ const ui={
   if(r){if(!ui.po||ui.po.id!==r.id)ui.po={id:r.id,ids:r.exIds.slice()};ids=ui.po.ids}else{ui.po=null;ids=c.sel}
   ids=ids.filter(id=>d.ex.some(e=>e.id===id));$("#own").hidden=!ids.length;
   $("#order").innerHTML=ids.map((id,i)=>{const e=d.ex.find(x=>x.id===id);return `<div class="ord" data-id="${id}"><span class="mu">${i+1}</span><span style="flex:1"><b>${esc(e.name)}</b><br><small>${esc(e.muscles)}</small></span><span class="mu">\u2261</span></div>`}).join("")+"<small>Gedrückt halten und verschieben, um die Reihenfolge zu ändern.</small>"},
- sumr(){const s=Eng.sum;if(!s)return;
+ sumr(){const s=Eng.sum;if(!s)return;$("#sumh").textContent=s.stopped?"Training abgebrochen und gespeichert":"Training geschafft!";
   $("#sumi").innerHTML=`<div class="sr"><span>Start</span><b>${new Date(s.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})}</b></div><div class="sr"><span>Dauer</span><b>${Math.max(1,Math.ceil(s.secs/60))} min</b></div>`;
   $("#suml").innerHTML=s.rows.map(r=>`<div class="sr"><div><b>${esc(r.n)}</b><br><small>${r.k} \u00d7 ${r.d} s</small></div><b>${r.hw?(r.kg?ui.kg(r.kg):"\u2013"):"Eigengewicht"}</b></div>`).join("")},
  kg:v=>String(v).replace(".",",")+" kg",
@@ -387,13 +415,13 @@ const ui={
  tips(p,nx){const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x));if(!e)return"";const v=ui.wcur(e.id),m=esc(e.equip||"Eigengewicht")+(v?" · "+ui.kg(v):""),l=(e.how||[]).slice(0,3);
   if(p.t==="p")return `<b>Erste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`;
   return p.t==="w"?`<small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}`:`<b>Nächste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`},
- tab(n){["timer","routines","ex","log","settings","ai"].forEach(t=>$("#v-"+t).hidden=t!==n);
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===(n==="log"?"settings":n)));
-  ({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;ui.paint()},
+ tab(n){["timer","routines","ex","log","settings","ai","chatlog"].forEach(t=>$("#v-"+t).hidden=t!==n);
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===(n==="log"||n==="chatlog"?"settings":n)));
+  $("#main").scrollTop=0;({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr,chatlog:ui.clog})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;ui.paint()},
  pedit(){const p=ui.pl,e=$("#pedit");if(!p){e.hidden=true;return}e.hidden=false;
   const sg=(k,a)=>`<div class="seg">`+a.map(([v,l])=>`<button class="${p[k]===v?"on":""}" data-act="pset" data-k="${k}" data-v="${v}">${l}</button>`).join("")+`</div>`,tm=v=>v===0?"1s Übergang":"";
-  e.innerHTML=`<label class="f" for="pname">Name des Plans</label><input type="text" id="pname" data-p="name" value="${esc(p.name)}" placeholder="z. B. Ganzkörper 20 min"><div class="row tight" style="margin-top:10px"><b>Übung</b><input type="number" class="numi" min="0" max="600" value="${p.work}" data-p="work"> <span>Sek.</span><b id="pwv" class="mu">${tm(p.work)}</b></div><input type="range" min="0" max="120" step="5" value="${p.work}" data-p="work"><div class="row tight"><b>Pause</b><input type="number" class="numi" min="0" max="600" value="${p.rest}" data-p="rest"> <span>Sek.</span><b id="prv" class="mu">${tm(p.rest)}</b></div><input type="range" min="0" max="120" step="5" value="${p.rest}" data-p="rest"><label class="f">Runden</label>${sg("rounds",[[1,1],[2,2],[3,3],[4,4],[5,5]])}<label class="f">Reihenfolge</label>${sg("mode",[["seq","Sequenz"],["block","Block"]])}<label class="f">Übungen</label>${Store.d.ex.map(x=>`<div class="chk"><input type="checkbox" id="pe${x.id}" data-pe="${x.id}" ${p.sel.includes(x.id)?"checked":""}><label for="pe${x.id}"><b>${esc(x.name)}</b><small>${esc(x.muscles)}</small></label></div>`).join("")}<div class="row" style="margin-top:10px"><button class="p" style="flex:1" data-act="savePlan">Plan speichern</button><button data-act="cancelPlan">Abbrechen</button></div>`},
- sync(){$("#run").hidden=!Eng.run;$("#setup").hidden=Eng.run||!!Eng.sum;$("#sum").hidden=!Eng.sum;if(Eng.run)ui.run();else if(Eng.sum)ui.sumr();else ui.setup();ui.paint()},
+  e.innerHTML=`<label class="f" for="pname">Name des Plans</label><input type="text" id="pname" data-p="name" value="${esc(p.name)}" placeholder="z. B. Ganzkörper 20 min"><div class="row tight" style="margin-top:10px"><b>Übung</b><input type="number" class="numi" min="0" max="600" value="${p.work}" data-p="work"> <span>Sek.</span><b id="pwv" class="mu">${tm(p.work)}</b></div><input type="range" min="0" max="120" step="5" value="${p.work}" data-p="work"><div class="row tight"><b>Pause</b><input type="number" class="numi" min="0" max="600" value="${p.rest}" data-p="rest"> <span>Sek.</span><b id="prv" class="mu">${tm(p.rest)}</b></div><input type="range" min="0" max="120" step="5" value="${p.rest}" data-p="rest"><label class="f">Runden</label>${sg("rounds",[[1,1],[2,2],[3,3],[4,4],[5,5]])}<label class="f">Reihenfolge</label>${sg("mode",[["seq","Sequenz"],["block","Block"]])}<label class="f">Übungen</label>${Store.d.ex.map(x=>`<div class="chk"><input type="checkbox" id="pe${x.id}" data-pe="${x.id}" ${p.sel.includes(x.id)?"checked":""}><label for="pe${x.id}"><b>${esc(x.name)}</b><small>${esc(x.muscles)}</small></label></div>`).join("")}<div class="row" style="margin-top:10px"><button class="p" style="flex:1" data-act="savePlan">${p.id?"Änderungen speichern":"Plan speichern"}</button><button data-act="cancelPlan">Abbrechen</button></div>`},
+ sync(){$("#main").scrollTop=0;$("#run").hidden=!Eng.run;$("#setup").hidden=Eng.run||!!Eng.sum;$("#sum").hidden=!Eng.sum;if(Eng.run)ui.run();else if(Eng.sum)ui.sumr();else ui.setup();ui.paint()},
  setup(){const c=Store.d.cfg;$("#work").value=c.work;$("#rest").value=c.rest;ui.sel()},
  sel(){const c=Store.d.cfg,all=new Map();
   Store.d.ex.forEach(e=>ui.mg(e).forEach(m=>{if(!all.has(m.toLowerCase()))all.set(m.toLowerCase(),m)}));
@@ -423,7 +451,7 @@ const ui={
   $("#bar").style.width=(Eng.i/Eng.ph.length*100)+"%";{const h=ui.tips(p,nx);if(ui.th!==h){ui.th=h;$("#tips").innerHTML=h}}
   {const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x)),id=e&&ui.hw(e)?e.id:0;if(ui.wrid!==id){ui.wrid=id;$("#wrun").innerHTML=id?`<div class="wt"><b>Gewicht:</b> <output>${ui.kg(ui.wcur(id))}</output><div class="row"><button class="s" data-act="wstep" data-d="-0.5">−</button><input type="range" min="0" max="60" step="0.5" value="${ui.wcur(id)}" data-wid="${id}"><button class="s" data-act="wstep" data-d="0.5">+</button></div></div>`:""}}
   $("#qs").hidden=p.t!=="p";$("#pp").textContent=Eng.paused?"▶\ufe0e Fortsetzen":"⏸\ufe0e Pause";ui.paint()},
- routines(){const d=Store.d;$("#rlist").innerHTML=d.routines.length?d.routines.map(r=>`<div class="it"><div class="row"><div><b>${esc(r.name)}</b><br><small>${r.exIds.length} Übungen · ${r.rounds} Runden · ${r.work}s / ${r.rest}s · ${r.mode==="block"?"Block":"Sequenz"}</small></div><div class="acts"><button class="p s" data-act="runRoutine" data-id="${r.id}">Start</button><button class="s" data-act="delRoutine" data-id="${r.id}" data-t="Löschen">Löschen</button></div></div></div>`).join(""):'<p class="mu">Noch keine Pläne. Tippe oben auf +, um einen Plan anzulegen.</p>'},
+ routines(){const d=Store.d;$("#rlist").innerHTML=d.routines.length?d.routines.map(r=>`<div class="it"><div class="row"><div><b>${esc(r.name)}</b><br><small>${r.exIds.length} Übungen · ${r.rounds} Runden · ${r.work}s / ${r.rest}s · ${r.mode==="block"?"Block":"Sequenz"}</small></div><div class="acts"><button class="p s" data-act="runRoutine" data-id="${r.id}">Start</button><button class="s" data-act="editPlan" data-id="${r.id}">Bearbeiten</button><button class="s" data-act="delRoutine" data-id="${r.id}" data-t="Löschen">Löschen</button></div></div></div>`).join(""):'<p class="mu">Noch keine Pläne. Tippe oben auf +, um einen Plan anzulegen.</p>'},
  ex(){$("#exlist").innerHTML=Store.d.ex.map(e=>`<div class="it"><div class="row"><div><b>${esc(e.name)}</b><br><small>${esc(e.muscles)}${e.notes?" · "+esc(e.notes):""}</small></div><div class="acts"><button class="s" data-act="editEx" data-id="${e.id}">Ändern</button><button class="s" data-act="delEx" data-id="${e.id}" data-t="Löschen">Löschen</button></div></div></div>`).join("")||'<p class="mu">Keine Übungen.</p>'},
  log(){const L=Store.d.log.slice().sort((a,b)=>b.ts-a.ts);
   $("#loglist").innerHTML=L.length?L.map(l=>`<div class="it"><div class="row"><div><b>${esc(l.name)}</b> ${l.done?"✓":"<small>(abgebrochen)</small>"}<br><small>${new Date(l.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${fmt(l.secs)} min · ${l.rounds} Runden · ${l.work}s/${l.rest}s</small><br><small>${esc(l.ex.join(", "))}</small></div><button class="s" data-act="delLog" data-id="${l.id}" data-t="Löschen">Löschen</button></div></div>`).join(""):'<p class="mu">Noch keine Einträge.</p>'}};
@@ -435,11 +463,13 @@ function begin(name){const d=Store.d,c=d.cfg,r=c.plan&&d.routines.find(x=>x.id==
  if(!ex.length){toast(r?"Dieser Plan enthält keine vorhandenen Übungen.":"Wähle mindestens eine Übung.");return}Snd.init();Eng.start(ex,s,r?r.name:name)}
 const armed=(b,fn)=>{if(b.dataset.a){fn();return}b.dataset.a=1;b.textContent="Sicher?";setTimeout(()=>{delete b.dataset.a;b.textContent=b.dataset.t},3000)};
 const A={
- start:()=>begin("Freies Training"),pause:()=>Eng.pause(),skip:()=>Eng.skip(),reset:()=>Eng.finish(false),
+ start:()=>begin("Freies Training"),pause:()=>Eng.pause(),skip:()=>Eng.skip(),reset(){ui.apaused=false;if(Eng.run&&!Eng.paused){Eng.pause();ui.apaused=true}$("#es").hidden=false},
+ endCancel(){$("#es").hidden=true;if(ui.apaused){ui.apaused=false;Eng.pause()}},
+ endSave(){$("#es").hidden=true;ui.apaused=false;Eng.stop(true)},endNo(){$("#es").hidden=true;ui.apaused=false;Eng.stop(false)},
  back(){const t=ui.hist.pop();if(t){ui.bk=1;ui.tab(t)}},quick(){Eng.quick()},
  newPlan(){const c=Store.d.cfg;ui.pl={name:"",work:c.work,rest:c.rest,rounds:c.rounds,mode:c.mode||"seq",sel:c.sel.slice()};ui.pedit()},
  pset(b){const v=b.dataset.v;ui.pl[b.dataset.k]=/^\d+$/.test(v)?+v:v;ui.pedit()},cancelPlan(){ui.pl=null;ui.pedit()},
- savePlan(){const p=ui.pl;if(!p.name.trim()||!p.sel.length){toast("Name und mindestens eine Übung wählen.");return}Store.d.routines.push({id:uid(),name:p.name.trim(),exIds:p.sel.slice(),rounds:p.rounds,work:p.work,rest:p.rest,mode:p.mode});Store.save();ui.pl=null;ui.pedit();ui.routines();toast("Plan gespeichert")},
+ savePlan(){const p=ui.pl;if(!p.name.trim()||!p.sel.length){toast("Name und mindestens eine Übung wählen.");return}const o={name:p.name.trim(),exIds:p.sel.slice(),rounds:p.rounds,work:p.work,rest:p.rest,mode:p.mode},r0=p.id&&Store.d.routines.find(x=>x.id===p.id);if(r0)Object.assign(r0,o);else Store.d.routines.push({id:uid(),...o});if(Store.d.cfg.plan===p.id)ui.po=null;Store.save();ui.pl=null;ui.pedit();ui.routines();toast("Plan gespeichert")},
  mode(b){Store.d.cfg.mode=b.dataset.m;Store.save();ui.lbl()},
  rounds(b){Store.d.cfg.rounds=+b.dataset.n;Store.save();ui.lbl()},
  wstep(b){const r=b.closest(".wt").querySelector("input");r.value=Math.min(60,Math.max(0,+r.value+ +b.dataset.d));r.dispatchEvent(new Event("input",{bubbles:true}))},
@@ -453,7 +483,7 @@ const A={
   const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),id=$("#eid").value,o={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value),start:$("#eeq").value==="Eigengewicht"?0:+$("#esw").value};
   if(id)Object.assign(Store.d.ex.find(e=>e.id===id),o);else Store.d.ex.push({id:uid(),...o});
   Store.save();A.cancelEx();ui.ex()},
- editEx(b){const e=Store.d.ex.find(x=>x.id===b.dataset.id);$("#eid").value=e.id;$("#ename").value=e.name;$("#emus").value=e.muscles;$("#enot").value=e.notes;$("#eeq").value=e.equip||"Eigengewicht";$("#ehow").value=(e.how||[]).join("\n");$("#emis").value=(e.mistakes||[]).join("\n");$("#esw").value=e.start||0;ui.swvis();scrollTo(0,0)},
+ editEx(b){const e=Store.d.ex.find(x=>x.id===b.dataset.id);$("#eid").value=e.id;$("#ename").value=e.name;$("#emus").value=e.muscles;$("#enot").value=e.notes;$("#eeq").value=e.equip||"Eigengewicht";$("#ehow").value=(e.how||[]).join("\n");$("#emis").value=(e.mistakes||[]).join("\n");$("#esw").value=e.start||0;ui.swvis();$("#main").scrollTop=0},
  cancelEx(){["eid","ename","emus","enot","ehow","emis"].forEach(i=>$("#"+i).value="");$("#eeq").value="Eigengewicht";$("#esw").value=0;ui.swvis()},
  delEx(b){armed(b,()=>{const id=b.dataset.id,d=Store.d;d.ex=d.ex.filter(e=>e.id!==id);d.cfg.sel=d.cfg.sel.filter(x=>x!==id);Store.save();ui.ex()})},
  delLog(b){armed(b,()=>{Store.d.log=Store.d.log.filter(x=>x.id!==b.dataset.id);Store.save();ui.log()})},
@@ -510,7 +540,13 @@ Object.assign(A,{
   b.disabled=false;b.textContent="KI"}});
 try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
 $("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
-Object.assign(A,{goAI(){ui.tab("ai")},goLog(){ui.tab("log")},
+Object.assign(A,{goAI(){ui.tab("ai")},goChatlog(){ui.tab("chatlog")},
+ editPlan(b){const r=Store.d.routines.find(x=>x.id===b.dataset.id);if(!r)return;ui.pl={id:r.id,name:r.name,work:r.work,rest:r.rest,rounds:r.rounds,mode:r.mode||"seq",sel:r.exIds.filter(id=>Store.d.ex.some(e=>e.id===id))};ui.pedit();$("#main").scrollTop=0},
+ async saveChatLog(){const L=ui.chat.filter(m=>!m.err);if(!L.length){toast("Noch kein Chatverlauf.");return}
+  const f=t=>new Date(t).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}),txt=L.map(m=>"["+(m.ts?f(m.ts):"")+"] "+(m.r==="u"?"Du":"Coach")+":\n"+m.t).join("\n\n"),name="coach-log-"+new Date().toLocaleDateString("sv-SE")+".txt";
+  try{const file=new File([txt],name,{type:"text/plain"});if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],title:name});
+   else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+   toast("Log gesichert")}catch(e){if(e.name!=="AbortError")toast("Sichern fehlgeschlagen")}},goLog(){ui.tab("log")},
  clearChat(b){armed(b,()=>{ui.chat=[];ui.chatr(1);toast("Chatverlauf gelöscht")})},
  addSug(b){const m=ui.chat[+b.dataset.i],x=m&&m.sug&&m.sug[+b.dataset.j];if(!x||x.added)return;const r=ui.addEx(x);x.added=true;toast(r&&r.dup?"Schon vorhanden.":"Übung hinzugefügt");ui.chatr(1)},
  addSugAll(b){const m=ui.chat[+b.dataset.i];if(!m||!m.sug)return;let n=0;m.sug.forEach(x=>{if(!x.added){const r=ui.addEx(x);x.added=true;if(r&&!r.dup)n++}});toast(n+" Übungen hinzugefügt");ui.chatr(1)},goStart(){ui.tab("timer")},send(){ui.send()},
