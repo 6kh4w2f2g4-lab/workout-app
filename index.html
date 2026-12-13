@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-startup-image" href="splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.12">
+<meta name="app-version" content="1.13">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -20,7 +20,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,"Helvetica Neue",sans-serif;padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px))}
+body{margin:0;padding:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,"Helvetica Neue",sans-serif;position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:9}
 h2{font-size:20px;margin:6px 0 10px}small,.mu{color:var(--mu)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
@@ -36,7 +36,7 @@ button.s{padding:7px 12px;font-size:14px}
 .xi{border-bottom:1px solid var(--bd)}.xi:last-child{border:0}.xi .chk{border:0}.det{padding:2px 0 10px 32px;font-size:14px}
 .seg{display:flex;gap:6px}.seg button{flex:1}.seg button.on{background:var(--ac);color:#fff;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chip{padding:6px 12px;font-size:14px;border-radius:16px}.chip.on{background:var(--ac);color:#fff}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav{position:relative;flex-shrink:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
 nav button{flex:1;background:none;font-size:13px;padding:10px 2px;color:var(--mu)}nav button.on{background:var(--ac);color:#fff;font-weight:700}
 #run{text-align:center}#run[data-t=w]{--c:var(--ac)}#run[data-t=r]{--c:var(--rs)}
 #ph{font-size:22px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
@@ -54,7 +54,6 @@ body[data-p] #run,body[data-p] #run *{color:#000}body[data-p] #bar{background:#0
 body[data-p] #run button{background:rgba(255,255,255,.65)}
 #tips{text-align:left;font-size:15px;margin:10px 0}#tips ul{margin:4px 0 8px;padding-left:20px}#tips small{display:block}
 #end,body[data-p] #run #end{background:#7a0000;color:#fff;font-weight:800}
-body{padding-top:46px}
 #back{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:10px;z-index:11;padding:6px 14px;font-size:14px}
 #plus{font-size:22px;padding:4px 16px;line-height:1.2}
 body[data-p=p]{--bg:#ffd43b}
@@ -92,9 +91,7 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
 #aih{position:fixed;left:0;right:0;top:0;z-index:10;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;min-height:calc(env(safe-area-inset-top,0px) + 62px);background:var(--bg);border-bottom:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:800;font-size:19px;line-height:1.15}
 #aih .t{display:flex;align-items:center;gap:8px}#aih small{font-size:12px;font-weight:500;color:var(--mu)}
 #chat{padding-top:8px}
-body{padding:0!important;margin:0;position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden}
 #main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;padding:calc(env(safe-area-inset-top,0px) + 46px) 14px 16px}
-nav{position:static;flex-shrink:0}
 .chatin{bottom:0}
 .acts{flex-wrap:wrap;max-width:190px;justify-content:flex-end}
 
@@ -297,7 +294,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.12";
+const APP_VER="1.13";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
@@ -457,7 +454,8 @@ const ui={
   if(m.sug&&m.sug.length)h+=`<div class="plc"><b>Vorschläge zum Ergänzen</b>${m.sug.map((x,j)=>`<div class="sr"><div><b>${esc(x.name)}</b><br><small>${esc(x.muscles)} · ${esc(x.equip)}</small></div>${x.added?"<small>✓ hinzugefügt</small>":`<button class="s p" data-act="addSug" data-i="${i}" data-j="${j}">Hinzufügen</button>`}</div>`).join("")}${m.sug.some(x=>!x.added)?`<button class="s" style="margin-top:8px" data-act="addSugAll" data-i="${i}">Alle hinzufügen</button>`:""}</div>`;
   if(m.undo)h+=m.undone?'<div style="font-size:12px;opacity:.7;margin-top:6px">↩ rückgängig gemacht</div>':`<button class="s" style="margin-top:8px" data-act="undo" data-i="${i}">↩ Rückgängig</button>`;
   return h+tt+"</div>"},
- chatr(k){Store.saveChat();const L=$("#chat");L.innerHTML=ui.greet()+ui.chat.map((m,i)=>ui.msg(m,i)).join("");
+ aip(){const a=$("#aih"),m=$("#main"),v=$("#v-ai");if(!a||!m||!v||v.hidden)return;v.style.paddingTop=Math.max(8,a.offsetHeight+8-parseFloat(getComputedStyle(m).paddingTop))+"px"},
+ chatr(k){setTimeout(()=>ui.aip(),0);Store.saveChat();const L=$("#chat");L.innerHTML=ui.greet()+ui.chat.map((m,i)=>ui.msg(m,i)).join("");
   if(ui.busy)L.innerHTML+='<div class="msg c"><span class="mu">Coach denkt nach ...</span></div>';if(!k){L.scrollTop=L.scrollHeight}},
  applyAI(p){const d=Store.d,c=d.cfg,r5=(v,lo,hi,df)=>Math.max(lo,Math.min(hi,Math.round((+v||df)/5)*5));
   const ids=[...new Set(p.uebungen_ids)].filter(id=>d.ex.some(e=>e.id===id));if(!ids.length)return null;
@@ -787,7 +785,8 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
  document.addEventListener("touchend",e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=Math.abs(t.clientY-sy);sx=null;
   if(dx>70&&dy<60&&ui.hist.length&&$("#es").hidden&&$("#rs").hidden)A.back()},{passive:true})}
 document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();ui.send()}});
-if(window.visualViewport){const vv=visualViewport,b=document.body,f=()=>{b.style.top=vv.offsetTop+"px";b.style.bottom="auto";b.style.height=vv.height+"px"};vv.addEventListener("resize",f);vv.addEventListener("scroll",f);f()}
+addEventListener("resize",()=>ui.aip());
+if(window.visualViewport){const vv=visualViewport,b=document.body,f=()=>{if(innerHeight-vv.height>120){b.style.top=Math.round(vv.offsetTop)+"px";b.style.bottom="auto";b.style.height=Math.round(vv.height)+"px"}else{b.style.top="";b.style.bottom="";b.style.height=""}};vv.addEventListener("resize",f);vv.addEventListener("scroll",f);f()}
 Store.load().then(()=>{ui.sync();ui.vcheck();ui.resume()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-(ui.vt||0)>3e5){ui.vt=Date.now();ui.vcheck()}});
 </script></body></html>
