@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.21">
+<meta name="app-version" content="1.22">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -119,14 +119,17 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 #upd{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:rgba(32,34,40,.5);border-color:rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.18)}}
 :root[data-theme="dark"] nav{background:rgba(32,34,40,.5);border-color:rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.18)}
+#plans{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tphint{display:none}#setup.tp-none #tphint{display:block}#setup.tp-none #own,#setup.tp-none #est,#setup.tp-none #startbtn{display:none!important}
 </style></head><body>
 
 <main id="main">
 <section id="v-timer">
  <div id="setup">
-  <div class="row"><h1 class="hero">Leg los!</h1><button id="aib" data-act="goAI"><span class="star"></span>AI Coach</button></div>
+  <div class="row"><h1 class="hero" id="hero">Hi</h1><button id="aib" data-act="goAI"><span class="star"></span>AI Coach</button></div>
   <div class="mu" id="goal" style="margin:0 2px 6px" hidden></div>
   <h3 class="sec">Wähle deine Trainingsart</h3>
+  <div class="seg" id="tmseg" style="margin:0 0 12px"><button data-act="tmode" data-m="plan">Trainingsplan auswählen</button><button data-act="tmode" data-m="create">Trainingsplan erstellen</button></div>
   <div class="card" id="c1">
    <div class="row tight"><b>Übung</b><input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric"> <span>Sek.</span><b id="workv" class="mu"></b></div>
    <input type="range" id="work" min="0" max="120" step="5">
@@ -138,14 +141,15 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
    <div class="seg"><button id="m-seq" data-act="mode" data-m="seq">Sequenz</button><button id="m-block" data-act="mode" data-m="block">Block</button></div>
    <small id="mdesc"></small>
   </div>
-  <h3 class="sec">Wähle deine Übungen</h3>
+  <h3 class="sec" id="h-ex">Wähle deine Übungen</h3>
   <div class="card" id="c2"><div class="row"><button class="s" id="fbtn" data-act="fltToggle">Muskelgruppen filtern</button><button class="s" id="fclr" data-act="fltAll">Filter löschen</button></div><input type="search" id="sq" placeholder="Übung suchen" style="margin-top:10px">
   <div id="flt" class="chips" hidden></div><div id="exsel"></div></div>
-  <h3 class="sec">Wähle einen Trainingsplan</h3>
+  <h3 class="sec" id="h-plan">Wähle einen Trainingsplan</h3>
   <div class="card" id="plans"></div>
+  <p class="mu" id="tphint" style="text-align:center">Wähle einen Plan, um zu starten.</p>
   <div id="own" hidden><div class="row"><h3 class="sec">Dein Training</h3><button class="s" id="rst" data-act="resetTraining">Reset</button></div><div class="card" id="order"></div></div>
   <p class="mu" id="est" style="text-align:center"></p>
-  <button class="p big" data-act="start">Start</button>
+  <button class="p big" id="startbtn" data-act="start">Start</button>
   <p><small id="bkhint"></small></p>
   <p><small>Hinweis: Halte das Display an. Beim Sperren pausiert iOS JavaScript, die Zeit springt aber beim Zurückkehren exakt auf den richtigen Stand. Töne kommen über Web Audio (Stumm-Schalter beachten).</small></p>
  </div>
@@ -299,7 +303,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.21";
+const APP_VER="1.22";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
@@ -503,6 +507,14 @@ const ui={
  addEx(o){const x=o&&o.equip!==undefined&&o.how&&!o.id&&o.added===undefined?ui.mkEx(o):(o&&o.added!==undefined?{...o}:ui.mkEx(o));if(!x)return null;delete x.added;
   const f=Store.d.ex.find(e=>e.name.toLowerCase()===x.name.toLowerCase());if(f)return{id:f.id,dup:true,name:f.name};
   const e={id:uid(),...x};Store.d.ex.push(e);Store.save();return{id:e.id,name:e.name}},
+ hero(){let n="";try{n=(localStorage.getItem("hiit.name")||"").trim()}catch(e){}$("#hero").textContent="Hi"+(n?" "+n:"")},
+ tm(){const d=Store.d,c=d.cfg;let m="plan";try{m=localStorage.getItem("hiit.tmode")||"plan"}catch(e){}const cr=m==="create";
+  if(cr&&c.plan){c.plan=null;ui.po=null;Store.save();ui.order()}
+  document.querySelectorAll("#tmseg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  [$("#c1"),$("#h-ex"),$("#c2")].forEach(e=>e.hidden=!cr);[$("#h-plan"),$("#plans")].forEach(e=>e.hidden=cr);
+  $("#setup").classList.toggle("tp-none",!cr&&!c.plan);
+  if(!cr){const el=$("#plans"),st=el.scrollTop;el.style.maxHeight="";const k=[...el.querySelectorAll(".plan")];if(k.length>3){const cs=getComputedStyle(el),h=k.slice(0,3).reduce((a,x)=>a+x.offsetHeight+8,0)+parseFloat(cs.paddingTop);if(h>0)el.style.maxHeight=h+"px"}el.scrollTop=st}
+  ui.hero()},
  greet(){let n="";try{n=(localStorage.getItem("hiit.name")||"").trim()}catch(e){}
   return`<div class="msg c">Hi${n?" "+esc(n):""}, ich bin dein Personal Coach. Wie kann ich dir helfen?</div>`},
  logSum(){const d=Store.d,L=d.log.slice().sort((a,b)=>b.ts-a.ts);if(!L.length)return"(noch keine Trainings)";const nm=id=>{const e=d.ex.find(x=>x.id===id);return e?e.name:"?"};
@@ -617,7 +629,7 @@ const ui={
   $("#workv").textContent=c.work===0?"1s Übergang":"";$("#restv").textContent=c.rest===0?"1s Übergang":"";
   for(const[k,i]of[["work","#workn"],["rest","#restn"]]){const n=$(i),r=$("#"+k);if(document.activeElement!==n)n.value=c[k];if(document.activeElement!==r)r.value=c[k]}
   const tot=k*eff(c.work)+Math.max(0,k-1)*eff(c.rest);
-  $("#est").textContent=`${n} Übungen · ${c.rounds} Runden · ca. ${fmt(tot)} min`},
+  $("#est").textContent=`${n} Übungen · ${c.rounds} Runden · ca. ${fmt(tot)} min`;ui.tm()},
  run(){const p=Eng.ph[Eng.i];if(!p)return;
   const ms=Eng.paused?Eng.left:Eng.end-Date.now(),rem=Math.max(0,Math.ceil(ms/1000));
   const nx=Eng.ph.slice(Eng.i+1).find(x=>x.t==="w");
@@ -713,6 +725,7 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 {const l0=ui.lbl;ui.lbl=function(){l0.call(ui);ui.plans();ui.order();ui.estUpd()}}
 Object.assign(A,{
+tmode(b){const m=b.dataset.m;try{localStorage.setItem("hiit.tmode",m)}catch(e){}if(m==="create"){Store.d.cfg.plan=null;ui.po=null;Store.save()}ui.tm();ui.plans();ui.order();ui.sel()},
  pickPlan(b){const c=Store.d.cfg;c.plan=c.plan===b.dataset.id?null:b.dataset.id;Store.save();ui.lbl()},
  async ai(){const k=$("#akey").value.trim(),n=$("#ename").value.trim();
   if(!n){toast("Bitte zuerst einen Namen eingeben.");return}
@@ -783,7 +796,7 @@ Object.assign(A,{goAI(){ui.tab("ai")},goBackup(){ui.tab("backup")},
    if(q&&q!==drag&&q.parentNode===drag.parentNode){const r=q.getBoundingClientRect();drag.parentNode.insertBefore(drag,t.clientY<r.top+r.height/2?q:q.nextSibling)}},{passive:false});
   L.addEventListener("touchend",end);L.addEventListener("touchcancel",end)};
  mkDrag($("#order"),ids=>ui.setOrder(ids));mkDrag($("#pedit"),ids=>{if(ui.pl){ui.pl.sel=ids;ui.pord()}})}
-for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#anam","hiit.anam"],["#equip","hiit.equip"],["#uname","hiit.name"],["#cmem","hiit.mem"],["#wgoal","hiit.goal"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}});
+for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#anam","hiit.anam"],["#equip","hiit.equip"],["#uname","hiit.name"],["#cmem","hiit.mem"],["#wgoal","hiit.goal"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
 {let sx=null,sy=0;
  document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX<24?t.clientX:null;sy=t.clientY},{passive:true});
@@ -791,6 +804,6 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
   if(dx>70&&dy<60&&ui.hist.length&&$("#es").hidden&&$("#rs").hidden)A.back()},{passive:true})}
 document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();ui.send()}});
 addEventListener("resize",()=>ui.aip());
-Store.load().then(()=>{ui.sync();ui.vcheck();ui.resume()});
+Store.load().then(()=>{ui.tm();ui.sync();ui.vcheck();ui.resume()});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-(ui.vt||0)>3e5){ui.vt=Date.now();ui.vcheck()}});
 </script></body></html>
