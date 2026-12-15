@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="1.23">
+<meta name="app-version" content="2.0">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -120,44 +120,75 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav{background:rgba(32,34,40,.5);border-color:rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.18)}}
 :root[data-theme="dark"] nav{background:rgba(32,34,40,.5);border-color:rgba(255,255,255,.14);box-shadow:0 8px 28px rgba(0,0,0,.5),inset 0 1px 1px rgba(255,255,255,.18)}
 #plans{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#tphint{display:none}#setup.tp-none #tphint{display:block}#setup.tp-none #own,#setup.tp-none #est,#setup.tp-none #startbtn{display:none!important}
+#tphint{display:none}#setup.tp-none #tphint{display:block}#setup.tp-none #own,#setup.tp-none #est{display:none!important}
 .mact{display:flex;justify-content:flex-end;gap:2px;margin:-4px 0 6px;color:var(--mu)}.mact button{background:none;border:0;padding:6px 9px;color:inherit;display:flex;min-height:0;box-shadow:none}.mact button:active{opacity:.5}
 .think{display:flex;align-items:center;gap:12px;color:var(--tx)}.spin{display:inline-flex;animation:spin 1.2s linear infinite;transform-origin:50% 50%}@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.spin{animation-duration:3.5s}}
 .swi{position:relative}.swc{overflow:hidden!important}
 .swb{position:absolute;top:0;bottom:0;left:100%;width:104px;display:flex;align-items:center;justify-content:center;background:#c62828;color:#fff;font-weight:700;font-size:15px;border-radius:0 12px 12px 0}
 #utoast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:6px 8px 6px 16px;border-radius:22px;font-size:14px;z-index:30;display:flex;align-items:center;gap:12px;max-width:92%}#utoast[hidden]{display:none}#utoast button{background:rgba(128,128,128,.35);color:inherit;border:0;border-radius:16px;padding:7px 12px;font-weight:700}
+
+/* v2.0 Start-Design (Health-Stil) */
+:root{--so:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--so:#3a3d44}}
+:root[data-theme="dark"]{--so:#3a3d44}
+#setup .card{border:0;border-radius:16px;padding:0;margin-bottom:14px}
+#setup #c1{padding:2px 14px}#setup #c2{padding:8px 12px 2px}#setup #order{padding:8px 10px 4px}
+#setup .sec{color:var(--mu);font-size:13px;font-weight:400;margin:2px 6px 6px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;margin:14px 0 0}.sech .sec{margin:0 6px 6px}
+.lnk{background:none;color:var(--ac);padding:4px 6px;font-size:14px;border-radius:8px;margin-bottom:2px}#fclr,#rst.lnk{background:none;color:var(--ac);font-weight:500}
+#setup #c2 .row .s{background:none;color:var(--ac);padding:4px 2px;font-weight:500}
+#setup #c2 input[type=search]{background:rgba(120,120,128,.14);border:0}
+.hero{font-size:32px;font-weight:700;margin:4px 2px 6px}
+#aib{background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:600;font-size:13px;padding:6px 12px;border-radius:18px;gap:6px}#aib .star{width:16px;height:16px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #aib .star{filter:invert(1)}}:root[data-theme="dark"] #aib .star{filter:invert(1)}
+.ios{display:flex;gap:0;background:rgba(120,120,128,.16);border-radius:10px;padding:2px}
+.ios button{flex:1;background:none;color:var(--mu);border-radius:8px;padding:7px 4px;font-size:13px;font-weight:500}
+.ios button.on{background:var(--so);color:var(--tx);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#setup .gcard{display:flex;align-items:center;gap:14px;padding:12px 14px;margin-bottom:14px}#setup .gcard[hidden]{display:none}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);min-height:50px}.lr:last-child{border:0}
+.lr>span:first-child{font-size:16px}.lr .seg.ios{flex:0 0 auto}.lr .ios button{flex:none;min-width:30px;padding:6px 10px}
+.cc{display:flex;align-items:center;gap:6px}.cc .numi{width:54px;border:0;background:none;text-align:right;color:var(--mu);font-size:16px;padding:4px 2px;font-weight:400;height:auto}.cc .u{color:var(--mu);font-size:14px;margin-right:4px}
+.stp{display:flex;background:rgba(120,120,128,.16);border-radius:9px;overflow:hidden}.stp button{background:none;border-radius:0;padding:0;width:42px;height:34px;font-size:20px;line-height:1;color:var(--tx)}.stp button+button{border-left:1px solid rgba(120,120,128,.3)}
+.plan{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;margin:0;padding:10px 12px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none}
+.plan:last-child{border-bottom:0}.plan.on{border-color:var(--bd)}
+.plan .pi{width:32px;height:32px;border-radius:9px;background:rgba(120,120,128,.16);color:var(--mu);display:flex;align-items:center;justify-content:center;flex-shrink:0}.plan.on .pi{background:var(--ac);color:#fff}
+.plan .pt{flex:1;min-width:0}.plan .pt b{display:block;font-weight:500}.plan .pt small{display:block;font-size:12px}
+.plan .pc{color:var(--mu);font-size:20px}.plan.on .pc{color:var(--ac);font-weight:700}
+#setup #plans{overflow-y:auto}
+#exsel .chk{padding:9px 0}#exsel .chk label{order:1}#exsel .chk .s{order:2;background:none;padding:4px 6px;color:var(--mu)}
+#exsel .chk input{order:3;-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mu);background:transparent center/16px no-repeat;margin:0}
+#exsel .chk input:checked{background-color:var(--ac);border-color:var(--ac);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+#startrow{display:flex;gap:8px}#startrow #startbtn{flex:1;width:auto;border-radius:14px}
+.sv{flex:0 0 54px;background:var(--card);color:var(--ac);border-radius:14px;padding:0;display:flex;align-items:center;justify-content:center}.sv[hidden]{display:none}
+#setup.tp-none #startrow{display:none!important}
 </style></head><body>
 
 <main id="main">
 <section id="v-timer">
  <div id="setup">
   <div class="row"><h1 class="hero" id="hero">Hi</h1><button id="aib" data-act="goAI"><span class="star"></span>AI Coach</button></div>
-  <div class="mu" id="goal" style="margin:0 2px 6px" hidden></div>
-  <h3 class="sec">Wähle deine Trainingsart</h3>
-  <div class="seg" id="tmseg" style="margin:0 0 12px"><button data-act="tmode" data-m="plan">Trainingsplan auswählen</button><button data-act="tmode" data-m="create">Trainingsplan erstellen</button></div>
+  <div class="seg ios" id="tmseg" style="margin:6px 0 14px"><button data-act="tmode" data-m="plan">Trainingsplan auswählen</button><button data-act="tmode" data-m="create">Trainingsplan erstellen</button></div>
+  <div class="card gcard" id="goal" hidden></div>
+  <h3 class="sec" id="h-set">Ablauf</h3>
   <div class="card" id="c1">
-   <div class="row tight"><b>Übung</b><input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric"> <span>Sek.</span><b id="workv" class="mu"></b></div>
-   <input type="range" id="work" min="0" max="120" step="5">
-   <div class="row tight" style="margin-top:10px"><b>Pause</b><input type="number" class="numi" id="restn" min="0" max="600" inputmode="numeric"> <span>Sek.</span><b id="restv" class="mu"></b></div>
-   <input type="range" id="rest" min="0" max="120" step="5">
-   <label class="f" for="rounds">Runden</label>
-   <div class="seg" id="rseg"><button data-act="rounds" data-n="1">1</button><button data-act="rounds" data-n="2">2</button><button data-act="rounds" data-n="3">3</button><button data-act="rounds" data-n="4">4</button><button data-act="rounds" data-n="5">5</button></div>
-   <label class="f">Reihenfolge</label>
-   <div class="seg"><button id="m-seq" data-act="mode" data-m="seq">Sequenz</button><button id="m-block" data-act="mode" data-m="block">Block</button></div>
-   <small id="mdesc"></small>
+   <div class="lr"><span>Übung</span><span class="cc"><input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric" aria-label="Übung in Sekunden"><span class="u">Sek.</span><span class="stp"><button data-act="step" data-k="work" data-d="-5" aria-label="Übung kürzer">−</button><button data-act="step" data-k="work" data-d="5" aria-label="Übung länger">+</button></span></span></div>
+   <input type="range" id="work" min="0" max="120" step="5" hidden>
+   <div class="lr"><span>Pause</span><span class="cc"><input type="number" class="numi" id="restn" min="0" max="600" inputmode="numeric" aria-label="Pause in Sekunden"><span class="u">Sek.</span><span class="stp"><button data-act="step" data-k="rest" data-d="-5" aria-label="Pause kürzer">−</button><button data-act="step" data-k="rest" data-d="5" aria-label="Pause länger">+</button></span></span></div>
+   <input type="range" id="rest" min="0" max="120" step="5" hidden>
+   <div class="lr"><span>Runden</span><div class="seg ios" id="rseg"><button data-act="rounds" data-n="1">1</button><button data-act="rounds" data-n="2">2</button><button data-act="rounds" data-n="3">3</button><button data-act="rounds" data-n="4">4</button><button data-act="rounds" data-n="5">5</button></div></div>
+   <div class="lr"><span>Reihenfolge</span><div class="seg ios"><button id="m-seq" data-act="mode" data-m="seq">Sequenz</button><button id="m-block" data-act="mode" data-m="block">Block</button></div></div>
   </div>
-  <h3 class="sec" id="h-ex">Wähle deine Übungen</h3>
+  <h3 class="sec" id="h-ex">Übungen wählen</h3>
   <div class="card" id="c2"><div class="row"><button class="s" id="fbtn" data-act="fltToggle">Muskelgruppen filtern</button><button class="s" id="fclr" data-act="fltAll">Filter löschen</button></div><input type="search" id="sq" placeholder="Übung suchen" style="margin-top:10px">
   <div id="flt" class="chips" hidden></div><div id="exsel"></div></div>
-  <h3 class="sec" id="h-plan">Wähle einen Trainingsplan</h3>
+  <div class="sech" id="h-plan"><h3 class="sec">Deine Pläne</h3><button class="lnk" data-tab="routines">Alle ›</button></div>
   <div class="card" id="plans"></div>
   <p class="mu" id="tphint" style="text-align:center">Wähle einen Plan, um zu starten.</p>
-  <div id="own" hidden><div class="row"><h3 class="sec">Dein Training</h3><button class="s" id="rst" data-act="resetTraining">Reset</button></div><div class="card" id="order"></div></div>
+  <div id="own" hidden><div class="sech"><h3 class="sec">Dein Training</h3><button class="lnk" id="rst" data-act="resetTraining">Zurücksetzen</button></div><div class="card" id="order"></div></div>
   <p class="mu" id="est" style="text-align:center"></p>
-  <button class="p big" id="startbtn" data-act="start">Start</button>
+  <div id="startrow"><button class="sv" id="savebtn" data-act="saveAsPlan" aria-label="Als Plan speichern" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a2 2 0 0 1 2 2v14l-5-3-5 3V6a2 2 0 0 1 2-2z"/><path d="M12 8v5M9.5 10.5h5"/></svg></button><button class="p big" id="startbtn" data-act="start">Start</button></div>
   <p><small id="bkhint"></small></p>
-  <p><small>Hinweis: Halte das Display an. Beim Sperren pausiert iOS JavaScript, die Zeit springt aber beim Zurückkehren exakt auf den richtigen Stand. Töne kommen über Web Audio (Stumm-Schalter beachten).</small></p>
  </div>
  <div id="sum" class="card" hidden>
   <h2 id="sumh" style="margin-top:0">Training geschafft!</h2>
@@ -311,8 +342,9 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="1.23";
+const APP_VER="2.0";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
+const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_RETRY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v4.5h-4.5"/></svg>',IC_COPY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',IC_STAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg>';
 const SYS=`Du bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
@@ -462,7 +494,7 @@ const ui={
  mg(e){return(e.muscles||"").split(",").map(s=>s.trim()).filter(Boolean)},
  plans(){const d=Store.d,c=d.cfg;if(c.plan&&!d.routines.some(r=>r.id===c.plan))c.plan=null;
   const sel=c.plan&&d.routines.find(r=>r.id===c.plan),cnt=r=>r.exIds.filter(id=>d.ex.some(e=>e.id===id)).length;
-  $("#plans").innerHTML=d.routines.length?d.routines.map(r=>`<button class="plan ${r.id===c.plan?"on":""}" data-act="pickPlan" data-id="${r.id}"><b>${esc(r.name)}</b><small>${cnt(r)} Übungen · ${r.rounds} Runden · ${r.work}s / ${r.rest}s · ${r.mode==="block"?"Block":"Sequenz"}</small></button>`).join("")+(sel?"<small>Plan aktiv: Trainingsart und Übungen oben werden ignoriert. Tippe den Plan erneut an, um ihn abzuwählen.</small>":""):'<p class="mu">Noch keine Pläne. Lege sie im Tab „Pläne“ mit + an.</p>';
+  $("#plans").innerHTML=d.routines.length?d.routines.map(r=>`<button class="plan ${r.id===c.plan?"on":""}" data-act="pickPlan" data-id="${r.id}"><span class="pi">${IC_DB}</span><span class="pt"><b>${esc(r.name)}</b><small>${cnt(r)} Übungen · ${r.rounds} Runden · ${r.work}/${r.rest} s${r.mode==="block"?" · Block":""}</small></span><span class="pc">${r.id===c.plan?"✓":"›"}</span></button>`).join(""):'<p class="mu" style="padding:14px;margin:0">Noch keine Pläne. Lege sie im Tab „Pläne“ mit + an.</p>';
   $("#c1").classList.toggle("off",!!sel);$("#c2").classList.toggle("off",!!sel);
   if(sel){const k=cnt(sel)*sel.rounds;$("#est").textContent=`${sel.name}: ${cnt(sel)} Übungen · ${sel.rounds} Runden · ca. ${fmt(k*eff(sel.work)+Math.max(0,k-1)*eff(sel.rest))} min`}},
  settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#equip").value=localStorage.getItem("hiit.equip")||"";$("#uname").value=localStorage.getItem("hiit.name")||"";$("#wgoal").value=localStorage.getItem("hiit.goal")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag()},
@@ -538,9 +570,9 @@ const ui={
  tm(){const d=Store.d,c=d.cfg;let m="plan";try{m=localStorage.getItem("hiit.tmode")||"plan"}catch(e){}const cr=m==="create";
   if(cr&&c.plan){c.plan=null;ui.po=null;Store.save();ui.order()}
   document.querySelectorAll("#tmseg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
-  [$("#c1"),$("#h-ex"),$("#c2")].forEach(e=>e.hidden=!cr);[$("#h-plan"),$("#plans")].forEach(e=>e.hidden=cr);
+  [$("#h-set"),$("#c1"),$("#h-ex"),$("#c2")].forEach(e=>e.hidden=!cr);$("#savebtn").hidden=!(cr&&c.sel.length);[$("#h-plan"),$("#plans")].forEach(e=>e.hidden=cr);
   $("#setup").classList.toggle("tp-none",!cr&&!c.plan);
-  if(!cr){const el=$("#plans"),st=el.scrollTop;el.style.maxHeight="";const k=[...el.querySelectorAll(".plan")];if(k.length>3){const cs=getComputedStyle(el),h=k.slice(0,3).reduce((a,x)=>a+x.offsetHeight+8,0)+parseFloat(cs.paddingTop);if(h>0)el.style.maxHeight=h+"px"}el.scrollTop=st}
+  if(!cr){const el=$("#plans"),st=el.scrollTop;el.style.maxHeight="";const k=[...el.querySelectorAll(".plan")];if(k.length>3){const cs=getComputedStyle(el),h=k.slice(0,3).reduce((a,x)=>a+x.offsetHeight,0)+parseFloat(cs.paddingTop);if(h>0)el.style.maxHeight=h+"px"}el.scrollTop=st}
   ui.hero()},
  greet(){let n="";try{n=(localStorage.getItem("hiit.name")||"").trim()}catch(e){}
   return`<div class="msg c">Hi${n?" "+esc(n):""}, ich bin dein Personal Coach. Wie kann ich dir helfen?</div>`},
@@ -595,7 +627,7 @@ const ui={
   if(f==="leicht")return{v:w+st,why:"zuletzt „zu leicht“ bei "+ui.kg(w)};if(f==="schwer")return{v:Math.max(0,w-st),why:"zuletzt „zu schwer“ bei "+ui.kg(w)};return null},
  sugHtml(id){const g=ui.sug(id);if(!g||ui.wcur(id)===g.v)return"";return`<div style="margin-top:6px"><small>Vorschlag: <b>${ui.kg(g.v)}</b> (${g.why})</small> <button class="s" data-act="takeSug" data-id="${id}">Übernehmen</button></div>`},
  weekCount(){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return Store.d.log.filter(l=>l.ts>=x.getTime()).length},
- goalTxt(){let g=0;try{g=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}const el=$("#goal");if(!g){el.hidden=true;return}const n=ui.weekCount();el.textContent="Diese Woche: "+n+" von "+g+" Trainings"+(n>=g?" ✓":"");el.hidden=false},
+ goalTxt(){let g=0;try{g=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}const el=$("#goal");if(!g){el.hidden=true;return}const n=ui.weekCount(),p=Math.min(1,n/g),C=138.2;el.innerHTML=`<svg width="54" height="54" viewBox="0 0 54 54" role="img" aria-label="Wochenziel ${n} von ${g}"><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(120,120,128,.22)" stroke-width="7"/>${p>0?`<circle cx="27" cy="27" r="22" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(p*C).toFixed(1)} ${C}" transform="rotate(-90 27 27)"/>`:""}</svg><div><div class="mu" style="font-size:12px">Wochenziel</div><div style="font-size:18px;font-weight:600">${n} von ${g} <span class="mu" style="font-size:13px;font-weight:400">Trainings</span></div></div>`;el.hidden=false},
  async bkp(){$("#bkinfo").textContent=bkTxt();let t="";
   try{if(navigator.storage){const p=navigator.storage.persisted?await navigator.storage.persisted():null,e=navigator.storage.estimate?await navigator.storage.estimate():null;
    t=(p===null?"":"Dauerhafter Speicher: "+(p?"gewährt":"nicht gewährt")+"\n")+(e&&e.usage!=null?"Belegt: "+(e.usage/1048576).toFixed(1).replace(".",",")+" MB"+(e.quota?" von "+Math.round(e.quota/1048576)+" MB":"")+"\n":"")+"Speicher: "+(Store.be==="idb"?"IndexedDB":"Browser-Speicher")}}catch(x){}
@@ -652,8 +684,6 @@ const ui={
   ui.lbl()},
  lbl(){const c=Store.d.cfg,n=c.sel.length,k=n*c.rounds,b=c.mode==="block";
   document.querySelectorAll("#rseg button").forEach(x=>x.classList.toggle("on",+x.dataset.n===c.rounds));$("#m-seq").classList.toggle("on",!b);$("#m-block").classList.toggle("on",b);
-  $("#mdesc").textContent=b?"Block: jede Übung mehrfach hintereinander (z. B. 3× Klimmzüge), dann die nächste.":"Sequenz: Übung A, B, C, dann alles wieder von vorn in der nächsten Runde.";
-  $("#workv").textContent=c.work===0?"1s Übergang":"";$("#restv").textContent=c.rest===0?"1s Übergang":"";
   for(const[k,i]of[["work","#workn"],["rest","#restn"]]){const n=$(i),r=$("#"+k);if(document.activeElement!==n)n.value=c[k];if(document.activeElement!==r)r.value=c[k]}
   const tot=k*eff(c.work)+Math.max(0,k-1)*eff(c.rest);
   $("#est").textContent=`${n} Übungen · ${c.rounds} Runden · ca. ${fmt(tot)} min`;ui.tm()},
@@ -774,7 +804,7 @@ tmode(b){const m=b.dataset.m;try{localStorage.setItem("hiit.tmode",m)}catch(e){}
   b.disabled=false;b.textContent="KI"}});
 try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
 $("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
-Object.assign(A,{goAI(){ui.tab("ai")},
+Object.assign(A,{goAI(){ui.tab("ai")},step(b){const c=Store.d.cfg,k=b.dataset.k;c[k]=Math.max(0,Math.min(600,(+c[k]||0)+ +b.dataset.d));Store.save();ui.lbl()},saveAsPlan(){A.newPlan();ui.tab("routines");setTimeout(()=>{const n=$("#pname");if(n)n.focus()},60)},
  retry(b){if(ui.busy)return;const i=+b.dataset.i,m=ui.chat[i];if(!m||m.r!=="u")return;if(ui.chat.slice(i+1).every(x=>x.err))ui.chat.length=i+1;else ui.chat.push({r:"u",t:m.t,ts:Date.now()});ui.ask()},
  copy(b){const m=ui.chat[+b.dataset.i];if(!m)return;const t=m.t,fb=()=>{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Kopiert")}catch(e){toast("Kopieren nicht möglich")}ta.remove()};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast("Kopiert")).catch(fb);else fb()},
