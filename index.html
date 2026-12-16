@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="2.6">
+<meta name="app-version" content="2.7">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -377,7 +377,8 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
  <div class="ph"><h2>Stimme</h2></div>
  <div class="grp"><div class="lr"><span>Stimme</span><select id="spv" class="rin"></select></div></div>
  <div class="grp"><button class="ir cen acc" data-act="spTest">Stimme testen</button></div>
- <p class="mu fn">Es erscheinen bis zu vier deutsche Stimmen, die auf deinem iPhone installiert sind. Weitere lädst du unter iOS-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen herunter.</p>
+ <p class="mu fn" id="vdg"></p>
+ <p class="mu fn">Es erscheinen alle deutschen Stimmen, die iOS der App zeigt. Weitere lädst du unter iOS-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen herunter.</p>
  <div class="grp"><label class="ir" for="pre"><span class="t">Töne im Voraus planen<small>Experimentell. Kann Töne auch bei gesperrtem Bildschirm abspielen. Aus: Töne werden live ausgelöst.</small></span><input type="checkbox" switch id="pre"></label></div>
 </section>
 
@@ -441,7 +442,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="2.6";
+const APP_VER="2.7";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -535,13 +536,14 @@ const Sp={on:(()=>{try{return localStorage.getItem("hiit.speak")==="1"}catch(e){
  name:(()=>{try{return localStorage.getItem("hiit.vname")||""}catch(e){return""}})(),
  ok:()=>!!(window.speechSynthesis&&window.SpeechSynthesisUtterance),
  list(){if(!Sp.ok())return[];const bad=/eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i,pre=/premium|enhanced|erweitert/i,seen=new Set(),out=[];
-  speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)&&!bad.test(v.name)).sort((a,b)=>(pre.test(b.name)?1:0)-(pre.test(a.name)?1:0)).forEach(v=>{const n=v.name.replace(/\s*\(.*\)/,"");if(!seen.has(n)){seen.add(n);out.push(v)}});return out.slice(0,4)},
+  speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang)&&!bad.test(v.name)).sort((a,b)=>(pre.test(b.name)?1:0)-(pre.test(a.name)?1:0)).forEach(v=>{if(!seen.has(v.name)){seen.add(v.name);out.push(v)}});return out},
  get(){const l=Sp.list();return l.find(v=>v.name===Sp.name)||l[0]||null},
  say(t,delay,force){if((!Sp.on&&!force)||!Sp.ok()||!t)return;
   const go=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=Sp.get();if(v){u.voice=v;u.lang=v.lang}else u.lang="de-DE";u.volume=Math.min(1,Snd.lv/5);u.rate=1;speechSynthesis.speak(u)}catch(e){}};delay?setTimeout(go,delay):go()},
  prime(){if(!Sp.on||!Sp.ok())return;try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}},
  fill(){const sel=$("#spv");if(!sel)return;const l=Sp.list(),cur=Sp.get();
-  sel.innerHTML=l.length?l.map((v,i)=>`<option value="${esc(v.name)}" ${cur&&cur.name===v.name?"selected":""}>Stimme ${i+1}: ${esc(v.name.replace(/\s*\(.*\)/,""))}</option>`).join(""):'<option value="">Keine deutsche Stimme gefunden</option>';
+  sel.innerHTML=l.length?l.map((v,i)=>`<option value="${esc(v.name)}" ${cur&&cur.name===v.name?"selected":""}>${esc(v.name)}</option>`).join(""):'<option value="">Keine deutsche Stimme gefunden</option>';
+  {const d=$("#vdg");if(d){const all=Sp.ok()?speechSynthesis.getVoices():[];d.textContent="Gefunden: "+l.length+" deutsche von "+all.length+" Stimmen"+(l.length?" ("+l.map(v=>v.name).join(", ")+")":"")}}
   $("#spon").checked=Sp.on;$("#pre").checked=!!Snd.pre}};
 const Eng={ph:[],i:0,end:0,left:0,run:false,paused:false,t0:0,name:"",beeped:-1,R:0,N:0,iv:null,lock:null,
  start(ex,c,name){const ph=[];
