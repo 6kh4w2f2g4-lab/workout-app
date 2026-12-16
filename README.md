@@ -1,4 +1,4 @@
-# HIIT Timer (GitHub Pages)
+# Nivo
 
 1. Neues **öffentliches** Repository anlegen (z. B. `hiit-timer`), alle Dateien dieses Ordners direkt in das Hauptverzeichnis hochladen.
 2. Repository → Settings → Pages → Source: "Deploy from branch", Branch `main`, Ordner `/ (root)`.
@@ -13,3 +13,6 @@ Pläne als Karten mit neuem Editor, Settings als gruppierte Liste mit Unterseite
 
 ## v2.9
 Startseite: Wochenkarte mit Serie, Nivo-Empfehlung für heute (lokale Logik plus Begründung von Gemini), Auswahl unter „Selbst trainieren“.
+
+## v3.0
+App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mit automatischer Tagesempfehlung, Logo in der Tableiste, Settings heißt Einstellungen.

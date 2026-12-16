@@ -6,12 +6,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="HIIT">
+<meta name="apple-mobile-web-app-title" content="Nivo">
 <meta name="theme-color" content="#e8590c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>HIIT Timer</title>
-<meta name="app-version" content="2.9">
+<title>Nivo</title>
+<meta name="app-version" content="3.1">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -195,7 +195,7 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 .chatin textarea{border:0;background:none;padding:8px 0;font-size:16px;outline:none;border-radius:0}
 .chatin #sndb{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:var(--ac);color:#fff}
 
-/* v2.6 Pläne, Settings, Übungen */
+/* v2.6 Pläne, Einstellungen, Übungen */
 .ph{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 14px}.ph h2{font-size:30px;font-weight:700;letter-spacing:-.5px;margin:0}
 .pbs{display:flex;gap:8px}.rbn{width:36px;height:36px;border-radius:50%;background:var(--card);color:var(--ac);display:flex;align-items:center;justify-content:center;padding:0;font-size:24px;line-height:1}.rbn svg{width:18px;height:18px}
 .grp{background:var(--card);border-radius:14px;padding:0 14px;margin-bottom:14px}
@@ -251,7 +251,20 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
 .nvx{margin-top:10px;background:rgba(255,255,255,.16);border-radius:12px;padding:4px 12px;font-size:14px}
 .nvl{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.22)}.nvl:last-child{border:0}.nvl span:nth-child(2){flex:1}.nvl span:first-child{opacity:.75;width:14px}
 .nvs{font-size:12px;opacity:.9;padding:6px 0 4px}
+nav button.logo{background:#000!important;color:var(--ac);flex:1.15;display:flex;align-items:center;justify-content:center;padding:0 2px;border:1px solid transparent}
+nav button.logo svg{display:block;width:24px;height:24px}
+nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.logo:not(.on){border-color:#2a2d34}}
+:root[data-theme="dark"] nav button.logo:not(.on){border-color:#2a2d34}
+#splash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100;background:#e8590c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .spc{display:flex;flex-direction:column;align-items:center;gap:14px}#splash .spc svg{width:96px;height:96px;display:block}
+#splash .spn{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1}#splash .spt{font-size:14px;opacity:.88}
+#splash .spb{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 48px);width:56px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+#splash .spb i{display:block;height:100%;width:0;background:#fff;animation:spl 3s linear forwards}@keyframes spl{to{width:100%}}
 </style></head><body>
+<div id="splash" aria-hidden="true"><div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div></div>
+<script>(function(){try{var d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),e=document.getElementById("splash");if(localStorage.getItem("hiit.splash")===k)e.remove();else localStorage.setItem("hiit.splash",k)}catch(x){}})()</script>
 
 <main id="main">
 <section id="v-timer">
@@ -343,7 +356,7 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
 </section>
 
 <section id="v-settings" hidden>
- <div class="ph"><h2>Settings</h2></div>
+ <div class="ph"><h2>Einstellungen</h2></div>
  <div class="grp"><button class="ir" data-act="goSet" data-p="setyou"><span class="av" id="sav">·</span><span class="t"><b id="snm">Über dich</b><small>Name, Wochenziel, Beschwerden, Ausstattung</small></span><span class="ch">›</span></button></div>
  <div class="sct">Daten</div>
  <div class="grp">
@@ -363,6 +376,7 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
  </div>
  <p class="mu" id="verp" style="text-align:center;font-size:12px;margin:18px 0 2px"></p>
  <p class="mu" id="diag" style="text-align:center;font-size:11px;margin:0 0 8px"></p>
+ <div style="text-align:center"><button class="lnk" data-act="splashTest">Willkommensbild ansehen</button></div>
 </section>
 
 <section id="v-setyou" hidden>
@@ -447,7 +461,7 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
 
 </main>
 <nav>
- <button data-tab="ex" class="ico" aria-label="Übungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/><rect x="0" y="212" width="18" height="88" rx="9"/><rect x="494" y="212" width="18" height="88" rx="9"/></svg></button><button data-tab="routines" class="ico" aria-label="Pläne"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><circle cx="36" cy="79" r="36"/><circle cx="36" cy="255" r="36"/><circle cx="36" cy="433" r="36"/><rect x="134" y="46" width="378" height="66" rx="33"/><rect x="134" y="222" width="378" height="66" rx="33"/><rect x="134" y="400" width="378" height="66" rx="33"/></svg></button><button data-tab="timer" class="on">Start</button><button data-tab="ai" class="ico" aria-label="AI Coach"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg></button><button data-tab="settings" class="ico" aria-label="Settings"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 2.2h3.2l.45 2.4c.62.2 1.2.44 1.75.76l2.15-1.05 2.26 2.26-1.05 2.15c.32.55.56 1.13.76 1.75l2.4.45v3.2l-2.4.45c-.2.62-.44 1.2-.76 1.75l1.05 2.15-2.26 2.26-2.15-1.05c-.55.32-1.13.56-1.75.76l-.45 2.4h-3.2l-.45-2.4c-.62-.2-1.2-.44-1.75-.76l-2.15 1.05-2.26-2.26 1.05-2.15c-.32-.55-.56-1.13-.76-1.75l-2.4-.45v-3.2l2.4-.45c.2-.62.44-1.2.76-1.75L4.3 6.57l2.26-2.26 2.15 1.05c.55-.32 1.13-.56 1.75-.76l.45-2.4zM12 15.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg></button>
+ <button data-tab="ex" class="ico" aria-label="Übungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/><rect x="0" y="212" width="18" height="88" rx="9"/><rect x="494" y="212" width="18" height="88" rx="9"/></svg></button><button data-tab="routines" class="ico" aria-label="Pläne"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><circle cx="36" cy="79" r="36"/><circle cx="36" cy="255" r="36"/><circle cx="36" cy="433" r="36"/><rect x="134" y="46" width="378" height="66" rx="33"/><rect x="134" y="222" width="378" height="66" rx="33"/><rect x="134" y="400" width="378" height="66" rx="33"/></svg></button><button data-tab="timer" class="on logo" aria-label="Start"><svg viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="currentColor" stroke="none"/></svg></button><button data-tab="ai" class="ico" aria-label="AI Coach"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg></button><button data-tab="settings" class="ico" aria-label="Einstellungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 2.2h3.2l.45 2.4c.62.2 1.2.44 1.75.76l2.15-1.05 2.26 2.26-1.05 2.15c.32.55.56 1.13.76 1.75l2.4.45v3.2l-2.4.45c-.2.62-.44 1.2-.76 1.75l1.05 2.15-2.26 2.26-2.15-1.05c-.55.32-1.13.56-1.75.76l-.45 2.4h-3.2l-.45-2.4c-.62-.2-1.2-.44-1.75-.76l-2.15 1.05-2.26-2.26 1.05-2.15c-.32-.55-.56-1.13-.76-1.75l-2.4-.45v-3.2l2.4-.45c.2-.62.44-1.2.76-1.75L4.3 6.57l2.26-2.26 2.15 1.05c.55-.32 1.13-.56 1.75-.76l.45-2.4zM12 15.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg></button>
 </nav>
 <div id="probe" style="position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)"></div>
 <div id="upd" hidden><span>Neue Version verfügbar</span><button class="s p" data-act="reload">Neu laden</button></div>
@@ -474,8 +488,8 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="2.9";
-const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
+const APP_VER="3.1";
+const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
 const IC_HIST='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',IC_EDIT='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',IC_UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
@@ -662,7 +676,7 @@ const ui={
  async ask(){
   let key="",model="gemini-flash-latest",an="",eq="",nm="",mem="",gl=0;try{key=(localStorage.getItem("hiit.gkey")||"").trim();model=(localStorage.getItem("hiit.gmodel")||model).trim();an=(localStorage.getItem("hiit.anam")||"").trim();eq=(localStorage.getItem("hiit.equip")||"").trim();nm=(localStorage.getItem("hiit.name")||"").trim();mem=(localStorage.getItem("hiit.mem")||"").trim();gl=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}
   let fb2="gemini-flash-lite-latest";try{const v=localStorage.getItem("hiit.gmodel2");if(v!==null)fb2=v.trim()}catch(e){}
-  if(!key){ui.chat.push({r:"c",t:"Bitte zuerst im Tab „Settings“ deinen Gemini-API-Schlüssel eintragen.",err:1});ui.chatr();return}
+  if(!key){ui.chat.push({r:"c",t:"Bitte zuerst im Tab „Einstellungen“ deinen Gemini-API-Schlüssel eintragen.",err:1});ui.chatr();return}
   ui.busy=true;ui.bmsg="";ui.chatr();const tries=[];let kb=0;
   try{const d=Store.d,c=d.cfg,
     list=d.ex.map(e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht",favorit:!!e.fav,vorschlag_kg:(ui.sug(e.id)||{}).v||null,zeit_sek:e.time||null,einseitig:!!e.sides})),
@@ -805,8 +819,9 @@ const ui={
    const sys='Du bist Nivo, der Trainings-Coach in einer HIIT-App. Antworte auf Deutsch in der Du-Form. Formuliere eine kurze Begründung (höchstens 2 Sätze, höchstens 35 Wörter), warum heute dieses Training empfohlen wird. Nutze nur die gegebenen Fakten und erfinde nichts. Antworte als JSON: {"begruendung":"..."}.',
     txt="NAME: "+(ld("hiit.name")||"unbekannt")+"\nEMPFOHLEN: "+p.group+(p.custom?" (zusammengestelltes Training)":" mit dem Plan \""+p.plan.name+"\"")+"\nLETZTES TRAINING DIESER MUSKELGRUPPE: "+(p.days===null?"noch nie":p.days===0?"heute":p.days+" Tage her")+"\nÜBUNGEN: "+exn.join(", ")+"\nDAUER: ca. "+p.min+" Minuten\nWOCHENZIEL: "+(ld("hiit.goal")||"keins")+", diese Woche bisher "+ui.weekCount()+"\nHEUTE SCHON TRAINIERT: "+(today?"ja":"nein")+"\nBESCHWERDEN: "+(ld("hiit.anam")||"keine").slice(0,300)+"\nNOTIZEN: "+(ld("hiit.mem")||"keine").slice(-400);
    text=await ui.nvGem(sys,txt)}catch(e){}
-  if(ui.nv&&ui.nv.tok===tok){ui.nv.text=text;ui.nv.loading=false;ui.nvr()}},
- nvr(){const el=$("#nv");if(!el)return;let S=ui.nv;if(S&&S.n!==Store.d.log.length)ui.nv=S=null;
+  if(ui.nv&&ui.nv.tok===tok){ui.nv.text=text;ui.nv.loading=false;try{localStorage.setItem("hiit.nv",JSON.stringify({day:new Date().toDateString(),k:i,n:n0,g:p.group,text}))}catch(e){}ui.nvr()}},
+ nvRestore(){let c=null;try{c=JSON.parse(localStorage.getItem("hiit.nv")||"null")}catch(e){}if(!c||c.day!==new Date().toDateString()||c.n!==Store.d.log.length)return null;const p=ui.nvCand()[c.k];if(!p||p.group!==c.g)return null;return ui.nv={k:c.k,pick:p,text:c.text,n:c.n,open:false}},
+ nvr(){const el=$("#nv");if(!el)return;let S=ui.nv;if(S&&S.n!==Store.d.log.length)ui.nv=S=null;if(!S)S=ui.nvRestore();
   const hd=t=>`<div class="nvh">${IC_STAR}<span>${t}</span></div>`;
   if(!S){el.innerHTML=hd("Nivo")+`<div class="nvt">Was ist heute dran?</div><button class="nvb w" data-act="nvGo">Nivos Empfehlung für heute</button>`;return}
   if(S.none){el.innerHTML=hd("Nivo")+`<div class="nvt">Noch keine Empfehlung</div><div class="nvr">Lege zuerst Übungen mit Muskelgruppen an, dann kann Nivo etwas vorschlagen.</div>`;return}
@@ -820,7 +835,7 @@ const ui={
  resume(){let st=null;try{st=JSON.parse(localStorage.getItem("hiit.run"))}catch(e){}if(!st||!st.ph||!st.ph.length)return;if(Date.now()-st.hb>6*36e5){Eng.clr();return}
   ui.rs=st;const p=st.ph[st.i]||{};$("#rsx").textContent="„"+st.name+"“, gestartet um "+new Date(st.t0).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+". Zuletzt aktiv: "+(p.t==="p"?"Countdown":(p.n||"")+(p.side?" ("+(p.side===1?"links":"rechts")+")":""))+".";$("#rs").hidden=false},
  gerr(e){const b=ui.gerr0(e),c=e&&e.st,m=String((e&&e.message)||e||"");
-  if(e&&e.to)return"Google hat nach 60 Sekunden nicht geantwortet (Zeitüberschreitung). Das Modell denkt wohl zu lange oder ist überlastet. Wähle in den Settings ein schnelleres Modell, zum Beispiel gemini-flash-lite-latest.";
+  if(e&&e.to)return"Google hat nach 60 Sekunden nicht geantwortet (Zeitüberschreitung). Das Modell denkt wohl zu lange oder ist überlastet. Wähle in den Einstellungen ein schnelleres Modell, zum Beispiel gemini-flash-lite-latest.";
   return b+(c?"\n\nDetails: HTTP "+c+(m&&m!==String(c)?" · "+m.slice(0,200):""):m?"\n\nDetails: "+m.slice(0,120):"")},
  async gping(k,mdl){const t0=Date.now(),sec=()=>((Date.now()-t0)/1000).toFixed(1)+" s",
    go=async tc=>{const gc={maxOutputTokens:64};if(tc)gc.thinkingConfig=tc;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
@@ -830,13 +845,13 @@ const ui={
   try{try{await go(tc)}catch(e){if(e.st===400&&!/api key/i.test(e.message)){note=" (ohne Thinking-Einstellung)";await go(null)}else throw e}return mdl+": ok in "+sec()+note}
   catch(e){return mdl+": "+(e.name==="AbortError"?"keine Antwort nach 30 s":e.st?"HTTP "+e.st+" · "+String(e.message).slice(0,120):"Netzfehler ("+String(e.message).slice(0,40)+")")+" nach "+sec()}},
  gerr0(e){const c=e.st,m=String(e.message||e);
-  if(c===400&&/api key/i.test(m))return"Der Gemini-Schlüssel ist ungültig. Prüfe ihn in den Settings.";
+  if(c===400&&/api key/i.test(m))return"Der Gemini-Schlüssel ist ungültig. Prüfe ihn in den Einstellungen.";
   if(c===400)return"Die Anfrage wurde abgelehnt. Versuche es mit einer kürzeren Nachricht oder einem anderen Modell.";
-  if(c===401||c===403)return"Zugriff verweigert. Prüfe den Schlüssel in den Settings und ob er auf deine App-Adresse eingeschränkt ist.";
-  if(c===404)return"Das Modell wurde nicht gefunden. Wähle in den Settings über „Verbindung testen und Modelle laden“ ein anderes.";
+  if(c===401||c===403)return"Zugriff verweigert. Prüfe den Schlüssel in den Einstellungen und ob er auf deine App-Adresse eingeschränkt ist.";
+  if(c===404)return"Das Modell wurde nicht gefunden. Wähle in den Einstellungen über „Verbindung testen und Modelle laden“ ein anderes.";
   if(c===429)return"Das kostenlose Kontingent ist gerade aufgebraucht. Warte ein paar Minuten oder wähle ein anderes Modell.";
   if(c>=500)return"Google ist gerade überlastet. Versuche es in einer Minute erneut.";
-  if(e.name==="TypeError"||/failed to fetch|network/i.test(m))return"Die Anfrage hat Google nicht erreicht oder Google hat die Verbindung abgebrochen. Mögliche Ursachen: schwaches Netz oder Netzwechsel, VPN, iCloud Privater Relay oder ein Inhaltsblocker, oder Google ist überlastet. Tippe in den Settings auf „Verbindung testen“, das prüft beide Modelle einzeln.";
+  if(e.name==="TypeError"||/failed to fetch|network/i.test(m))return"Die Anfrage hat Google nicht erreicht oder Google hat die Verbindung abgebrochen. Mögliche Ursachen: schwaches Netz oder Netzwechsel, VPN, iCloud Privater Relay oder ein Inhaltsblocker, oder Google ist überlastet. Tippe in den Einstellungen auf „Verbindung testen“, das prüft beide Modelle einzeln.";
   return"Fehler: "+m.slice(0,160)},
  diag(){try{const c=getComputedStyle($("#probe")),m=u=>{const d=document.createElement("div");d.style.cssText="position:fixed;visibility:hidden;width:0;height:"+u;document.body.appendChild(d);const h=Math.round(d.getBoundingClientRect().height);d.remove();return h},vv=window.visualViewport;
   $("#diag").textContent="Fenster "+innerWidth+"×"+innerHeight+" · Bildschirm "+screen.width+"×"+screen.height+" · vh/svh/lvh/dvh "+[m("100vh"),m("100svh"),m("100lvh"),m("100dvh")].join("/")+" · vv "+(vv?Math.round(vv.height)+"@"+Math.round(vv.offsetTop):"-")+" · Seite "+Math.round(document.body.getBoundingClientRect().height)+" · Leiste unten "+Math.round($("nav").getBoundingClientRect().bottom)+" · Rand "+c.paddingTop+"/"+c.paddingBottom+" · Home-App "+(navigator.standalone?"ja":"nein")}catch(e){}},
@@ -987,7 +1002,7 @@ $("#rf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.
   if(!confirm("Aktuelle Daten durch die Sicherung ersetzen?"))return;d.bk=Date.now();await Store.restore(d,j.chat,j.prefs);location.reload()}catch(x){toast("Datei nicht lesbar.")}});
 {const l=ui.log,s=ui.setup;
  ui.log=function(){l.call(ui);$("#bkinfo").textContent=bkTxt()};
- ui.setup=function(){s.call(ui);const d=Store.d,n=bkDays();ui.goalTxt();ui.nvr();$("#bkhint").textContent=(d.log.length||d.routines.length)&&(n===null||n>=14)?"Tipp: Sicherung f\u00e4llig (Settings \u2192 Datensicherung).":""}}
+ ui.setup=function(){s.call(ui);const d=Store.d,n=bkDays();ui.goalTxt();ui.nvr();$("#bkhint").textContent=(d.log.length||d.routines.length)&&(n===null||n>=14)?"Tipp: Sicherung f\u00e4llig (Einstellungen \u2192 Datensicherung).":""}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 {const l0=ui.lbl;ui.lbl=function(){l0.call(ui);ui.plans();ui.order();ui.estUpd()}}
@@ -1098,6 +1113,7 @@ Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push
  document.addEventListener("touchstart",e=>{if(ui.swOpen&&!ui.swOpen.contains(e.target)){closeIt(ui.swOpen,true);ui.swOpen=null}},{passive:true,capture:true});
  document.addEventListener("click",e=>{const o=ui.swOpen;if(swiped||(o&&o.contains(e.target)&&!e.target.closest(".swb"))){if(!swiped&&o){closeIt(o,true);ui.swOpen=null}e.stopPropagation();e.preventDefault()}},true)}
 Object.assign(A,{
+ splashTest(){showSplash(true)},
  nvGo(){ui.nvRun(0)},
  nvNext(){ui.nvRun(((ui.nv&&ui.nv.k)||0)+1)},
  nvPlan(){if(!ui.nv||!ui.nv.pick)return;ui.nv.open=!ui.nv.open;ui.nvr()},
@@ -1125,5 +1141,13 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
 document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();ui.send()}});
 addEventListener("resize",()=>ui.aip());
 Store.load().then(()=>{ui.tm();ui.sync();ui.vcheck();ui.resume()});
+const SPH='<div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div>';
+function endSplash(sp,force){sp.classList.add("out");setTimeout(()=>sp.remove(),450);if(force)return;try{if(Eng.run)return;ui.tab("timer");ui.nvr();if(!ui.nv)ui.nvRun(0)}catch(e){}}
+function showSplash(force){const d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+ if(!force){try{if(localStorage.getItem("hiit.splash")===k)return;localStorage.setItem("hiit.splash",k)}catch(e){}}
+ let sp=document.getElementById("splash");if(sp)sp.remove();sp=document.createElement("div");sp.id="splash";sp.setAttribute("aria-hidden","true");sp.innerHTML=SPH;document.body.appendChild(sp);
+ setTimeout(()=>endSplash(sp,force),3000)}
+{const sp=document.getElementById("splash");if(sp)setTimeout(()=>endSplash(sp,false),3000)}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!document.getElementById("splash")&&!Eng.run)showSplash(false)});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-(ui.vt||0)>3e5){ui.vt=Date.now();ui.vcheck()}});
 </script></body></html>
