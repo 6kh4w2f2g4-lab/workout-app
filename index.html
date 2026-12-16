@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="2.8">
+<meta name="app-version" content="2.9">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -236,14 +236,31 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
 #v-ai #aih{zoom:calc(1/var(--fz))}
 #chat{padding-bottom:calc(28px*var(--fz))}
 #v-ai .chatin{bottom:calc((64px + env(safe-area-inset-bottom,0px))/var(--fz))}
+#setup #goal{padding:14px}
+.wk1{display:flex;align-items:center;gap:14px}.wkt{flex:1}.wkt small{font-size:12px}.wkt b{display:block;font-size:18px;font-weight:600}
+.wks{text-align:center;color:var(--ac)}.wks svg{display:block;margin:0 auto}.wks b{display:block;font-size:17px;line-height:1;color:var(--tx)}.wks small{font-size:11px}
+.wkd{display:flex;justify-content:space-between;margin-top:12px}.wkd>div{text-align:center;font-size:11px;color:var(--mu);width:36px}
+.wkd i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(120,120,128,.16);margin:0 auto 3px;color:#fff}
+.wkd .on i{background:var(--ac)}.wkd .td i{box-shadow:inset 0 0 0 2px var(--ac)}.wkd .on.td i{box-shadow:none}.wkd .td{color:var(--tx);font-weight:600}
+.nvc{background:var(--ac);color:#fff;border-radius:18px;padding:14px;margin-bottom:14px}
+.nvh{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.92}.nvh svg{width:14px;height:14px}
+.nvt{font-size:22px;font-weight:700;margin:4px 0 2px}.nvr{font-size:14px;opacity:.95;line-height:1.4}
+.nvbs{display:flex;gap:8px;margin-top:12px}.nvb{border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600;flex:1;white-space:nowrap}
+.nvb.w{background:#fff;color:var(--ac)}.nvb.g{background:rgba(255,255,255,.22);color:#fff}.nvb.sq{flex:0 0 auto;display:flex;align-items:center;justify-content:center;padding:10px 14px}
+.nvc>.nvb{width:100%;margin-top:10px;display:block}
+.nvx{margin-top:10px;background:rgba(255,255,255,.16);border-radius:12px;padding:4px 12px;font-size:14px}
+.nvl{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.22)}.nvl:last-child{border:0}.nvl span:nth-child(2){flex:1}.nvl span:first-child{opacity:.75;width:14px}
+.nvs{font-size:12px;opacity:.9;padding:6px 0 4px}
 </style></head><body>
 
 <main id="main">
 <section id="v-timer">
  <div id="setup">
   <div class="row"><h1 class="hero" id="hero">Hi</h1><button id="aib" data-act="goAI"><span class="star"></span>Nivo</button></div>
-  <div class="seg ios" id="tmseg" style="margin:6px 0 14px"><button data-act="tmode" data-m="plan">Trainingsplan auswählen</button><button data-act="tmode" data-m="create">Trainingsplan erstellen</button></div>
-  <div class="card gcard" id="goal" hidden></div>
+  <div class="card" id="goal"></div>
+  <div class="nvc" id="nv"></div>
+  <h3 class="sec" id="h-self">Selbst trainieren</h3>
+  <div class="seg ios" id="tmseg" style="margin:0 0 14px"><button data-act="tmode" data-m="plan">Trainingsplan auswählen</button><button data-act="tmode" data-m="create">Trainingsplan erstellen</button></div>
   <h3 class="sec" id="h-set">Ablauf</h3>
   <div class="card" id="c1">
    <div class="lr"><span>Übung</span><span class="cc"><input type="number" class="numi" id="workn" min="0" max="600" inputmode="numeric" aria-label="Übung in Sekunden"><span class="u">Sek.</span><span class="stp"><button data-act="step" data-k="work" data-d="-5" aria-label="Übung kürzer">−</button><button data-act="step" data-k="work" data-d="5" aria-label="Übung länger">+</button></span></span></div>
@@ -457,7 +474,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="2.8";
+const APP_VER="2.9";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -758,7 +775,44 @@ const ui={
   if(f==="leicht")return{v:w+st,why:"zuletzt „zu leicht“ bei "+ui.kg(w)};if(f==="schwer")return{v:Math.max(0,w-st),why:"zuletzt „zu schwer“ bei "+ui.kg(w)};return null},
  sugHtml(id){const g=ui.sug(id);if(!g||ui.wcur(id)===g.v)return"";return`<div style="margin-top:6px"><small>Vorschlag: <b>${ui.kg(g.v)}</b> (${g.why})</small> <button class="s" data-act="takeSug" data-id="${id}">Übernehmen</button></div>`},
  weekCount(){const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return Store.d.log.filter(l=>l.ts>=x.getTime()).length},
- goalTxt(){let g=0;try{g=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}const el=$("#goal");if(!g){el.hidden=true;return}const n=ui.weekCount(),p=Math.min(1,n/g),C=138.2;el.innerHTML=`<svg width="54" height="54" viewBox="0 0 54 54" role="img" aria-label="Wochenziel ${n} von ${g}"><circle cx="27" cy="27" r="22" fill="none" stroke="rgba(120,120,128,.22)" stroke-width="7"/>${p>0?`<circle cx="27" cy="27" r="22" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(p*C).toFixed(1)} ${C}" transform="rotate(-90 27 27)"/>`:""}</svg><div><div class="mu" style="font-size:12px">Wochenziel</div><div style="font-size:18px;font-weight:600">${n} von ${g} <span class="mu" style="font-size:13px;font-weight:400">Trainings</span></div></div>`;el.hidden=false},
+ goalTxt(){let g=0;try{g=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}const el=$("#goal"),L=Store.d.log,now=new Date(),dk=x=>{const y=new Date(x);return new Date(y.getFullYear(),y.getMonth(),y.getDate()).getTime()},t0=dk(now),dow=(now.getDay()+6)%7,days=new Set(L.map(l=>dk(l.ts))),n=ui.weekCount(),p=Math.min(1,g?n/g:n/7),C=163.4;
+  let st=0;const dt=new Date(t0);if(!days.has(dt.getTime()))dt.setDate(dt.getDate()-1);while(days.has(dt.getTime())){st++;dt.setDate(dt.getDate()-1)}
+  const nm=["Mo","Di","Mi","Do","Fr","Sa","So"],cells=nm.map((l,i)=>{const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow+i).getTime(),on=days.has(t);return`<div class="${on?"on ":""}${t===t0?"td":""}"><i>${on?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':""}</i>${l}</div>`}).join("");
+  const txt=g?(n>=g?"Ziel erreicht":"Noch "+(g-n)+(g-n>1?" Trainings":" Training")):n+(n===1?" Training":" Trainings");
+  el.innerHTML=`<div class="wk1"><svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-label="Woche"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(120,120,128,.22)" stroke-width="8"/>${p>0?`<circle cx="32" cy="32" r="26" fill="none" stroke="var(--ac)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(p*C).toFixed(1)} ${C}" transform="rotate(-90 32 32)"/>`:""}<text x="32" y="38" text-anchor="middle" font-size="${g?17:20}" font-weight="700" fill="currentColor">${g?n+"/"+g:n}</text></svg><div class="wkt"><small class="mu">${g?"Wochenziel":"Diese Woche"}</small><b>${txt}</b></div><div class="wks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .5 1.5 1.5 2 2 2 0-3-1-5 1-8z"/></svg><b>${st}</b><small>Serie</small></div></div><div class="wkd">${cells}</div>`},
+ nvCand(){const d=Store.d,c=d.cfg,now=Date.now(),DAY=864e5,byId=new Map(d.ex.map(e=>[e.id,e])),byName=new Map(d.ex.map(e=>[e.name,e])),exs=d.ex.filter(e=>!ui.hurt(e.id)),grp=new Map();
+  exs.forEach(e=>ui.mg(e).forEach(m=>{const k=m.toLowerCase();if(!grp.has(k))grp.set(k,{name:m,ids:[],last:0});grp.get(k).ids.push(e.id)}));
+  d.log.forEach(l=>{(l.ex||(l.rows||[]).map(r=>r.n)).forEach(nm=>{const e=byName.get(nm);if(e)ui.mg(e).forEach(m=>{const g=grp.get(m.toLowerCase());if(g&&l.ts>g.last)g.last=l.ts})})});
+  const recent=d.log.filter(l=>now-l.ts<20*36e5).map(l=>l.name);
+  const sc=g=>g.last?Math.min(14,(now-g.last)/DAY):14;return[...grp.values()].filter(g=>g.ids.length>=3).sort((a,b)=>sc(b)-sc(a)||b.ids.length-a.ids.length).map(g=>{const set=new Set(g.ids);let best=null,bs=-1;
+   d.routines.forEach(r=>{const ids=r.exIds.filter(id=>byId.has(id)&&!ui.hurt(id));if(!ids.length||recent.includes(r.name))return;const cnt=ids.filter(id=>set.has(id)).length;if(cnt<2)return;const sc=cnt/ids.length+cnt/100;if(sc>bs){bs=sc;best={id:r.id,name:r.name,exIds:ids,work:r.work,rest:r.rest,rounds:r.rounds,mode:r.mode||"seq",ov:r.ov||{}}}});
+   let custom=false;if(!best){custom=true;const ids=g.ids.slice().sort((a,b)=>(byId.get(b).fav?1:0)-(byId.get(a).fav?1:0)).slice(0,6);best={id:null,name:"Nivo: "+g.name,exIds:ids,work:c.work,rest:c.rest,rounds:c.rounds,mode:c.mode||"seq",ov:{}}}
+   return{group:g.name,days:g.last?Math.floor((now-g.last)/DAY):null,plan:best,custom,min:Math.max(1,Math.round(ui.tot(best.exIds,best.ov,best.work,best.rest,best.rounds)/60))}})},
+ nvLocal(p){const w=p.days===null?"noch nie":p.days===0?"heute":p.days===1?"gestern":"vor "+p.days+" Tagen";return p.group+" hast du "+w+" trainiert. "+(p.custom?"Nivo hat dir "+p.plan.exIds.length+" passende Übungen zusammengestellt":"„"+p.plan.name+"“ deckt das am besten ab")+", ca. "+p.min+" Minuten."},
+ async nvGem(sys,txt){let k="",m1="",m2="",nt=[];try{k=localStorage.getItem("hiit.gkey")||"";m1=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";const v=localStorage.getItem("hiit.gmodel2");m2=v===null?"gemini-flash-lite-latest":v;nt=JSON.parse(localStorage.getItem("hiit.nothink")||"[]")}catch(e){}
+  if(!k)throw new Error("kein Schlüssel");
+  const once=async(m,tc)=>{const gc={responseMimeType:"application/json",temperature:.5};if(tc)gc.thinkingConfig=tc;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000);
+   try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:txt}]}],generationConfig:gc}),signal:ac.signal});
+    let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
+    const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(x=>x.text||"").join(""),o=JSON.parse(t).begruendung;if(typeof o!=="string"||o.trim().length<8)throw new Error("leer");return o.trim().slice(0,320)}finally{clearTimeout(to)}};
+  for(const m of [m1,m2].filter(Boolean)){const tc=nt.includes(m)?null:/gemini-2\./.test(m)?{thinkingBudget:512}:/^gemini-/.test(m)?{thinkingLevel:"low"}:null;
+   try{try{return await once(m,tc)}catch(e){if(e.st===400&&tc&&!/api key/i.test(e.message))return await once(m,null);throw e}}catch(e){if(e.st===400&&/api key/i.test(e.message))throw e}}
+  throw new Error("keine Antwort")},
+ async nvRun(k){const L=ui.nvCand(),n0=Store.d.log.length;if(!L.length){ui.nv={none:1,n:n0};ui.nvr();return}
+  const i=((k%L.length)+L.length)%L.length,p=L[i],tok={};ui.nv={k:i,pick:p,loading:true,n:n0,open:false,tok};ui.nvr();
+  let text=ui.nvLocal(p);
+  try{const d=Store.d,ld=localStorage.getItem.bind(localStorage),exn=p.plan.exIds.map(id=>(d.ex.find(e=>e.id===id)||{}).name).filter(Boolean),dk=x=>new Date(x).toDateString(),today=d.log.some(l=>dk(l.ts)===dk(Date.now()));
+   const sys='Du bist Nivo, der Trainings-Coach in einer HIIT-App. Antworte auf Deutsch in der Du-Form. Formuliere eine kurze Begründung (höchstens 2 Sätze, höchstens 35 Wörter), warum heute dieses Training empfohlen wird. Nutze nur die gegebenen Fakten und erfinde nichts. Antworte als JSON: {"begruendung":"..."}.',
+    txt="NAME: "+(ld("hiit.name")||"unbekannt")+"\nEMPFOHLEN: "+p.group+(p.custom?" (zusammengestelltes Training)":" mit dem Plan \""+p.plan.name+"\"")+"\nLETZTES TRAINING DIESER MUSKELGRUPPE: "+(p.days===null?"noch nie":p.days===0?"heute":p.days+" Tage her")+"\nÜBUNGEN: "+exn.join(", ")+"\nDAUER: ca. "+p.min+" Minuten\nWOCHENZIEL: "+(ld("hiit.goal")||"keins")+", diese Woche bisher "+ui.weekCount()+"\nHEUTE SCHON TRAINIERT: "+(today?"ja":"nein")+"\nBESCHWERDEN: "+(ld("hiit.anam")||"keine").slice(0,300)+"\nNOTIZEN: "+(ld("hiit.mem")||"keine").slice(-400);
+   text=await ui.nvGem(sys,txt)}catch(e){}
+  if(ui.nv&&ui.nv.tok===tok){ui.nv.text=text;ui.nv.loading=false;ui.nvr()}},
+ nvr(){const el=$("#nv");if(!el)return;let S=ui.nv;if(S&&S.n!==Store.d.log.length)ui.nv=S=null;
+  const hd=t=>`<div class="nvh">${IC_STAR}<span>${t}</span></div>`;
+  if(!S){el.innerHTML=hd("Nivo")+`<div class="nvt">Was ist heute dran?</div><button class="nvb w" data-act="nvGo">Nivos Empfehlung für heute</button>`;return}
+  if(S.none){el.innerHTML=hd("Nivo")+`<div class="nvt">Noch keine Empfehlung</div><div class="nvr">Lege zuerst Übungen mit Muskelgruppen an, dann kann Nivo etwas vorschlagen.</div>`;return}
+  if(S.loading){el.innerHTML=hd("Nivo empfiehlt heute")+`<div class="nvt">${esc(S.pick.group)}</div><div class="nvr">Nivo überlegt …</div>`;return}
+  const p=S.pick,pl=p.plan,d=Store.d,rows=pl.exIds.map((id,i)=>{const e=d.ex.find(x=>x.id===id);return e?`<div class="nvl"><span>${i+1}</span><span>${esc(e.name)}</span><span>${pl.ov[id]||e.time||pl.work} s</span></div>`:""}).join("");
+  el.innerHTML=hd("Nivo empfiehlt heute")+`<div class="nvt">${esc(p.group)}</div><div class="nvr">${esc(S.text)}</div><div class="nvx" ${S.open?"":"hidden"}>${rows}<div class="nvs">${pl.rounds} Runden · ${pl.work} s Übung · ${pl.rest} s Pause · ca. ${p.min} min</div></div><div class="nvbs"><button class="nvb g" data-act="nvPlan">${S.open?"Ausblenden":"Plan anzeigen"}</button><button class="nvb w" data-act="nvStart">Start</button><button class="nvb g sq" data-act="nvNext" aria-label="Neuer Vorschlag">${IC_RETRY}</button></div>`},
  async bkp(){$("#bkinfo").textContent=bkTxt();let t="";
   try{if(navigator.storage){const p=navigator.storage.persisted?await navigator.storage.persisted():null,e=navigator.storage.estimate?await navigator.storage.estimate():null;
    t=(p===null?"":"Dauerhafter Speicher: "+(p?"gewährt":"nicht gewährt")+"\n")+(e&&e.usage!=null?"Belegt: "+(e.usage/1048576).toFixed(1).replace(".",",")+" MB"+(e.quota?" von "+Math.round(e.quota/1048576)+" MB":"")+"\n":"")+"Speicher: "+(Store.be==="idb"?"IndexedDB":"Browser-Speicher")}}catch(x){}
@@ -862,7 +916,7 @@ ${p.id?`<div class="grp"><button class="ir del" data-act="pdel" data-t="Plan lö
   $("#loglist").innerHTML=L.length?L.map(l=>`<div class="it"><div class="row"><div><b>${esc(l.name)}</b> ${l.done?"✓":"<small>(abgebrochen)</small>"}<br><small>${new Date(l.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${fmt(l.secs)} min · ${l.rounds} Runden · ${l.work}s/${l.rest}s</small><br><small>${esc(l.ex.join(", "))}</small></div><div class="acts">${l.rows?`<button class="s" data-act="openLog" data-id="${l.id}">Details</button>`:""}<button class="s" data-act="delLog" data-id="${l.id}" data-t="Löschen">Löschen</button></div></div></div>`).join(""):'<p class="mu">Noch keine Einträge.</p>'}};
 
 /* ===== Aktionen ===== */
-function begin(name){const d=Store.d,c=d.cfg,r=c.plan&&d.routines.find(x=>x.id===c.plan);
+function begin(name,x){const d=Store.d,c=d.cfg,r=x||(c.plan&&d.routines.find(x=>x.id===c.plan));
  if(r&&ui.po&&ui.po.id===r.id){r.exIds=ui.po.ids.filter(id=>d.ex.some(e=>e.id===id));r.ov=Object.assign({},ui.po.ov);Store.save()}
  const s0=r?{work:r.work,rest:r.rest,rounds:r.rounds,mode:r.mode||"seq"}:{work:c.work,rest:c.rest,rounds:c.rounds,mode:c.mode},ov=(r?r.ov:c.ov)||{},
   ex=(r?r.exIds:c.sel).map(id=>d.ex.find(e=>e.id===id)).filter(Boolean),dur={};
@@ -933,7 +987,7 @@ $("#rf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.
   if(!confirm("Aktuelle Daten durch die Sicherung ersetzen?"))return;d.bk=Date.now();await Store.restore(d,j.chat,j.prefs);location.reload()}catch(x){toast("Datei nicht lesbar.")}});
 {const l=ui.log,s=ui.setup;
  ui.log=function(){l.call(ui);$("#bkinfo").textContent=bkTxt()};
- ui.setup=function(){s.call(ui);const d=Store.d,n=bkDays();ui.goalTxt();$("#bkhint").textContent=(d.log.length||d.routines.length)&&(n===null||n>=14)?"Tipp: Sicherung f\u00e4llig (Settings \u2192 Datensicherung).":""}}
+ ui.setup=function(){s.call(ui);const d=Store.d,n=bkDays();ui.goalTxt();ui.nvr();$("#bkhint").textContent=(d.log.length||d.routines.length)&&(n===null||n>=14)?"Tipp: Sicherung f\u00e4llig (Settings \u2192 Datensicherung).":""}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
 {const l0=ui.lbl;ui.lbl=function(){l0.call(ui);ui.plans();ui.order();ui.estUpd()}}
@@ -1044,6 +1098,10 @@ Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push
  document.addEventListener("touchstart",e=>{if(ui.swOpen&&!ui.swOpen.contains(e.target)){closeIt(ui.swOpen,true);ui.swOpen=null}},{passive:true,capture:true});
  document.addEventListener("click",e=>{const o=ui.swOpen;if(swiped||(o&&o.contains(e.target)&&!e.target.closest(".swb"))){if(!swiped&&o){closeIt(o,true);ui.swOpen=null}e.stopPropagation();e.preventDefault()}},true)}
 Object.assign(A,{
+ nvGo(){ui.nvRun(0)},
+ nvNext(){ui.nvRun(((ui.nv&&ui.nv.k)||0)+1)},
+ nvPlan(){if(!ui.nv||!ui.nv.pick)return;ui.nv.open=!ui.nv.open;ui.nvr()},
+ nvStart(){const S=ui.nv;if(!S||!S.pick)return;const pl=S.pick.plan;if(pl.id){A.runRoutine({dataset:{id:pl.id}});return}ui.po=null;ui.tab("timer");begin(pl.name,pl)},
  fzstep(b){let v=ui.fz()+ +b.dataset.d;v=Math.max(85,Math.min(125,v));try{localStorage.setItem("hiit.fz",String(v))}catch(e){}ui.sinfo()},
  fzreset(){try{localStorage.removeItem("hiit.fz")}catch(e){}ui.sinfo()},
  pmenu(b){const m=b.closest(".pcd").querySelector(".pcm");m.hidden=!m.hidden},
