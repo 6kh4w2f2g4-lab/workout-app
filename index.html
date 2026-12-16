@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="2.7">
+<meta name="app-version" content="2.8">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -179,8 +179,8 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 #aih{flex-direction:row;align-items:flex-end;justify-content:space-between;text-align:left;border-bottom:0;font-weight:700;padding-top:calc(env(safe-area-inset-top,0px) + 46px);padding-bottom:6px;gap:10px}
 #aih .atl{display:flex;flex-direction:column}#aih .t{font-size:26px;font-weight:700;line-height:1.1;gap:8px}#aih .t .star{width:24px;height:24px}#aih small{font-size:12px;font-weight:400;color:var(--mu)}
 .ab{display:flex;gap:8px}.ib2{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--tx)}.ib2.arm{background:rgba(229,72,77,.16);color:#D92D32}
-.msg{margin:8px 0;line-height:1.45}.msg.u{border-radius:18px 18px 6px 18px;max-width:84%}
-.msg.c{background:var(--card);border:0;border-radius:18px;padding:12px 14px;max-width:100%}
+.msg{margin:8px 0;line-height:1.45}.msg.u{border-radius:18px 18px 6px 18px;max-width:76%}
+.msg.c{background:var(--card);border:0;border-radius:18px;padding:12px 14px;max-width:90%}
 .who{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-bottom:6px}.who svg{width:14px;height:14px;color:var(--tx)}
 .msg.think .spin svg{width:20px;height:20px}
 .plc{margin-top:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 14%,transparent)}
@@ -230,6 +230,12 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
 #ppk .chk{padding:9px 0}#ppk .chk label{order:1}#ppk .chk .s{order:2;background:none;padding:4px 6px;color:var(--mu)}
 #ppk .chk input{order:3;-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mu);background:transparent center/16px no-repeat;margin:0}
 #ppk .chk input:checked{background-color:var(--ac);border-color:var(--ac);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")}
+:root{--fz:1}
+#main>section{zoom:var(--fz)}
+#v-ai:not([hidden]){height:calc(100%/var(--fz))}
+#v-ai #aih{zoom:calc(1/var(--fz))}
+#chat{padding-bottom:calc(28px*var(--fz))}
+#v-ai .chatin{bottom:calc((64px + env(safe-area-inset-bottom,0px))/var(--fz))}
 </style></head><body>
 
 <main id="main">
@@ -329,6 +335,8 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
   <button class="ir" data-act="goChatlog"><span class="ik" style="background:#007AFF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.3A8 8 0 1 1 21 12z"/></svg></span><span class="t">Chatverlauf</span><span class="ch">›</span></button>
   <button class="ir" data-act="goBackup"><span class="ik" style="background:#8E8E93"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span class="t">Datensicherung</span><span class="ch">›</span></button>
  </div>
+ <div class="sct">Darstellung</div>
+ <div class="grp"><button class="ir" data-act="goSet" data-p="setfont"><span class="ik" style="background:#5856D6;font-weight:700;font-size:14px">Aa</span><span class="t">Schriftgröße</span><span class="v" id="sfz"></span><span class="ch">›</span></button></div>
  <div class="sct">Nivo und Ton</div>
  <div class="grp">
   <button class="ir" data-act="goSet" data-p="setcoach"><span class="ik" style="background:#AF52DE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 9.3l-4.4 3.8 1.4 5.9L12 15.8 7 19l1.4-5.9L4 9.3l5.6-.7z"/></svg></span><span class="t">Nivo</span><span class="v" id="snv"></span><span class="ch">›</span></button>
@@ -371,6 +379,13 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
  <div class="grp"><textarea id="cmem" rows="9" class="tai" placeholder="z. B. 2026-12-13 Plank: Schulterschmerz links, vermeiden"></textarea></div>
  <p class="mu fn">Notizen von Nivo aus deinem Feedback. Du kannst sie ändern.</p>
  <div class="grp"><button class="ir del" data-act="clearChat" data-t="Chatverlauf löschen">Chatverlauf löschen</button></div>
+</section>
+
+<section id="v-setfont" hidden>
+ <div class="ph"><h2>Schriftgröße</h2></div>
+ <div class="grp"><div class="lr"><span>Größe</span><span class="cc"><output id="fzv">100 %</output><span class="stp"><button data-act="fzstep" data-d="-5" aria-label="Kleiner">−</button><button data-act="fzstep" data-d="5" aria-label="Größer">+</button></span></span></div></div>
+ <div class="grp"><div style="padding:12px 0"><b>So sieht Text aus</b><br><small>Die Größe gilt für die ganze App und ändert sich sofort. Du kannst zwischen 85 und 125 Prozent wählen.</small></div></div>
+ <div class="grp"><button class="ir cen acc" data-act="fzreset">Auf 100 % zurücksetzen</button></div>
 </section>
 
 <section id="v-setvoice" hidden>
@@ -442,8 +457,8 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="2.7";
-const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme"};
+const APP_VER="2.8";
+const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
 const IC_HIST='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',IC_EDIT='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',IC_UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
@@ -602,7 +617,8 @@ const ui={
   $("#plans").innerHTML=d.routines.length?d.routines.map(r=>`<button class="plan ${r.id===c.plan?"on":""}" data-act="pickPlan" data-id="${r.id}"><span class="pi">${IC_DB}</span><span class="pt"><b>${esc(r.name)}</b><small>${cnt(r)} Übungen · ${r.rounds} Runden · ${r.work}/${r.rest} s${r.mode==="block"?" · Block":""}</small></span><span class="pc">${r.id===c.plan?"✓":"›"}</span></button>`).join(""):'<p class="mu" style="padding:14px;margin:0">Noch keine Pläne. Lege sie im Tab „Pläne“ mit + an.</p>';
   $("#c1").classList.toggle("off",!!sel);$("#c2").classList.toggle("off",!!sel);
   if(sel){const k=cnt(sel)*sel.rounds;$("#est").textContent=`${sel.name}: ${cnt(sel)} Übungen · ${sel.rounds} Runden · ca. ${fmt(k*eff(sel.work)+Math.max(0,k-1)*eff(sel.rest))} min`}},
- sinfo(){let n="",k="",m="",v="";try{n=localStorage.getItem("hiit.name")||"";k=localStorage.getItem("hiit.gkey")||"";m=localStorage.getItem("hiit.mem")||"";v=localStorage.getItem("hiit.vname")||""}catch(e){}
+ fz(){let v=100;try{v=parseInt(localStorage.getItem("hiit.fz"))||100}catch(e){}v=Math.max(85,Math.min(125,v));document.documentElement.style.setProperty("--fz",v/100);return v},
+ sinfo(){const z=ui.fz();$("#sfz").textContent=z+" %";$("#fzv").textContent=z+" %";let n="",k="",m="",v="";try{n=localStorage.getItem("hiit.name")||"";k=localStorage.getItem("hiit.gkey")||"";m=localStorage.getItem("hiit.mem")||"";v=localStorage.getItem("hiit.vname")||""}catch(e){}
   $("#sav").textContent=(n.trim()[0]||"·").toUpperCase();$("#snm").textContent=n.trim()||"Über dich";$("#snv").textContent=k?"Eingerichtet":"Kein Schlüssel";const c=m.split("\n").filter(x=>x.trim()).length;$("#smm").textContent=c?c+(c>1?" Notizen":" Notiz"):"Leer";$("#svn").textContent=v||"Automatisch"},
  settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#equip").value=localStorage.getItem("hiit.equip")||"";$("#uname").value=localStorage.getItem("hiit.name")||"";$("#wgoal").value=localStorage.getItem("hiit.goal")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag();ui.sinfo()},
  msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>"),tt=m.ts?`<div style="font-size:11px;opacity:.65;margin-top:4px">${new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${m.dur>0?" · "+m.dur+" s":""}</div>`:"";if(m.r==="u")return`<div class="msg u">${t}${tt}</div><div class="mact"><button data-act="retry" data-i="${i}" aria-label="Erneut senden">${IC_RETRY}</button><button data-act="copy" data-i="${i}" aria-label="Kopieren">${IC_COPY}</button></div>`;
@@ -614,7 +630,7 @@ const ui={
   return h+tt+"</div>"+ex},
  aip(){const a=$("#aih"),m=$("#main"),v=$("#v-ai");if(!a||!m||!v||v.hidden)return;v.style.paddingTop=Math.max(8,a.offsetHeight+8-parseFloat(getComputedStyle(m).paddingTop))+"px"},
  chatr(k){setTimeout(()=>ui.aip(),0);Store.saveChat();const L=$("#chat");L.innerHTML=ui.greet()+ui.chat.map((m,i)=>ui.msg(m,i)).join("");
-  if(ui.busy)L.innerHTML+='<div class="msg c think"><span class="spin">'+IC_STAR+'</span><span class="mu" id="thk">'+esc(ui.bmsg||"Nivo denkt nach …")+'</span></div>';if(!k){L.scrollTop=L.scrollHeight}},
+  if(ui.busy)L.innerHTML+='<div class="msg c think"><span class="spin">'+IC_STAR+'</span><span class="mu" id="thk">'+esc(ui.bmsg||"Nivo denkt nach …")+'</span></div>';if(!k){L.scrollTop=1e7}},
  applyAI(p){const d=Store.d,c=d.cfg,r5=(v,lo,hi,df)=>Math.max(lo,Math.min(hi,Math.round((+v||df)/5)*5));
   const ids=[...new Set(p.uebungen_ids)].filter(id=>d.ex.some(e=>e.id===id));if(!ids.length)return null;
   const mode=p.modus==="block"?"block":"seq",rounds=Math.max(1,Math.min(5,Math.round(+p.runden)||1)),rest=p.pause_sek===0?0:r5(p.pause_sek,0,120,20),ov={};
@@ -790,9 +806,9 @@ const ui={
  tips(p,nx){if(p.sw)return"";const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x));if(!e)return"";const v=ui.wcur(e.id),m=esc(e.equip||"Eigengewicht")+(v?" · "+ui.kg(v):""),l=(e.how||[]).slice(0,3);
   if(p.t==="p")return `<b>Erste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`;
   return p.t==="w"?`<small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}`:`<b>Nächste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`},
- tab(n){["timer","routines","ex","log","settings","ai","chatlog","progress","backup","setyou","setcoach","setmem","setvoice"].forEach(t=>$("#v-"+t).hidden=t!==n);
+ tab(n){["timer","routines","ex","log","settings","ai","chatlog","progress","backup","setyou","setcoach","setmem","setvoice","setfont"].forEach(t=>$("#v-"+t).hidden=t!==n);
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===(n==="log"||n==="chatlog"||n==="progress"||n==="backup"||/^set/.test(n)?"settings":n)));
-  $("#main").scrollTop=0;({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr,chatlog:ui.clog,progress:ui.prog,backup:ui.bkp,setyou:ui.settings,setcoach:ui.settings,setmem:ui.settings,setvoice:ui.settings})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;$("#back").textContent="‹ "+(TN[ui.hist[ui.hist.length-1]]||"Zurück");ui.paint()},
+  $("#main").scrollTop=0;({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr,chatlog:ui.clog,progress:ui.prog,backup:ui.bkp,setyou:ui.settings,setcoach:ui.settings,setmem:ui.settings,setvoice:ui.settings,setfont:ui.settings})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;$("#back").textContent="‹ "+(TN[ui.hist[ui.hist.length-1]]||"Zurück");ui.paint()},
  pstat(){const p=ui.pl,el=$("#pstat");if(!p||!el)return;const ids=p.sel.filter(id=>Store.d.ex.some(e=>e.id===id)),m=ids.length?Math.max(1,Math.round(ui.tot(ids,p.ov||{},p.work,p.rest,p.rounds)/60)):0;
   el.innerHTML=`<span><b class="pm">${m}</b> min</span><span><b>${ids.length}</b> Übungen</span><span><b>${p.rounds}</b> Runden</span>`;const h=$("#pexh");if(h)h.textContent="Übungen · "+m+" min"},
  pedit(){const p=ui.pl,e=$("#pedit");$("#rhome").hidden=!!p;if(!p){e.hidden=true;return}e.hidden=false;
@@ -1028,6 +1044,8 @@ Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push
  document.addEventListener("touchstart",e=>{if(ui.swOpen&&!ui.swOpen.contains(e.target)){closeIt(ui.swOpen,true);ui.swOpen=null}},{passive:true,capture:true});
  document.addEventListener("click",e=>{const o=ui.swOpen;if(swiped||(o&&o.contains(e.target)&&!e.target.closest(".swb"))){if(!swiped&&o){closeIt(o,true);ui.swOpen=null}e.stopPropagation();e.preventDefault()}},true)}
 Object.assign(A,{
+ fzstep(b){let v=ui.fz()+ +b.dataset.d;v=Math.max(85,Math.min(125,v));try{localStorage.setItem("hiit.fz",String(v))}catch(e){}ui.sinfo()},
+ fzreset(){try{localStorage.removeItem("hiit.fz")}catch(e){}ui.sinfo()},
  pmenu(b){const m=b.closest(".pcd").querySelector(".pcm");m.hidden=!m.hidden},
  pstep(b){const p=ui.pl,k=b.dataset.k;if(!p)return;p[k]=Math.max(0,Math.min(600,(+p[k]||0)+ +b.dataset.d));document.querySelectorAll('[data-p="'+k+'"]').forEach(x=>x.value=p[k]);ui.pstat()},
  ppick(){$("#ppk").hidden=!$("#ppk").hidden},
@@ -1038,6 +1056,7 @@ Object.assign(A,{
  eqf(b){ui.eqf=b.dataset.v||"";ui.ex()},
  newEx(){A.cancelEx();ui.exe=true;ui.ex();$("#main").scrollTop=0}
 });
+ui.fz();
 {const np=A.newPlan,ep=A.editPlan,cp=A.cancelPlan;A.newPlan=b=>{np(b);$("#main").scrollTop=0};A.editPlan=b=>{ep(b);$("#main").scrollTop=0};A.cancelPlan=b=>{cp(b);ui.routines();$("#main").scrollTop=0}}
 for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#anam","hiit.anam"],["#equip","hiit.equip"],["#uname","hiit.name"],["#cmem","hiit.mem"],["#wgoal","hiit.goal"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
