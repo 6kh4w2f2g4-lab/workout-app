@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="2.2">
+<meta name="app-version" content="2.4">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -370,7 +370,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="2.2";
+const APP_VER="2.4";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -530,7 +530,7 @@ const ui={
   $("#c1").classList.toggle("off",!!sel);$("#c2").classList.toggle("off",!!sel);
   if(sel){const k=cnt(sel)*sel.rounds;$("#est").textContent=`${sel.name}: ${cnt(sel)} Übungen · ${sel.rounds} Runden · ca. ${fmt(k*eff(sel.work)+Math.max(0,k-1)*eff(sel.rest))} min`}},
  settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#equip").value=localStorage.getItem("hiit.equip")||"";$("#uname").value=localStorage.getItem("hiit.name")||"";$("#wgoal").value=localStorage.getItem("hiit.goal")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag()},
- msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>"),tt=m.ts?`<div style="font-size:11px;opacity:.65;margin-top:4px">${new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</div>`:"";if(m.r==="u")return`<div class="msg u">${t}${tt}</div><div class="mact"><button data-act="retry" data-i="${i}" aria-label="Erneut senden">${IC_RETRY}</button><button data-act="copy" data-i="${i}" aria-label="Kopieren">${IC_COPY}</button></div>`;
+ msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>"),tt=m.ts?`<div style="font-size:11px;opacity:.65;margin-top:4px">${new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${m.dur>0?" · "+m.dur+" s":""}</div>`:"";if(m.r==="u")return`<div class="msg u">${t}${tt}</div><div class="mact"><button data-act="retry" data-i="${i}" aria-label="Erneut senden">${IC_RETRY}</button><button data-act="copy" data-i="${i}" aria-label="Kopieren">${IC_COPY}</button></div>`;
   let h=`<div class="msg c"><div class="who">${IC_STAR}Coach</div>${t}`,ex="";
   if(m.plan){const p=m.plan,b=p.mode==="block";h+=`<div class="plc"><div class="pn">${esc(p.name)}</div><div class="pst"><div><b>${p.ids.length}</b><small>Übungen</small></div><div><b>${p.rounds}</b><small>${b?"Sätze":"Runden"}</small></div><div><b>${Math.round(p.total/60)}</b><small>Minuten</small></div></div><div class="pd">${p.work} s Übung · ${p.rest} s Pause · ${b?"Block":"Sequenz"}</div>${p.note?`<div class="pd">${esc(p.note)}</div>`:""}<details><summary>Übungen anzeigen</summary><ol>${p.ids.map(id=>{const e=Store.d.ex.find(x=>x.id===id);return`<li>${esc(e?e.name:"?")}</li>`}).join("")}</ol></details><div class="pb"><button class="p" data-act="goStart">Zum Start</button><button data-act="savePlanAI" data-i="${i}">Als Plan speichern</button></div></div>`;
    if(i===ui.chat.length-1)ex=`<div class="sgh">Weiter anpassen</div><div class="sgl">${["Etwas schwerer machen","Auf 15 Minuten kürzen","Ohne Geräte"].map(q=>`<button class="sgr" data-act="quickAsk" data-q="${q}"><span>${q}</span><span class="mu">›</span></button>`).join("")}</div>`}
@@ -557,18 +557,23 @@ const ui={
   if(!key){ui.chat.push({r:"c",t:"Bitte zuerst im Tab „Settings“ deinen Gemini-API-Schlüssel eintragen.",err:1});ui.chatr();return}
   ui.busy=true;ui.bmsg="";ui.chatr();
   try{const d=Store.d,c=d.cfg,
-    list=d.ex.map(e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht",hinweise:(e.how||[]).slice(0,2),fehler:(e.mistakes||[]).slice(0,1),favorit:!!e.fav,vorschlag_kg:(ui.sug(e.id)||{}).v||null,zeit_sek:e.time||null,einseitig:!!e.sides})),
+    list=d.ex.map(e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht",favorit:!!e.fav,vorschlag_kg:(ui.sug(e.id)||{}).v||null,zeit_sek:e.time||null,einseitig:!!e.sides})),
     cur=c.sel.map(id=>{const e=d.ex.find(x=>x.id===id);return e&&e.name}).filter(Boolean),
     sys=SYS+"\n\nNAME DES NUTZERS: "+(nm||"unbekannt")+"\nHEUTE: "+new Date().toLocaleDateString("sv-SE")+"\nWOCHENZIEL: "+(gl?gl+" Trainings pro Woche (diese Woche bisher: "+ui.weekCount()+")":"keines gesetzt")+"\nCOACH-NOTIZEN (dein Gedächtnis zu diesem Nutzer):\n"+(mem||"(noch leer)")+"\n\nTRAININGSHISTORIE (neueste zuerst, lokale Daten):\n"+ui.logSum()+"\n\nANAMNESE/BESCHWERDEN DES NUTZERS: "+(an||"keine Angaben")+"\nAUSSTATTUNG ZUHAUSE: "+(eq||"nicht angegeben (nur Eigengewicht annehmen)")+"\n\nÜBUNGEN IN DER APP (nur diese ids erlaubt):\n"+JSON.stringify(list)+"\n\nAKTUELLER PLAN AUF DEM STARTBILDSCHIRM: "+JSON.stringify({uebungen:cur,uebung_sek:c.work,pause_sek:c.rest,runden:c.rounds,modus:c.mode==="block"?"block":"sequenz"}),
-    contents=ui.chat.filter(m=>!m.err).slice(-12).map(m=>({role:m.r==="u"?"user":"model",parts:[{text:m.r==="u"?m.t:(m.raw||m.t)}]}));
+    contents=ui.chat.filter(m=>!m.err&&m.t).slice(-8).map(m=>({role:m.r==="u"?"user":"model",parts:[{text:m.t}]}));
    while(contents.length&&contents[0].role!=="user")contents.shift();
-   const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{responseMimeType:"application/json",temperature:.4}}),sleep=ms=>new Promise(r=>setTimeout(r,ms)),
-    retri=e=>e.st>=500||e.name==="TypeError",
-    call=async mdl=>{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),45000);
+   const t0=Date.now(),sleep=ms=>new Promise(r=>setTimeout(r,ms)),
+    retri=e=>!e.to&&(e.st>=500||e.name==="TypeError"),
+    nothink=()=>{try{return JSON.parse(localStorage.getItem("hiit.nothink")||"[]")}catch(x){return[]}},
+    tcfg=mdl=>nothink().includes(mdl)?null:/gemini-2\./.test(mdl)?{thinkingBudget:512}:/^gemini-/.test(mdl)?{thinkingLevel:"low"}:null,
+    once=async(mdl,tc)=>{const gc={responseMimeType:"application/json",temperature:.4};if(tc)gc.thinkingConfig=tc;
+     const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc}),ac=new AbortController(),to=setTimeout(()=>ac.abort(),60000);
      try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(mdl)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body,signal:ac.signal});
       let j={};try{j=await r.json()}catch(x){}
       if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});return j}
-     catch(e){if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504});throw e}finally{clearTimeout(to)}},
+     catch(e){if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504,to:true});throw e}finally{clearTimeout(to)}},
+    call=async mdl=>{const tc=tcfg(mdl);try{return await once(mdl,tc)}catch(e){
+      if(e.st===400&&tc&&!/api key/i.test(e.message)){const j=await once(mdl,null);try{const a=nothink();a.push(mdl);localStorage.setItem("hiit.nothink",JSON.stringify([...new Set(a)].slice(-20)))}catch(x){}return j}throw e}},
     chain=[model].concat(fb2&&fb2!==model?[fb2]:[]);
    let txt="",o=null,used=model,first=null,badSeen=false;
    outer:for(const mdl of chain){for(let a=0;a<3;a++){
@@ -577,7 +582,9 @@ const ui={
       let pj=null;try{pj=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}catch(x){}
       if(!pj&&!badSeen){badSeen=true;throw Object.assign(new Error("kein JSON"),{st:502})}
       txt=t;o=pj||{antwort:t};used=mdl;break outer}
-     catch(e){if(!first)first=e;if(!retri(e)){if(mdl===model)throw e;break}
+     catch(e){if(!first)first=e;
+      if(e.to&&mdl===model&&chain.length>1){ui.think("Coach wechselt das Modell …");break}
+      if(!retri(e)){if(mdl===model)throw e;break}
       const last=a===2;ui.think(last&&mdl===model&&chain.length>1?"Coach wechselt das Modell …":"Google ist überlastet. Coach versucht es erneut …");if(!last)await sleep(a?5000:2000)}}}
    if(o===null)throw first;
    const m={r:"c",t:o.antwort||"",raw:txt},added=[],dups=[],refs={},newIds=[],prev=JSON.parse(JSON.stringify({sel:Store.d.cfg.sel,ov:Store.d.cfg.ov||{},work:Store.d.cfg.work,rest:Store.d.cfg.rest,rounds:Store.d.cfg.rounds,mode:Store.d.cfg.mode||"seq",plan:Store.d.cfg.plan||null}));
@@ -587,7 +594,7 @@ const ui={
    if(newIds.length||m.plan)m.undo={ids:newIds,cfg:m.plan?prev:null};
    m.sug=(Array.isArray(o.vorschlaege)?o.vorschlaege:[]).map(x=>ui.mkEx(x)).filter(x=>x&&!Store.d.ex.some(e=>e.name.toLowerCase()===x.name.toLowerCase())).slice(0,6).map(x=>({...x,added:false}));
    if(Array.isArray(o.notizen)){try{localStorage.setItem("hiit.mem",o.notizen.map(x=>String(x).trim()).filter(Boolean).slice(0,30).join("\n"))}catch(e){}}
-   if(used!==model)m.t+=(m.t?"\n\n":"")+"(Antwort vom Ausweichmodell "+used+", weil "+model+" nicht erreichbar war.)";m.ts=Date.now();ui.chat.push(m)}
+   if(used!==model)m.t+=(m.t?"\n\n":"")+"(Antwort vom Ausweichmodell "+used+", weil "+model+" nicht erreichbar war.)";m.ts=Date.now();m.dur=Math.round((m.ts-t0)/1000);ui.chat.push(m)}
   catch(e){ui.chat.push({r:"c",t:ui.gerr(e),err:1})}
   ui.busy=false;ui.bmsg="";ui.chatr()},
  mkEx(o){const n=String(o&&o.name||"").trim();if(!n)return null;
@@ -667,7 +674,10 @@ const ui={
   $("#stinfo").textContent=t||"Speicherstatus nicht verfügbar"},
  resume(){let st=null;try{st=JSON.parse(localStorage.getItem("hiit.run"))}catch(e){}if(!st||!st.ph||!st.ph.length)return;if(Date.now()-st.hb>6*36e5){Eng.clr();return}
   ui.rs=st;const p=st.ph[st.i]||{};$("#rsx").textContent="„"+st.name+"“, gestartet um "+new Date(st.t0).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+". Zuletzt aktiv: "+(p.t==="p"?"Countdown":(p.n||"")+(p.side?" ("+(p.side===1?"links":"rechts")+")":""))+".";$("#rs").hidden=false},
- gerr(e){const c=e.st,m=String(e.message||e);
+ gerr(e){const b=ui.gerr0(e),c=e&&e.st,m=String((e&&e.message)||e||"");
+  if(e&&e.to)return"Google hat nach 60 Sekunden nicht geantwortet (Zeitüberschreitung). Das Modell denkt wohl zu lange oder ist überlastet. Wähle in den Settings ein schnelleres Modell, zum Beispiel gemini-flash-lite-latest.";
+  return b+(c?"\n\nDetails: HTTP "+c+(m&&m!==String(c)?" · "+m.slice(0,200):""):m?"\n\nDetails: "+m.slice(0,120):"")},
+ gerr0(e){const c=e.st,m=String(e.message||e);
   if(c===400&&/api key/i.test(m))return"Der Gemini-Schlüssel ist ungültig. Prüfe ihn in den Settings.";
   if(c===400)return"Die Anfrage wurde abgelehnt. Versuche es mit einer kürzeren Nachricht oder einem anderen Modell.";
   if(c===401||c===403)return"Zugriff verweigert. Prüfe den Schlüssel in den Settings und ob er auf deine App-Adresse eingeschränkt ist.";
@@ -880,7 +890,7 @@ Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push
  savePlanAI(b){const m=ui.chat[+b.dataset.i];if(!m||!m.plan)return;const p=m.plan;Store.d.routines.push({id:uid(),name:p.name,exIds:p.ids.slice(),rounds:p.rounds,work:p.work,rest:p.rest,mode:p.mode,ov:p.ov||{}});Store.save();toast("Plan gespeichert")},
  async gtest(){const k=$("#gkey").value.trim();if(!k){toast("Bitte zuerst den Schlüssel eintragen.");return}
   try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",{headers:{"x-goog-api-key":k}}),j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
-   const m=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(x.name)).map(x=>x.name.replace("models/",""));
+   const m=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(x.name)).map(x=>x.name.replace("models/","")).filter(n=>!/embedding|image|tts|audio|robotics|aqa|live|imagen|veo|computer-use|transcribe|native/i.test(n)).sort();
    $("#gml").innerHTML=m.map(x=>`<option value="${esc(x)}">`).join("");toast("Schlüssel ok. "+m.length+" Modelle geladen (Feld Modell antippen).")}catch(e){toast(ui.gerr(e))}},
  endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.d.cfg;c.sel=[];c.ov={};c.plan=null;ui.po=null;Store.save();ui.sel()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
  vol(d){Snd.lv=Math.max(0,Math.min(10,Snd.lv+d));try{localStorage.setItem("hiit.vol",Snd.lv)}catch(e){}Snd.setVol();Snd.count();ui.run()},volm(){A.vol(-1)},volp(){A.vol(1)}});
