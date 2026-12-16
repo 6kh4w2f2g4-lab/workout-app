@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>HIIT Timer</title>
-<meta name="app-version" content="2.4">
+<meta name="app-version" content="2.5">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -293,6 +293,7 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
   <label class="f" for="gmodel2">Ausweichmodell (wenn das Modell überlastet ist)</label><input type="text" id="gmodel2" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gemini-flash-lite-latest">
   <datalist id="gml"></datalist>
   <button style="margin-top:10px;width:100%" data-act="gtest">Verbindung testen und Modelle laden</button>
+  <p class="mu" id="gres" style="font-size:13px;white-space:pre-line;margin:8px 0 0"></p>
   <p class="mu" style="font-size:13px;margin-bottom:0">Der Schlüssel bleibt nur auf diesem Gerät und ist nicht in der Datensicherung. Bei jeder Coach-Anfrage gehen deine Nachricht und deine Übungsliste direkt an Google.</p>
  </div>
  <div class="card"><b>Über dich (für den Coach)</b>
@@ -370,7 +371,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="2.4";
+const APP_VER="2.5";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"AI Coach",settings:"Settings",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -555,7 +556,7 @@ const ui={
   let key="",model="gemini-flash-latest",an="",eq="",nm="",mem="",gl=0;try{key=(localStorage.getItem("hiit.gkey")||"").trim();model=(localStorage.getItem("hiit.gmodel")||model).trim();an=(localStorage.getItem("hiit.anam")||"").trim();eq=(localStorage.getItem("hiit.equip")||"").trim();nm=(localStorage.getItem("hiit.name")||"").trim();mem=(localStorage.getItem("hiit.mem")||"").trim();gl=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}
   let fb2="gemini-flash-lite-latest";try{const v=localStorage.getItem("hiit.gmodel2");if(v!==null)fb2=v.trim()}catch(e){}
   if(!key){ui.chat.push({r:"c",t:"Bitte zuerst im Tab „Settings“ deinen Gemini-API-Schlüssel eintragen.",err:1});ui.chatr();return}
-  ui.busy=true;ui.bmsg="";ui.chatr();
+  ui.busy=true;ui.bmsg="";ui.chatr();const tries=[];let kb=0;
   try{const d=Store.d,c=d.cfg,
     list=d.ex.map(e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht",favorit:!!e.fav,vorschlag_kg:(ui.sug(e.id)||{}).v||null,zeit_sek:e.time||null,einseitig:!!e.sides})),
     cur=c.sel.map(id=>{const e=d.ex.find(x=>x.id===id);return e&&e.name}).filter(Boolean),
@@ -567,11 +568,11 @@ const ui={
     nothink=()=>{try{return JSON.parse(localStorage.getItem("hiit.nothink")||"[]")}catch(x){return[]}},
     tcfg=mdl=>nothink().includes(mdl)?null:/gemini-2\./.test(mdl)?{thinkingBudget:512}:/^gemini-/.test(mdl)?{thinkingLevel:"low"}:null,
     once=async(mdl,tc)=>{const gc={responseMimeType:"application/json",temperature:.4};if(tc)gc.thinkingConfig=tc;
-     const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc}),ac=new AbortController(),to=setTimeout(()=>ac.abort(),60000);
+     const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc}),ac=new AbortController(),to=setTimeout(()=>ac.abort(),60000),ts=Date.now();kb=Math.round(body.length/1024);
      try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(mdl)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body,signal:ac.signal});
       let j={};try{j=await r.json()}catch(x){}
       if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});return j}
-     catch(e){if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504,to:true});throw e}finally{clearTimeout(to)}},
+     catch(e){e.ms=Date.now()-ts;if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504,to:true,ms:e.ms});throw e}finally{clearTimeout(to)}},
     call=async mdl=>{const tc=tcfg(mdl);try{return await once(mdl,tc)}catch(e){
       if(e.st===400&&tc&&!/api key/i.test(e.message)){const j=await once(mdl,null);try{const a=nothink();a.push(mdl);localStorage.setItem("hiit.nothink",JSON.stringify([...new Set(a)].slice(-20)))}catch(x){}return j}throw e}},
     chain=[model].concat(fb2&&fb2!==model?[fb2]:[]);
@@ -582,7 +583,7 @@ const ui={
       let pj=null;try{pj=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}catch(x){}
       if(!pj&&!badSeen){badSeen=true;throw Object.assign(new Error("kein JSON"),{st:502})}
       txt=t;o=pj||{antwort:t};used=mdl;break outer}
-     catch(e){if(!first)first=e;
+     catch(e){if(!first)first=e;tries.push(mdl+": "+(e.to?"keine Antwort":e.st?"HTTP "+e.st:"Netzfehler ("+String(e.message).slice(0,40)+")")+" nach "+((e.ms||0)/1000).toFixed(1)+" s");
       if(e.to&&mdl===model&&chain.length>1){ui.think("Coach wechselt das Modell …");break}
       if(!retri(e)){if(mdl===model)throw e;break}
       const last=a===2;ui.think(last&&mdl===model&&chain.length>1?"Coach wechselt das Modell …":"Google ist überlastet. Coach versucht es erneut …");if(!last)await sleep(a?5000:2000)}}}
@@ -595,7 +596,7 @@ const ui={
    m.sug=(Array.isArray(o.vorschlaege)?o.vorschlaege:[]).map(x=>ui.mkEx(x)).filter(x=>x&&!Store.d.ex.some(e=>e.name.toLowerCase()===x.name.toLowerCase())).slice(0,6).map(x=>({...x,added:false}));
    if(Array.isArray(o.notizen)){try{localStorage.setItem("hiit.mem",o.notizen.map(x=>String(x).trim()).filter(Boolean).slice(0,30).join("\n"))}catch(e){}}
    if(used!==model)m.t+=(m.t?"\n\n":"")+"(Antwort vom Ausweichmodell "+used+", weil "+model+" nicht erreichbar war.)";m.ts=Date.now();m.dur=Math.round((m.ts-t0)/1000);ui.chat.push(m)}
-  catch(e){ui.chat.push({r:"c",t:ui.gerr(e),err:1})}
+  catch(e){ui.chat.push({r:"c",t:ui.gerr(e)+(tries.length?"\n\nVersuche (Anfrage ca. "+kb+" KB):\n"+tries.join("\n"):""),err:1})}
   ui.busy=false;ui.bmsg="";ui.chatr()},
  mkEx(o){const n=String(o&&o.name||"").trim();if(!n)return null;
   const eq=["Eigengewicht","Kurzhantel","Kabelzug","Sonstiges"].includes(o.equip)?o.equip:"Eigengewicht",ln=a=>(Array.isArray(a)?a:String(a||"").split("\n")).map(x=>String(x).trim()).filter(Boolean);
@@ -677,6 +678,13 @@ const ui={
  gerr(e){const b=ui.gerr0(e),c=e&&e.st,m=String((e&&e.message)||e||"");
   if(e&&e.to)return"Google hat nach 60 Sekunden nicht geantwortet (Zeitüberschreitung). Das Modell denkt wohl zu lange oder ist überlastet. Wähle in den Settings ein schnelleres Modell, zum Beispiel gemini-flash-lite-latest.";
   return b+(c?"\n\nDetails: HTTP "+c+(m&&m!==String(c)?" · "+m.slice(0,200):""):m?"\n\nDetails: "+m.slice(0,120):"")},
+ async gping(k,mdl){const t0=Date.now(),sec=()=>((Date.now()-t0)/1000).toFixed(1)+" s",
+   go=async tc=>{const gc={maxOutputTokens:64};if(tc)gc.thinkingConfig=tc;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
+    try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(mdl)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{role:"user",parts:[{text:"Antworte nur mit dem Wort ok."}]}],generationConfig:gc}),signal:ac.signal});
+     let j={};try{j=await r.json()}catch(x){}if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});return j}finally{clearTimeout(to)}};
+  const tc=/gemini-2\./.test(mdl)?{thinkingBudget:512}:{thinkingLevel:"low"};let note="";
+  try{try{await go(tc)}catch(e){if(e.st===400&&!/api key/i.test(e.message)){note=" (ohne Thinking-Einstellung)";await go(null)}else throw e}return mdl+": ok in "+sec()+note}
+  catch(e){return mdl+": "+(e.name==="AbortError"?"keine Antwort nach 30 s":e.st?"HTTP "+e.st+" · "+String(e.message).slice(0,120):"Netzfehler ("+String(e.message).slice(0,40)+")")+" nach "+sec()}},
  gerr0(e){const c=e.st,m=String(e.message||e);
   if(c===400&&/api key/i.test(m))return"Der Gemini-Schlüssel ist ungültig. Prüfe ihn in den Settings.";
   if(c===400)return"Die Anfrage wurde abgelehnt. Versuche es mit einer kürzeren Nachricht oder einem anderen Modell.";
@@ -684,7 +692,7 @@ const ui={
   if(c===404)return"Das Modell wurde nicht gefunden. Wähle in den Settings über „Verbindung testen und Modelle laden“ ein anderes.";
   if(c===429)return"Das kostenlose Kontingent ist gerade aufgebraucht. Warte ein paar Minuten oder wähle ein anderes Modell.";
   if(c>=500)return"Google ist gerade überlastet. Versuche es in einer Minute erneut.";
-  if(e.name==="TypeError"||/failed to fetch|network/i.test(m))return"Keine Verbindung zu Google. Prüfe dein Netz.";
+  if(e.name==="TypeError"||/failed to fetch|network/i.test(m))return"Die Anfrage hat Google nicht erreicht oder Google hat die Verbindung abgebrochen. Mögliche Ursachen: schwaches Netz oder Netzwechsel, VPN, iCloud Privater Relay oder ein Inhaltsblocker, oder Google ist überlastet. Tippe in den Settings auf „Verbindung testen“, das prüft beide Modelle einzeln.";
   return"Fehler: "+m.slice(0,160)},
  diag(){try{const c=getComputedStyle($("#probe")),m=u=>{const d=document.createElement("div");d.style.cssText="position:fixed;visibility:hidden;width:0;height:"+u;document.body.appendChild(d);const h=Math.round(d.getBoundingClientRect().height);d.remove();return h},vv=window.visualViewport;
   $("#diag").textContent="Fenster "+innerWidth+"×"+innerHeight+" · Bildschirm "+screen.width+"×"+screen.height+" · vh/svh/lvh/dvh "+[m("100vh"),m("100svh"),m("100lvh"),m("100dvh")].join("/")+" · vv "+(vv?Math.round(vv.height)+"@"+Math.round(vv.offsetTop):"-")+" · Seite "+Math.round(document.body.getBoundingClientRect().height)+" · Leiste unten "+Math.round($("nav").getBoundingClientRect().bottom)+" · Rand "+c.paddingTop+"/"+c.paddingBottom+" · Home-App "+(navigator.standalone?"ja":"nein")}catch(e){}},
@@ -891,7 +899,9 @@ Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push
  async gtest(){const k=$("#gkey").value.trim();if(!k){toast("Bitte zuerst den Schlüssel eintragen.");return}
   try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",{headers:{"x-goog-api-key":k}}),j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
    const m=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(x.name)).map(x=>x.name.replace("models/","")).filter(n=>!/embedding|image|tts|audio|robotics|aqa|live|imagen|veo|computer-use|transcribe|native/i.test(n)).sort();
-   $("#gml").innerHTML=m.map(x=>`<option value="${esc(x)}">`).join("");toast("Schlüssel ok. "+m.length+" Modelle geladen (Feld Modell antippen).")}catch(e){toast(ui.gerr(e))}},
+   $("#gml").innerHTML=m.map(x=>`<option value="${esc(x)}">`).join("");toast("Schlüssel ok. "+m.length+" Modelle geladen (Feld Modell antippen).");
+   const g=$("#gres"),m1=$("#gmodel").value.trim()||"gemini-flash-latest",v2=$("#gmodel2").value.trim(),m2=v2===""&&localStorage.getItem("hiit.gmodel2")!==""?"gemini-flash-lite-latest":v2;
+   g.textContent="Teste Modelle …";const rs=[];for(const x of [m1].concat(m2&&m2!==m1?[m2]:[])){rs.push(await ui.gping(k,x));g.textContent=rs.join("\n")+(rs.length<(m2&&m2!==m1?2:1)?"\nTeste weiter …":"")}}catch(e){toast(ui.gerr(e))}},
  endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.d.cfg;c.sel=[];c.ov={};c.plan=null;ui.po=null;Store.save();ui.sel()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
  vol(d){Snd.lv=Math.max(0,Math.min(10,Snd.lv+d));try{localStorage.setItem("hiit.vol",Snd.lv)}catch(e){}Snd.setVol();Snd.count();ui.run()},volm(){A.vol(-1)},volp(){A.vol(1)}});
 {const mkDrag=(L,onEnd)=>{let tm,drag=null,sx=0,sy=0;
