@@ -38,3 +38,7 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Modellkette: Modell + 3 Ausweichmodelle (Einstellungen → Nivo), automatischer Wechsel bei 503/Überlastung.
 - Anthropic-Schlüsselfeld entfernt (ein gespeicherter Schlüssel wird beim Start gelöscht).
 - Neue App-Icons: Zum Aktualisieren des Home-Bildschirm-Icons die App löschen und neu hinzufügen (vorher Datensicherung machen).
+
+## v3.5.1
+- Tab-Leiste: schmalere Chips, Pläne-Icon 15 % kleiner, Nivo-Icon nur bei aktivem Tab mit schwarzem Hintergrund.
+- „Zum Start“ bei einem Nivo-Plan öffnet jetzt „Trainingsplan erstellen“ mit den Übungen zum Anpassen.
