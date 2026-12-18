@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="3.4">
+<meta name="app-version" content="3.5">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -69,8 +69,8 @@ html,body,*{touch-action:manipulation}button,.chip,.ord{-webkit-user-select:none
 .msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%;line-height:1.45}.msg.u{background:var(--ac);color:#fff;margin-left:auto}.msg.c{background:var(--card);border:1px solid var(--bd)}
 .plc{margin-top:10px;padding:10px;border-radius:10px;background:var(--bg)}.plc ol{margin:6px 0;padding-left:20px}
 .chatin{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:flex-end;background:var(--bg);padding:8px 0;margin-top:10px}.chatin textarea{flex:1}
-:root{--star:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAS/UlEQVR42t17bYytV3Xe86y93/e852OuMR+toKqbNCkh9/KVGhxaiK8vhGASgmLEmUBQ0kIRpCpNFWgTYwznHpUqTZoEpc2ni6iKSIA5UUiiJHLrlOtRSAMuxtSOTSkEBE1s6m/7zjnv197r6Y935npcqYWA7wTuK22dc0Yzc/Z69rOetddaexNH/CwWC1sul/5n8zdc0ln5E70VdYljP/209y/vFUACOsr52FEDcOKOOwgATnwP4d8K8JkN68sBYDWfH/l8jvwLt1cr12JhlvPzTT415WOQvwAAbj9+XBc0AFosDID+/LYvfEtQ/g64T0y5AvW8T7z2rU9aLpcuiBcsADfeeKMBgOXmSvP0N4LSJHoaBfnfZp1PAQDmK7tgAbhidzefOXkyhpxeGTxb8Dyl+zTkXNL0SgA4ffz2C1MENZ8HAHj67HEvoPwyAD2lClAFqAPtio++ZnF8uVxq31UuMAYcPy4CYvYfNaAUPAAIIINgyLSLUdjrAGh1xwleUABosTAsl7rvxd/3dCO/34E9ygrRzMGQjYXD9joWr959w88/eb6a++KIWHA0DLjjDhKQmf5FME5Ecwct08wt0q2wZCHlWD5lY+U/IajTR8SCcBS+z9UqP3Dlld9hIbyrQ2iyRUuhQA4jdFaxjxX6OGZnVd8Wk2dtf9erP/i0d//gQwBsd3dXF4YGwP6V08psISdGJCvRWYEUCnWhRBtG7GLZtWH0pA3La0nqxInzzwI7itV/8Mor5yGElzYMZ1MoLIXS+1CoDyM1YYQuVOrCCI1VsQ/l/XWofuQXf/KGF2xvb+ed+U74hgRgARiOr/TQi170BDf72ZahcSvUW6EulupC5W0YqYuV2lCpiZW6OFY7gKEujn9+sThTrQYo+Q0HwOmTJ41LeF+V70IsLums2PRWoAuldzbyJpaqY6UmVl7HSo1VakKl2iprbPRwE0bPIZ/w9tVqOy8W50+rzgsAOnkycnc33fv93/sPGeMP1wz39zFaG0tv4sjrOFITx97EsddhojpWquNYdaiGYaPY2OjeOoze8uZ3fvElyyXTYnEmno+58nz5/T3f9z2XKhZnehbeWpW7OEJrYzVhqiaOUccpNnGGJs5QxynqYsImTNHEMdo4RhtKtTYuOhZne7fL3/32J39+Pt8Jq9V2/rplwM6+8XtXveTJKuMHuhhDW5RdV0S1YZTrWHkdR76OY9+Eiddx7OtYaRPH2oTxwIQwQm0j1BxZw9i2jE/qitH7X/fT92wN7iD7umSAFgvjcun3XnnlsX6K63MoLm1QPtBZFVqrvA0TbeJUTZiiDjNsiik2Yco6zNjECZs4RRPGbEPFzkq2VjKFEh1iSgxPTAi/f189u2r3NDJOg1jSv24YsDOfBy6X/hcve9mke5yv+iI8twnFfV1Rsi7KvCkrXxeVb+LY13Hse8XY92yidZhoEyqtQ6WNjVCHEjVL1CzZskSDyJax7BHuT1a+bDpu37c4DWIJ4TFiAh8rn7/3NZcda7i1yihe2Nro7p6j0HDsTRhrw6nqMNUmzFDbDJswYx2m3MQpW5tYHSZsw5hdGFlnIyaW7BmsZ2S2iARjpiWE0cUp9asHLy5ec/Mb2c93FFbbzH9lAGhxMnK5m+553Xc/pVHeccbnthzd01gZWo69xli1TVXbVGvOBurbFuowZR22WNvYmjCxzsZsQ2WdldZzxJ7RskUmRmYaXTa8AomxOJZS/s+sww/uLvngyYXi7pLpSAGQQGzPjatVvvMf/73nuor39ij+VsPi/g6j0No41xxrzYlqm2nDqTbcQs0Z1mHGxrZY29SaMLbWxtZaZT1HlmzEDjEkRstWwGE2GG4UwAyDhMQyzHL2W7PsVR+7mp86uVDcPY0MUuddA84sTkYS4mqV73rzZa/zgtf3FZ/SVHZ/WwVrRjGvy8LXZenrovS9YuRni0p7xUhny0p7cayzocI6VFhbhY2N0OyPmtE6i+ytQA+znoE9zBJgCUYHLBOjrsfGYc8E/COX/ZTmu0smkJrvKJw3BmgxgMUl/K63PPOv+aj4mZzjD/eIDzQou44lG1S5xtg3nGiDqW8w05ozrDFDbVuoOeOGW6wxs44Tazmx3kahZ2k9yuAsLDGYI5hbYIYZgIEBAkVCMAhOwZKAggEBjl9ifd81Ny2f+PB8rrA6Dn2lUYJfkeEnQG4jA8CX/vUzfggpvLPz+M2twj09CjUaqVbpDca+wdg3mPkep9pgSxtsaY0t1NjihjO2mLHhxFpMQ4fKEkchcWSZMWQUlhlMCJZBA2gOEjCIoGiAnBIAmAB4hiuUNvIen5LwE5+4hr8HAPMdhdXtXx6I/xcA1A4Mc4iEA8CXfvkZzwvZ3yHFl9Y9u07hbOclWxSp1SjXGPlaY19jqrXPtNZMa25poxnWOIYax9BoxgZT6zGxjuPQqbKEUcgoQmZhQjRnMAcDMPg+AIqkBh2A9ucsOSiTCEnekzYmgez4YBHwL//b1bwdAL4cI/h/iZvdeONJO3Vq95yq3vPrT7tUPd+sbK8ymp1tscmI3ivkJpe5RpkbH+UaVV5r4mtNtaeZ9nxLG21hrRlqbKHRMdTaYqfJAADGljEKCWVwVOYKlhGCZIE0umgCCZLiIIIQDqucAAdkAiGXJwAezCbu/pBo780Jv3TbO/jpgz+YzxVWO/DDYsnFAnb6xJzcXuXD4e2uZ9394gC9wRNePi6CPbRWTrKU3JgUUucxNSpy7VWqNcobjX3PJ76nqTa+pbVvaU8zbHwLtY6h8RlbbKHT1JLGlryyjFHIGFlWEdxDEKIBZgJNNA4iHSiCkvOwZg9usA8CzEk4BAfQCU4QUwn/m7APGfHem6/hxx6dr8uwPJRnS+Bn/vDbnx3Fl1vGK6vApxcEHt5zuSu7zLKCsix3HnKnItUqU53LvPEq7/nE15r6WhOdTVvYaEsb39LGZ2jyFhvfYqspk0/Ya2rZK3ONzFGaIwZ5NNcjAAA07FMfACEfNOAwABwAMJhLLgguIgNIhDUQBPoIsPsB/ImAPwgBH7n5an7xHAM+dsPTnhrL4jWFdGVwXPq4CUPXCm3jbpIoBnfIRSUFJYXcefBORdp4zLWP8jqP8zpPfK2Jr32mPU21TlvY+JbqvIUmb6HJM/Y+ZdKUvU/omph7aVIMrsLkIUDBnMEAGmUUYPvCZ6BhsHnfbTV0kTVUSyTAIXcQGbQEeQKthVATqClkEbXkf0HDn5r8FmP8o9iVxS+Q+LswHkvGfE/r2aQYSjPX8O9dgET0bkwyJhk6J3s39m7snNY70WeizUCXTQlUykAikAk5yAwwZdEJJolOEQ5KogCQ3O+NE8RAbuoRneIh0dKhca6hfsAQnfslgghDKMUawEMgBOGbJPz1hPw3Yx9CTZMVRDSJEt1FOSADCRlcgAtMMu+d7Jw2vA/s3Cy5oc9Eb2QOptwPbZ9sUMpCgsOV4QREUSkZmUgVdDoPrHMBlCAIDg4Mhz9iFA/b9sjPHi3lB2Jv+yIJCCbCpSF/GgQV5u5qYgLfROMrSLzUqOdvzcJFyEKzdhiUJAsSOLiAMcuUFZA8MDstO+GZSCSzQTm7HJLocHcJLsGR5RAy5JmiUyYKg/Geh6YR6JDCwO+BExpW0YRHRFDn3ODAeB023nRYHAH0+5oxA+EE7nbaLRBu0QgffxR2f/TxSy8pgq408lUUrtiaGtdnhT4rCbTkAT3Mk4I3Hr3JhTZe+sZHvsmV1nmsTRpj7VNt0lSbNEObpmrTDG2aIaWpUhozpQldE3oeQ16aVFA5GhEJBYOM0iCCEAkYgX0ADvvAgIaofarIHbREoBfQEG6CRQh/DuLDAP4gGz5+21v5wIHNUQKBuZ0+vdJ3PefmLwK4DsB1H731Oy/dtHq9Svuh2SQce+jhjJytdxmzAt2MbiZk4yDEEOlDpE6DEwUNfKEyzHswJBEaFiJnUglQHFbcHHJh2HdxUHgdnJhxnGOBDqUwHATw4FU8WHGPAJ4o2GdI/AaED9xyDT97KIQQ+3WFRzFgsYBdccVJu+KK3XygR3/yqe/8puDhTQl4YzEqZg885Ckj5FaRjQc1XqrOhTY+0iaNsE5j1GmsTZ6o7qdo0lRtHljQ9xP0eaaUJ8j9mPIxlEeQj+g5GFSSijzHANmw+gQlkDBg3232qX5YD3sAYMBY2f8XYL/sHd5z65J3n4v7d4BYwXFoP8X/T8prwJzksEG68ROX/x0b81pH+JHeDXstm17Rag9ovNQmlai90rqvUOdKdR5r009Rp8kAQDdFlybo88xzP0FOY7qP4akCvIJ7QeVgVEEg0H3feBk5hIfDLsCDZoHggqy3wfAWsF9Bt/k3tyynd34lOcGXTYYOWHGwPf7DO174YiH8nFXlM+5/yNtWBRqPVudSm1xik0fapDE2fYU6TVSnsQYdmKrtJ0hpppQmSmkCTxVzriAfS7kkcqRUEOdYsA8CyCEwYh+Ic5PPDjCMrFCHj5jjLTdfy5sA4CutEXzZesByCT91ajctFjBpHr77+Idv+Nxm9Lyu9XeNJ3FUBJSB8hDcYvChlmPJYkyM1lsMmSH0FmwYZp3RejPrSUsgE8SesARZBpg1DB/GsAtxQdKw//P9+NjDrEQAc4+339Li5M3X8qaTC0VIPKgRPOYVoR3Nw/a+W3zo9pf9AEJ4d4/iCQ/usa1VxDqPtE4l6lxp01fYpImafqwmTdH2Y3X9TClNPKUJUhrD80Q5jSA/GAXgkfBIIABuFI0UD6IfIfZW2FSOzyPjtZ98G3chEdsrw1+yb/CXrghtc5Ul8MyZk/GqE7/3203Dvy/5rccuLkaFKUXLLENG3M/wY+gHBoSOIfS00JKhI6wjQw9ZR1hPsAeZBCSIWbLsjiwNLPBhyAG0obSpsp8Jaf38T76NuycXiiCFr6Jp8lWVlkno1KnddObMyfjqZ//2/+Q6XJ66/oaLLo6jYJ6D5YH6lgZ3CInBeloYBkNntH0QrAdCL1kCrAfMHUwCs2jZxeygXFQWvGMRtlKf3hceby+5+drZXfMdhSMvij7KJXbmYXt7lX/t45cWRfWtO5yMf+Du+9DVuYzrvsQ6VapThTqN1fQTtWmsrp9610+U0lgpT5RTJU8VoMqVR/Jcgl4AipAboQAqJIby8cr6xVvfWvxTQMTia2+QfM1d19XqDi20sH/+lPd7uXt8dckxPWt0rDpR1+ozzbIMWYakgAyDy5BEOIJ8/7NECCade08N+T73swP0IJ8o+L+97erqxxYL2e6NAE7xaz498ph0V5Zc+gIL7sxXftf/SNvtujkzvSiUhpzNEs0SzHrQenJwhQPfB9hB1sHZwdnCrZOsd1nvjl5uqXX6453pPbf95OSfzXcUlqehr6YEfl6bo0su/TQWXG6vugfuP/uK1LSfGk1ZkJ4ZMmiJtASEHoMAdoC1VBgAkHVS6CTr5NbJLblCaoV0Eay/vrrosz+KhWw1f3RJ6+uqO7zk0nd25mF56ncebLv+quzp4VDKwCxY3he5ocov6+BhGAqtZC3ETs5OQidnm8SuUug+27UPvfbmNz6n31fgx/TQ1GN+QGJ7e5UXZxbxHZf9+qebJv+jWDGA7mAChpIIfKA+ZR1gLcQeCq08du6xdQ+t7zMhp9C+/rNve+o92FF4rDrC5/2EyPLUMi3OLOLPPO8//OZ6r/vV8lgsHZ6cCdn6weCDYYdoz1bOVrK2k7UX5dC+8zM/9m03YXEm4mtsgh7ZCZFDRWvOV3O75Kmj6sHN7L83KL95r4mpTSXbVKrNlXf9yPtceZ+r7KnKOVfZveyRRhN5+cefu/PMy3HiNLFNx3m6SXL+jsntp9M/9+z3rdvkb1KAOTKcWZlZmb3ceiUOK6/QulvjzhYe2hqhvRrLpeP2R0p/33DnBFfbqzzXPLzv8uuur5v2tzixMiEnZ5IzKTFJIbms92ydZ+s6t27LrX33517/kj/Fzs558fvDT8R5fo7juCAw/zGv6drupZkx9LTcM3lmcAc9mzyLOQdFAl9Iqn4BEg9VOPENyYCD0Dhfze13X/Crn25S/o9ecpSRO2d2D31OlnJiyold50zjHOt/f+c/eMV9WK3ssQ55fyUMAIDVfGBB92H/2Zy6VydGy7CUwZyJ7KZegkn4XFGE9x7V6h8JAwZBHFjwX1903Z912X8zwcc9UpOQemfu3PImMxXZ+g984aoff/CoVv/oAACw2g+NLXVdQt7L9D6bNxmpcfRZId1lZfNBAMTtR3dv6EivqB3U877lhjf+blZ4dvbwYPLQuxdjV7z+npf/1I9juF3iRzWlI744OTcQSvQPZeWc4OtM3ySkOlv/+wCIE3dcuPcGcXq4Gdpa/i+JfmdGbh25c8ufh7U3ARDmK79wAVguHQK/9ML3fDFDn3R468htVv7E/d/77x7GYmEHO8gL1AUArPbdQPmjmd4laAOmmwDgqOl/ZPuAR8vAQPE22n+KKX+bQ2dLTobjK9tHS38A+D/WdE0ewiI4kgAAAABJRU5ErkJggg==")}
-.star{display:inline-block;width:20px;height:20px;flex-shrink:0;background:var(--star) center/contain no-repeat}.star.big{width:30px;height:30px}
+:root{--sm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -40 80 80'%3E%3Cpath d='M-20 22V-14M-20 -14L20 22M20 22V-14' fill='none' stroke='%23000' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z'/%3E%3C/svg%3E")}
+.star{display:inline-block;width:20px;height:20px;flex-shrink:0;background:var(--ac);-webkit-mask:var(--sm) center/contain no-repeat;mask:var(--sm) center/contain no-repeat}.star.big{width:30px;height:30px}
 #aih{position:fixed;left:0;right:0;top:0;z-index:10;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;min-height:calc(env(safe-area-inset-top,0px) + 62px);background:var(--bg);border-bottom:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-weight:800;font-size:19px;line-height:1.15}
 #aih .t{display:flex;align-items:center;gap:8px}#aih small{font-size:12px;font-weight:500;color:var(--mu)}
 #chat{padding-top:8px}
@@ -124,7 +124,7 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 #setup #c2 input[type=search]{background:rgba(120,120,128,.14);border:0}
 .hero{font-size:32px;font-weight:700;margin:4px 2px 6px}
 #aib{background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:600;font-size:13px;padding:6px 12px;border-radius:18px;gap:6px}#aib .star{width:16px;height:16px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #aib .star{filter:invert(1)}}:root[data-theme="dark"] #aib .star{filter:invert(1)}
+
 .ios{display:flex;gap:0;background:rgba(120,120,128,.16);border-radius:10px;padding:2px}
 .ios button{flex:1;background:none;color:var(--mu);border-radius:8px;padding:7px 4px;font-size:13px;font-weight:500}
 .ios button.on{background:var(--so);color:var(--tx);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.18)}
@@ -252,10 +252,45 @@ select.rin{text-align-last:right;-webkit-appearance:none;appearance:none}
 .nvl{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.22)}.nvl:last-child{border:0}.nvl span:nth-child(2){flex:1}.nvl span:first-child{opacity:.75;width:14px}
 .nvs{font-size:12px;opacity:.9;padding:6px 0 4px}
 nav button.logo{background:#000!important;color:var(--ac);flex:1.15;display:flex;align-items:center;justify-content:center;padding:0 2px;border:1px solid transparent}
-nav button.logo svg{display:block;width:24px;height:24px}
+nav button.logo svg{display:block;width:26px;height:26px}
 nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) nav button.logo:not(.on){border-color:#2a2d34}}
 :root[data-theme="dark"] nav button.logo:not(.on){border-color:#2a2d34}
+/* v3.5 Nivo-Chat */
+:root{--nb:#FFE9DB;--nt:#3a1a08;--ub:#2c2c2e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--nb:#3b2314;--nt:#ffe9db;--ub:#48484a}}
+:root[data-theme="dark"]{--nb:#3b2314;--nt:#ffe9db;--ub:#48484a}
+#aih{align-items:center;justify-content:space-between;padding-bottom:4px}
+.orb{position:relative;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;color:var(--ac);flex:none;width:34px;height:34px}
+.orb svg{position:relative;z-index:1;width:21px;height:21px}
+.orb::before{content:"";position:absolute;inset:-7px;border-radius:50%;background:radial-gradient(circle,rgba(232,89,12,.32),rgba(232,89,12,0) 68%);animation:orbbr 3.2s ease-in-out infinite}
+.orb.big{width:96px;height:96px}.orb.big svg{width:58px;height:58px}.orb.big::before{inset:-18px}
+.sp{animation:orbtw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes orbbr{0%,100%{transform:scale(.92);opacity:.7}50%{transform:scale(1.12);opacity:1}}
+@keyframes orbtw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.3) rotate(14deg)}}
+@keyframes orbfl{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes orbdt{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.orb::before,.sp,.dots i,#v-ai.bz .gl{animation:none}}
+#v-ai.emp #aorb{visibility:hidden}
+#v-ai.emp #chat{display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding-bottom:0}
+.hro{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;width:100%;padding:0 4px}
+.hro h3{font-size:22px;font-weight:600;margin:0;letter-spacing:-.3px}.hro small{display:block;color:var(--mu);font-size:13px;margin-top:3px}
+.sgs{display:flex;flex-direction:column;gap:7px;width:100%;margin-top:6px}
+.sgs button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--tx);border-radius:14px;padding:11px 14px;font-size:14px}
+.sgs svg{width:18px;height:18px;color:var(--ac);flex:none}
+#chat .who{display:none}
+#chat .msg.u,#csm .msg.u{background:var(--ub);color:#fff}
+#chat .msg.c,#csm .msg.c{background:var(--nb);color:var(--nt)}
+#chat .msg.c .mu,#csm .msg.c .mu{color:inherit;opacity:.7}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--ac);animation:orbdt 1.2s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+#cinw{position:relative;flex:none}
+#cinw .chatin{position:relative;z-index:1;bottom:auto}
+#cinw .ft{display:none;font-size:11px;color:var(--mu);text-align:center;margin:8px 0 0}
+#v-ai.emp #cinw .ft{display:block}
+#cinw .gl{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:26px;background:linear-gradient(90deg,#E8590C,#FF2D55,#FFB020,#E8590C);background-size:200% 100%;filter:blur(5px);opacity:0;transition:opacity .3s;z-index:0;pointer-events:none}
+#v-ai.bz #cinw .gl{opacity:.7;animation:orbfl 3s linear infinite}
+#v-ai.bz .chatin{border:2px solid transparent;margin-left:-1px;margin-right:-1px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#E8590C,#FF2D55,#FFB020,#E8590C) border-box;background-size:auto,200% 100%;animation:orbfl 3s linear infinite}
+#v-ai.bz #sndb{background:#c7c7cc;pointer-events:none}
 #splash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100;background:#e8590c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .spc{display:flex;flex-direction:column;align-items:center;gap:14px}#splash .spc svg{width:96px;height:96px;display:block}
@@ -294,7 +329,7 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 .bgd{border-radius:10px;padding:3px 9px;font-size:11.5px;white-space:nowrap;background:rgba(120,120,128,.16);color:var(--mu)}.bgd.g{background:rgba(52,199,89,.16);color:#1c7a3a}.bgd.o{background:rgba(255,149,0,.16);color:#a35a00}
 .mrow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}.mrow.ok{color:#1c7a3a}
 </style></head><body>
-<div id="splash" aria-hidden="true"><div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div></div>
+<div id="splash" aria-hidden="true"><div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div></div>
 
 
 <main id="main">
@@ -404,9 +439,9 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 </section>
 
 <section id="v-ai" hidden>
- <div id="aih"><div class="atl"><div class="t"><span class="star"></span>Nivo</div><small>by Gemini</small></div><div class="ab"><button class="ib2" id="hib" data-act="goChatlog" aria-label="Chatverlauf"></button><button class="ib2" id="ncb" data-act="newChat" aria-label="Neuer Chat"></button></div></div>
+ <div id="aih"><button class="ib2" id="hib" data-act="goChatlog" aria-label="Chatverlauf"></button><div class="orb" id="aorb"><svg viewBox="-40 -40 80 80" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="currentColor"/></svg></div><button class="ib2" id="ncb" data-act="newChat" aria-label="Neuer Chat"></button></div>
  <div id="chat"></div>
- <div class="chatin"><textarea id="cin" rows="1" enterkeyhint="send" placeholder="Frag Nivo"></textarea><button class="p" id="sndb" data-act="send" aria-label="Senden"></button></div>
+ <div id="cinw"><div class="gl"></div><div class="chatin"><textarea id="cin" rows="1" enterkeyhint="send" placeholder="Frag Nivo"></textarea><button class="p" id="sndb" data-act="send" aria-label="Senden"></button></div><p class="ft">Nivo nutzt Gemini. Antworten bitte prüfen.</p></div>
 </section>
 
 <section id="v-settings" hidden>
@@ -453,15 +488,14 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
  <div class="grp">
   <div class="lr"><span>API-Schlüssel</span><input type="password" id="gkey" class="rin" autocomplete="off" placeholder="AIza..."></div>
   <div class="lr"><span>Modell</span><input type="text" id="gmodel" class="rin" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
-  <div class="lr"><span>Ausweichmodell</span><input type="text" id="gmodel2" class="rin" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gemini-flash-lite-latest"></div>
+  <div class="lr"><span>Ausweich 1</span><input type="text" id="gmodel2" class="rin" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gemini-flash-lite-latest"></div>
+  <div class="lr"><span>Ausweich 2</span><input type="text" id="gmodel3" class="rin" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="optional"></div>
+  <div class="lr"><span>Ausweich 3</span><input type="text" id="gmodel4" class="rin" list="gml" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="optional"></div>
   <datalist id="gml"></datalist>
  </div>
  <div class="grp"><button class="ir cen acc" data-act="gtest">Verbindung testen und Modelle laden</button></div>
  <p class="mu fn" id="gres" style="white-space:pre-line"></p>
- <p class="mu fn">Der Ausweichmodell-Eintrag wird genutzt, wenn das Modell überlastet ist. Der Schlüssel bleibt nur auf diesem Gerät und ist nicht in der Datensicherung. Bei jeder Anfrage an Nivo gehen deine Nachricht und deine Übungsliste direkt an Google.</p>
- <div class="sct">Claude-Schlüssel (optional)</div>
- <div class="grp"><div class="lr"><span>Anthropic</span><input type="password" id="akey" class="rin" placeholder="sk-ant-..." autocomplete="off"></div></div>
- <p class="mu fn">Nur für „Mit KI ausfüllen“ im Übungs-Editor. Bleibt nur auf diesem Gerät.</p>
+ <p class="mu fn">Die Ausweichmodelle werden der Reihe nach genutzt, wenn das Modell überlastet ist (Fehler 503). Felder leer lassen, um sie nicht zu verwenden. Der Schlüssel bleibt nur auf diesem Gerät und ist nicht in der Datensicherung. Bei jeder Anfrage an Nivo gehen deine Nachricht und deine Übungsliste direkt an Google.</p>
 </section>
 
 <section id="v-setmem" hidden>
@@ -537,7 +571,7 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
  <div class="chatin"><textarea id="csin" rows="1" enterkeyhint="send" placeholder="Nachricht an Nivo"></textarea><button class="p" id="cssnd" data-act="chatSend" aria-label="Senden"></button></div>
 </div>
 <nav>
- <button data-tab="ex" class="ico" aria-label="Übungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/><rect x="0" y="212" width="18" height="88" rx="9"/><rect x="494" y="212" width="18" height="88" rx="9"/></svg></button><button data-tab="routines" class="ico" aria-label="Pläne"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><circle cx="36" cy="79" r="36"/><circle cx="36" cy="255" r="36"/><circle cx="36" cy="433" r="36"/><rect x="134" y="46" width="378" height="66" rx="33"/><rect x="134" y="222" width="378" height="66" rx="33"/><rect x="134" y="400" width="378" height="66" rx="33"/></svg></button><button data-tab="timer" class="on logo" aria-label="Start"><svg viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="currentColor" stroke="none"/></svg></button><button data-tab="ai" class="ico" aria-label="AI Coach"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg></button><button data-tab="settings" class="ico" aria-label="Einstellungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 2.2h3.2l.45 2.4c.62.2 1.2.44 1.75.76l2.15-1.05 2.26 2.26-1.05 2.15c.32.55.56 1.13.76 1.75l2.4.45v3.2l-2.4.45c-.2.62-.44 1.2-.76 1.75l1.05 2.15-2.26 2.26-2.15-1.05c-.55.32-1.13.56-1.75.76l-.45 2.4h-3.2l-.45-2.4c-.62-.2-1.2-.44-1.75-.76l-2.15 1.05-2.26-2.26 1.05-2.15c-.32-.55-.56-1.13-.76-1.75l-2.4-.45v-3.2l2.4-.45c.2-.62.44-1.2.76-1.75L4.3 6.57l2.26-2.26 2.15 1.05c.55-.32 1.13-.56 1.75-.76l.45-2.4zM12 15.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg></button>
+ <button data-tab="ex" class="ico" aria-label="Übungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/><rect x="0" y="212" width="18" height="88" rx="9"/><rect x="494" y="212" width="18" height="88" rx="9"/></svg></button><button data-tab="routines" class="ico" aria-label="Pläne"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><circle cx="36" cy="79" r="36"/><circle cx="36" cy="255" r="36"/><circle cx="36" cy="433" r="36"/><rect x="134" y="46" width="378" height="66" rx="33"/><rect x="134" y="222" width="378" height="66" rx="33"/><rect x="134" y="400" width="378" height="66" rx="33"/></svg></button><button data-tab="timer" class="ico on" aria-label="Start"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9a1 1 0 0 0 1 1h3v-5h4v5h3a1 1 0 0 0 1-1v-9"/></svg></button><button data-tab="ai" class="logo" aria-label="Nivo"><svg viewBox="-40 -40 80 80" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="currentColor"/></svg></button><button data-tab="settings" class="ico" aria-label="Einstellungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 2.2h3.2l.45 2.4c.62.2 1.2.44 1.75.76l2.15-1.05 2.26 2.26-1.05 2.15c.32.55.56 1.13.76 1.75l2.4.45v3.2l-2.4.45c-.2.62-.44 1.2-.76 1.75l1.05 2.15-2.26 2.26-2.15-1.05c-.55.32-1.13.56-1.75.76l-.45 2.4h-3.2l-.45-2.4c-.62-.2-1.2-.44-1.75-.76l-2.15 1.05-2.26-2.26 1.05-2.15c-.32-.55-.56-1.13-.76-1.75l-2.4-.45v-3.2l2.4-.45c.2-.62.44-1.2.76-1.75L4.3 6.57l2.26-2.26 2.15 1.05c.55-.32 1.13-.56 1.75-.76l.45-2.4zM12 15.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg></button>
 </nav>
 <div id="probe" style="position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)"></div>
 <div id="upd" hidden><span>Neue Version verfügbar</span><button class="s p" data-act="reload">Neu laden</button></div>
@@ -564,14 +598,14 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="3.4";
+const APP_VER="3.5";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
 const IC_HIST='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',IC_EDIT='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',IC_UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
 document.querySelector("#hib").innerHTML=IC_HIST;document.querySelector("#ncb").innerHTML=IC_EDIT;document.querySelector("#sndb").innerHTML=IC_UP;document.querySelector("#cssnd").innerHTML=IC_UP;
 document.querySelector("#end").innerHTML=IC_STOP;document.querySelector(".ctl3 [data-act=skip]").innerHTML=IC_SKIP;
-const IC_RETRY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v4.5h-4.5"/></svg>',IC_COPY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',IC_STAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg>';
+const IC_RETRY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v4.5h-4.5"/></svg>',IC_COPY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',IC_STAR='<svg width="22" height="22" viewBox="-40 -40 80 80" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="currentColor"/></svg>';
 const SYS=`Du heißt Nivo und bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
 REGELN:
 - Nutze für Pläne ausschließlich Übungen aus der Liste (Angabe per id). Erfinde keine Übungen. Fehlen passende Übungen, sag das ehrlich und nimm die besten verfügbaren.
@@ -607,7 +641,7 @@ const Store={k:"hiit.v1",d:null,be:"ls",
   if(!d){try{d=JSON.parse(localStorage.getItem(this.k))}catch(e){}}
   if(!Array.isArray(chat)){try{chat=JSON.parse(localStorage.getItem("hiit.chat"))}catch(e){}}
   this.d=d;ui.chat=Array.isArray(chat)?chat:[]},
- async restore(d,chat,prefs){if(prefs&&typeof prefs==="object")Object.entries(prefs).forEach(([k,v])=>{if(/^hiit\.(name|anam|equip|mem|gmodel2?|speak|vname|pre|vol|goal)$/.test(k))try{localStorage.setItem(k,String(v))}catch(e){}});
+ async restore(d,chat,prefs){if(prefs&&typeof prefs==="object")Object.entries(prefs).forEach(([k,v])=>{if(/^hiit\.(name|anam|equip|mem|gmodel[234]?|speak|vname|pre|vol|goal)$/.test(k))try{localStorage.setItem(k,String(v))}catch(e){}});
   if(this.be==="idb"){await DB.put("data",d);if(Array.isArray(chat))await DB.put("chat",chat)}
   else{try{localStorage.setItem(this.k,JSON.stringify(d));if(Array.isArray(chat))localStorage.setItem("hiit.chat",JSON.stringify(chat))}catch(e){}}},
  flush(k){const q=this.q=this.q||{};if(q[k]==="run"){q[k]="dirty";return}if(q[k]==="dirty")return;q[k]="run";
@@ -727,17 +761,17 @@ const ui={
  fz(){let v=100;try{v=parseInt(localStorage.getItem("hiit.fz"))||100}catch(e){}v=Math.max(85,Math.min(125,v));document.documentElement.style.setProperty("--fz",v/100);return v},
  sinfo(){const z=ui.fz();$("#sfz").textContent=z+" %";$("#fzv").textContent=z+" %";let n="",k="",m="",v="";try{n=localStorage.getItem("hiit.name")||"";k=localStorage.getItem("hiit.gkey")||"";m=localStorage.getItem("hiit.mem")||"";v=localStorage.getItem("hiit.vname")||""}catch(e){}
   $("#sav").textContent=(n.trim()[0]||"·").toUpperCase();$("#snm").textContent=n.trim()||"Über dich";$("#snv").textContent=k?"Eingerichtet":"Kein Schlüssel";const c=m.split("\n").filter(x=>x.trim()).length;$("#smm").textContent=c?c+(c>1?" Notizen":" Notiz"):"Leer";$("#svn").textContent=v||"Automatisch"},
- settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#zie").value=localStorage.getItem("hiit.ziele")||"";ui.eqr();ui.wgr();$("#uname").value=localStorage.getItem("hiit.name")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag();ui.sinfo()},
+ settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#gmodel3").value=localStorage.getItem("hiit.gmodel3")||"";$("#gmodel4").value=localStorage.getItem("hiit.gmodel4")||"";$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#zie").value=localStorage.getItem("hiit.ziele")||"";ui.eqr();ui.wgr();$("#uname").value=localStorage.getItem("hiit.name")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag();ui.sinfo()},
  msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>"),tt=m.ts?`<div style="font-size:11px;opacity:.65;margin-top:4px">${new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${m.dur>0?" · "+m.dur+" s":""}</div>`:"";if(m.r==="u")return`<div class="msg u">${t}${tt}</div><div class="mact"><button data-act="retry" data-i="${i}" aria-label="Erneut senden">${IC_RETRY}</button><button data-act="copy" data-i="${i}" aria-label="Kopieren">${IC_COPY}</button></div>`;
-  let h=`<div class="msg c"><div class="who">${IC_STAR}Nivo</div>${t}`,ex="";
+  let h=`<div class="msg c">${t}`,ex="";
   if(m.plan){const p=m.plan,b=p.mode==="block";h+=`<div class="plc"><div class="pn">${esc(p.name)}</div><div class="pst"><div><b>${p.ids.length}</b><small>Übungen</small></div><div><b>${p.rounds}</b><small>${b?"Sätze":"Runden"}</small></div><div><b>${Math.round(p.total/60)}</b><small>Minuten</small></div></div><div class="pd">${p.work} s Übung · ${p.rest} s Pause · ${b?"Block":"Sequenz"}</div>${p.note?`<div class="pd">${esc(p.note)}</div>`:""}<details><summary>Übungen anzeigen</summary><ol>${p.ids.map(id=>{const e=Store.d.ex.find(x=>x.id===id);return`<li>${esc(e?e.name:"?")}</li>`}).join("")}</ol></details><div class="pb"><button class="p" data-act="goStart">Zum Start</button><button data-act="savePlanAI" data-i="${i}">Als Plan speichern</button></div></div>`;
    if(i===ui.chat.length-1)ex=`<div class="sgh">Weiter anpassen</div><div class="sgl">${["Etwas schwerer machen","Auf 15 Minuten kürzen","Ohne Geräte"].map(q=>`<button class="sgr" data-act="quickAsk" data-q="${q}"><span>${q}</span><span class="mu">›</span></button>`).join("")}</div>`}
   if(m.sug&&m.sug.length)h+=`<div class="sgh">Vorschläge zum Ergänzen</div><div class="sgl">${m.sug.map((x,j)=>`<div class="sgr"><div><b>${esc(x.name)}</b><small>${esc(x.muscles)} · ${esc(x.equip)}</small></div>${x.added?"<small>✓ hinzugefügt</small>":`<button class="pill" data-act="addSug" data-i="${i}" data-j="${j}">Hinzufügen</button>`}</div>`).join("")}</div>${m.sug.some(x=>!x.added)?`<button class="lnk" data-act="addSugAll" data-i="${i}">Alle hinzufügen</button>`:""}`;
   if(m.undo)h+=m.undone?'<div style="font-size:12px;opacity:.7;margin-top:6px">↩ rückgängig gemacht</div>':`<button class="lnk" data-act="undo" data-i="${i}">↩ Rückgängig</button>`;
   return h+tt+"</div>"+ex},
  aip(){const a=$("#aih"),m=$("#main"),v=$("#v-ai");if(!a||!m||!v||v.hidden)return;v.style.paddingTop=Math.max(8,a.offsetHeight+8-parseFloat(getComputedStyle(m).paddingTop))+"px"},
- chatr(k){setTimeout(()=>ui.aip(),0);Store.saveChat();const L=$("#chat");L.innerHTML=ui.greet()+ui.chat.map((m,i)=>ui.msg(m,i)).join("");
-  if(ui.busy)L.innerHTML+='<div class="msg c think"><span class="spin">'+IC_STAR+'</span><span class="mu" id="thk">'+esc(ui.bmsg||"Nivo denkt nach …")+'</span></div>';if(!k){L.scrollTop=1e7}},
+ chatr(k){setTimeout(()=>ui.aip(),0);Store.saveChat();const L=$("#chat"),emp=!ui.chat.length&&!ui.busy;$("#v-ai").classList.toggle("emp",emp);$("#v-ai").classList.toggle("bz",!!ui.busy);L.innerHTML=(emp?ui.greet():"")+ui.chat.map((m,i)=>ui.msg(m,i)).join("");
+  if(ui.busy)L.innerHTML+='<div class="msg c think"><span class="dots"><i></i><i></i><i></i></span><span class="mu" id="thk">'+esc(ui.bmsg||"Nivo denkt nach …")+'</span></div>';if(!k){L.scrollTop=1e7}},
  applyAI(p){const d=Store.d,c=d.cfg,r5=(v,lo,hi,df)=>Math.max(lo,Math.min(hi,Math.round((+v||df)/5)*5));
   const ids=[...new Set(p.uebungen_ids)].filter(id=>d.ex.some(e=>e.id===id));if(!ids.length)return null;
   const mode=p.modus==="block"?"block":"seq",rounds=Math.max(1,Math.min(5,Math.round(+p.runden)||1)),rest=p.pause_sek===0?0:r5(p.pause_sek,0,120,20),ov={};
@@ -772,7 +806,7 @@ const ui={
      catch(e){e.ms=Date.now()-ts;if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504,to:true,ms:e.ms});throw e}finally{clearTimeout(to)}},
     call=async mdl=>{const tc=tcfg(mdl);try{return await once(mdl,tc)}catch(e){
       if(e.st===400&&tc&&!/api key/i.test(e.message)){const j=await once(mdl,null);try{const a=nothink();a.push(mdl);localStorage.setItem("hiit.nothink",JSON.stringify([...new Set(a)].slice(-20)))}catch(x){}return j}throw e}},
-    chain=[model].concat(fb2&&fb2!==model?[fb2]:[]);
+    chain=ui.gml();
    let txt="",o=null,used=model,first=null,badSeen=false;
    outer:for(const mdl of chain){for(let a=0;a<3;a++){
      try{const j=await call(mdl),t=(((j.candidates||[])[0]||{}).content&&j.candidates[0].content.parts||[]).map(x=>x.text||"").join("");
@@ -813,8 +847,13 @@ const ui={
   if(!cr){const el=$("#plans"),st=el.scrollTop;el.style.maxHeight="";const k=[...el.querySelectorAll(".plan")];if(k.length>3){const cs=getComputedStyle(el),h=k.slice(0,3).reduce((a,x)=>a+x.offsetHeight,0)+parseFloat(cs.paddingTop);if(h>0)el.style.maxHeight=h+"px"}el.scrollTop=st}
   ui.hero()},
  greet(){let n="";try{n=(localStorage.getItem("hiit.name")||"").trim()}catch(e){}
-  return`<div class="msg c"><div class="who">${IC_STAR}Nivo</div>Hi${n?" "+esc(n):""}, ich bin Nivo, dein Personal Coach. Wie kann ich dir helfen?</div>`},
- logSum(){const d=Store.d,L=d.log.slice().sort((a,b)=>b.ts-a.ts);if(!L.length)return"(noch keine Trainings)";const nm=id=>{const e=d.ex.find(x=>x.id===id);return e?e.name:"?"};
+  const ic=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>',
+   row=(q,t,p)=>`<button data-act="quickAsk" data-q="${esc(q)}">${ic(p)}${t}</button>`;
+  return`<div class="hro"><div class="orb big">${IC_STAR.replace(/width="22" height="22" /,"")}</div><div><h3>Wie kann ich dir helfen?</h3><small>${n?"Hi "+esc(n)+". ":""}Frag mich zu Training, Übungen oder Plänen</small></div><div class="sgs">`+
+   row("Was trainiere ich heute?","Was trainiere ich heute?",'<path d="M12 3q1 4 4 6a6 6 0 1 1-8 0q1-1 1.5-3 1.5 1 2.5 4 1-3 0-7z"/>')+
+   row("Erstelle mir einen Plan für 20 Minuten.","Plan für 20 Minuten erstellen",'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')+
+   row("Erkläre mir eine Übung aus meinem Plan Schritt für Schritt.","Eine Übung erklären",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.01"/>')+`</div></div>`},
+  logSum(){const d=Store.d,L=d.log.slice().sort((a,b)=>b.ts-a.ts);if(!L.length)return"(noch keine Trainings)";const nm=id=>{const e=d.ex.find(x=>x.id===id);return e?e.name:"?"};
   return L.slice(0,20).map(l=>{const w=Object.entries(l.wt||{}).map(([id,v])=>nm(id)+" "+v+" kg").join(", ");
    return new Date(l.ts).toLocaleDateString("sv-SE")+" | "+l.name+" | "+(l.done?"abgeschlossen":"abgebrochen")+" | "+Math.max(1,Math.ceil(l.secs/60))+" min | "+l.rounds+" Runden | "+l.work+"s/"+l.rest+"s | "+(l.ex||[]).join(", ")+(w?" | Gewichte: "+w:"")+ui.fbt(l)}).join("\n")+"\n(insgesamt "+L.length+" Einträge)"},
  clog(){const L=ui.chat.filter(m=>!m.err).slice().reverse();$("#clog").innerHTML=L.length?L.map(m=>`<div class="it"><small>${m.ts?new Date(m.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"}):""} · ${m.r==="u"?"Du":"Nivo"}</small><div>${esc(m.t).replace(/\n/g,"<br>")}</div></div>`).join(""):'<p class="mu">Noch kein Chatverlauf.</p>'},
@@ -833,7 +872,7 @@ const ui={
   $("#est").textContent=(r?r.name+": ":"")+n+" Übungen · "+sc.rounds+" Runden · ca. "+fmt(ui.tot(ids,ov,sc.work,sc.rest,sc.rounds))+" min"},
  fbt(l){const T={leicht:"zu leicht",passt:"passt",schwer:"zu schwer",schmerz:"Schmerz"},d=Store.d,t=Object.entries(l.fb||{}).map(([id,v])=>{const e=d.ex.find(x=>x.id===id);return(e?e.name:"?")+"="+T[v]+(v==="schmerz"&&(l.fbp||{})[id]?" ("+l.fbp[id]+")":"")}).join(", ");return t?" | Feedback: "+t:""},
  async vcheck(){try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"}),t=await r.text(),m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==APP_VER)$("#upd").hidden=false}catch(e){}},
- prefs(){const o={};["name","anam","equip","mem","gmodel","gmodel2","speak","vname","pre","vol","goal"].forEach(k=>{try{const v=localStorage.getItem("hiit."+k);if(v!=null)o["hiit."+k]=v}catch(e){}});return o},
+ prefs(){const o={};["name","anam","equip","mem","gmodel","gmodel2","gmodel3","gmodel4","speak","vname","pre","vol","goal"].forEach(k=>{try{const v=localStorage.getItem("hiit."+k);if(v!=null)o["hiit."+k]=v}catch(e){}});return o},
  bars(v,lab){const W=320,H=110,m=8,n=v.length,mx=Math.max(1,...v),bw=(W-m*2)/n;
   return`<svg viewBox="0 0 ${W} ${H+22}" style="width:100%;height:auto;margin-top:6px">${v.map((x,i)=>{const h=Math.round(x/mx*(H-22)),cx=m+i*bw+bw/2;return`<rect x="${m+i*bw+3}" y="${H-h}" width="${bw-6}" height="${h}" rx="3" style="fill:var(--ac)"/><text x="${cx}" y="${H-h-3}" font-size="9" text-anchor="middle" style="fill:currentColor">${x||""}</text><text x="${cx}" y="${H+13}" font-size="8" text-anchor="middle" style="fill:currentColor;opacity:.6">${lab[i]}</text>`}).join("")}</svg>`},
  line(pts){const W=320,H=130,m=34,t0=pts[0].t,t1=pts[pts.length-1].t,vs=pts.map(q=>q.v),lo=Math.min(...vs),hi=Math.max(...vs),sp=Math.max(1,hi-lo),
@@ -885,7 +924,7 @@ const ui={
    try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents:[{role:"user",parts:[{text:txt}]}],generationConfig:gc}),signal:ac.signal});
     let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
     const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(x=>x.text||"").join(""),o=JSON.parse(t).begruendung;if(typeof o!=="string"||o.trim().length<8)throw new Error("leer");return o.trim().slice(0,320)}finally{clearTimeout(to)}};
-  for(const m of [m1,m2].filter(Boolean)){const tc=nt.includes(m)?null:/gemini-2\./.test(m)?{thinkingBudget:512}:/^gemini-/.test(m)?{thinkingLevel:"low"}:null;
+  for(const m of ui.gml()){const tc=nt.includes(m)?null:/gemini-2\./.test(m)?{thinkingBudget:512}:/^gemini-/.test(m)?{thinkingLevel:"low"}:null;
    try{try{return await once(m,tc)}catch(e){if(e.st===400&&tc&&!/api key/i.test(e.message))return await once(m,null);throw e}}catch(e){if(e.st===400&&/api key/i.test(e.message))throw e}}
   throw new Error("keine Antwort")},
  async nvRun(k){const L=ui.nvCand(),n0=Store.d.log.length;if(!L.length){ui.nv={none:1,n:n0};ui.nvr();return}
@@ -936,7 +975,7 @@ const ui={
   if(c===401||c===403)return"Zugriff verweigert. Prüfe den Schlüssel in den Einstellungen und ob er auf deine App-Adresse eingeschränkt ist.";
   if(c===404)return"Das Modell wurde nicht gefunden. Wähle in den Einstellungen über „Verbindung testen und Modelle laden“ ein anderes.";
   if(c===429)return"Das kostenlose Kontingent ist gerade aufgebraucht. Warte ein paar Minuten oder wähle ein anderes Modell.";
-  if(c>=500)return"Google ist gerade überlastet. Versuche es in einer Minute erneut.";
+  if(c>=500)return"Nivo ist gerade überlastet (Google, HTTP "+c+"). Alle eingestellten Modelle waren nicht erreichbar. Versuche es in einer Minute erneut oder trage unter Einstellungen → Nivo weitere Ausweichmodelle ein.";
   if(e.name==="TypeError"||/failed to fetch|network/i.test(m))return"Die Anfrage hat Google nicht erreicht oder Google hat die Verbindung abgebrochen. Mögliche Ursachen: schwaches Netz oder Netzwechsel, VPN, iCloud Privater Relay oder ein Inhaltsblocker, oder Google ist überlastet. Tippe in den Einstellungen auf „Verbindung testen“, das prüft beide Modelle einzeln.";
   return"Fehler: "+m.slice(0,160)},
  diag(){try{const c=getComputedStyle($("#probe")),m=u=>{const d=document.createElement("div");d.style.cssText="position:fixed;visibility:hidden;width:0;height:"+u;document.body.appendChild(d);const h=Math.round(d.getBoundingClientRect().height);d.remove();return h},vv=window.visualViewport;
@@ -1107,8 +1146,7 @@ tmode(b){const m=b.dataset.m;try{localStorage.setItem("hiit.tmode",m)}catch(e){}
    ui.swvis();ui.exx();ui.lgrow();
    toast("Nivo hat leere Felder ergänzt. Bitte prüfen und sichern.")}catch(e){toast(e.nokey?"Bitte zuerst den Gemini-Schlüssel unter Einstellungen → Nivo eintragen.":"Nivo-Fehler: "+String(e.message||e).slice(0,80))}
   b.disabled=false;b.textContent="Mit Nivo ausfüllen"}});
-try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
-$("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
+try{localStorage.removeItem("hiit.key")}catch(e){}
 Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push({r:"u",t:b.dataset.q,ts:Date.now()});ui.ask()},newChat(b){if(ui.busy)return;if(!ui.chat.length){toast("Der Chat ist schon leer.");return}if(b.dataset.a){delete b.dataset.a;b.classList.remove("arm");ui.chat=[];ui.chatr(1);toast("Chat gelöscht");return}b.dataset.a=1;b.classList.add("arm");toast("Nochmal tippen, um den Chat zu löschen");setTimeout(()=>{delete b.dataset.a;b.classList.remove("arm")},3000)},step(b){const c=Store.d.cfg,k=b.dataset.k;c[k]=Math.max(0,Math.min(600,(+c[k]||0)+ +b.dataset.d));Store.save();ui.lbl()},saveAsPlan(){A.newPlan();ui.tab("routines");setTimeout(()=>{const n=$("#pname");if(n)n.focus()},60)},
  retry(b){if(ui.busy)return;const i=+b.dataset.i,m=ui.chat[i];if(!m||m.r!=="u")return;if(ui.chat.slice(i+1).every(x=>x.err))ui.chat.length=i+1;else ui.chat.push({r:"u",t:m.t,ts:Date.now()});ui.ask()},
  copy(b){const m=ui.chat[+b.dataset.i];if(!m)return;const t=m.t,fb=()=>{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Kopiert")}catch(e){toast("Kopieren nicht möglich")}ta.remove()};
@@ -1152,8 +1190,7 @@ Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push
   try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=100",{headers:{"x-goog-api-key":k}}),j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
    const m=(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent")&&/gemini/.test(x.name)).map(x=>x.name.replace("models/","")).filter(n=>!/embedding|image|tts|audio|robotics|aqa|live|imagen|veo|computer-use|transcribe|native/i.test(n)).sort();
    $("#gml").innerHTML=m.map(x=>`<option value="${esc(x)}">`).join("");toast("Schlüssel ok. "+m.length+" Modelle geladen (Feld Modell antippen).");
-   const g=$("#gres"),m1=$("#gmodel").value.trim()||"gemini-flash-latest",v2=$("#gmodel2").value.trim(),m2=v2===""&&localStorage.getItem("hiit.gmodel2")!==""?"gemini-flash-lite-latest":v2;
-   g.textContent="Teste Modelle …";const rs=[];for(const x of [m1].concat(m2&&m2!==m1?[m2]:[])){rs.push(await ui.gping(k,x));g.textContent=rs.join("\n")+(rs.length<(m2&&m2!==m1?2:1)?"\nTeste weiter …":"")}}catch(e){toast(ui.gerr(e))}},
+   const g=$("#gres"),ms=ui.gml();g.textContent="Teste Modelle …";const rs=[];for(const x of ms){rs.push(await ui.gping(k,x));g.textContent=rs.join("\n")+(rs.length<ms.length?"\nTeste weiter …":"")}}catch(e){toast(ui.gerr(e))}},
  endSum(){Eng.sum=null;ui.sync()},resetTraining(){const c=Store.d.cfg;c.sel=[];c.ov={};c.plan=null;ui.po=null;Store.save();ui.sel()},tipsToggle(){ui.tipsOpen=!ui.tipsOpen;ui.run()},fltToggle(){ui.fopen=!ui.fopen;ui.sel()},
  vol(d){Snd.lv=Math.max(0,Math.min(10,Snd.lv+d));try{localStorage.setItem("hiit.vol",Snd.lv)}catch(e){}Snd.setVol();Snd.count();ui.run()},volm(){A.vol(-1)},volp(){A.vol(1)}});
 {const mkDrag=(L,onEnd)=>{let tm,drag=null,sx=0,sy=0;
@@ -1226,6 +1263,7 @@ Object.assign(ui,{
  nvReset(){try{localStorage.removeItem("hiit.nv")}catch(e){}ui.nv=null},
  nvApply(p,sw){const d=Store.d,pl=p.plan,done=[];(sw||[]).forEach(([a,b])=>{const i=pl.exIds.indexOf(a);if(i<0||pl.exIds.includes(b)||!d.ex.some(e=>e.id===b))return;pl.exIds[i]=b;if(pl.ov&&pl.ov[a]!==undefined){const o=Object.assign({},pl.ov);delete o[a];pl.ov=o}done.push([a,b])});
   if(done.length){if(pl.id){pl.id=null;pl.name=pl.name+" (angepasst)"}p.min=Math.max(1,Math.round(ui.tot(pl.exIds,pl.ov,pl.work,pl.rest,pl.rounds)/60))}return done},
+ gml(){const g=k=>{try{return localStorage.getItem("hiit."+k)}catch(e){return null}},v=g("gmodel2"),a=[(g("gmodel")||"gemini-flash-latest").trim(),v===null?"gemini-flash-lite-latest":v.trim(),(g("gmodel3")||"").trim(),(g("gmodel4")||"").trim()];return a.filter((x,i)=>x&&a.indexOf(x)===i)},
  async gjson(sys,contents,tmo){let k="",m1="",m2="",nt=[];try{k=localStorage.getItem("hiit.gkey")||"";m1=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";const v=localStorage.getItem("hiit.gmodel2");m2=v===null?"gemini-flash-lite-latest":v;nt=JSON.parse(localStorage.getItem("hiit.nothink")||"[]")}catch(e){}
   if(!k)throw Object.assign(new Error("kein Schlüssel"),{nokey:1});
   const once=async(m,tc)=>{const gc={responseMimeType:"application/json",temperature:.5};if(tc)gc.thinkingConfig=tc;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),tmo||30000);
@@ -1233,7 +1271,7 @@ Object.assign(ui,{
     let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
     const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(x=>x.text||"").join("");return JSON.parse(t)}
    catch(e){if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504});throw e}finally{clearTimeout(to)}};
-  let last=null;for(const m of [m1,m2].filter(Boolean)){const tc=nt.includes(m)?null:/gemini-2\./.test(m)?{thinkingBudget:512}:/^gemini-/.test(m)?{thinkingLevel:"low"}:null;
+  let last=null;for(const m of ui.gml()){const tc=nt.includes(m)?null:/gemini-2\./.test(m)?{thinkingBudget:512}:/^gemini-/.test(m)?{thinkingLevel:"low"}:null;
    try{try{return await once(m,tc)}catch(e){if(e.st===400&&tc&&!/api key/i.test(e.message))return await once(m,null);throw e}}catch(e){last=e;if(e.st===400&&/api key/i.test(e.message))throw e}}
   throw last||new Error("keine Antwort")},
  csSys(S){const ld=k=>{try{return(localStorage.getItem(k)||"").trim()}catch(e){return""}},C=CHS[S.k];
@@ -1410,7 +1448,7 @@ Object.assign(A,{
  axClose(){ui.axClose()},
  axtab(b){ui.axt=+b.dataset.i;ui.axr()}
 });
-for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#anam","hiit.anam"],["#zie","hiit.ziele"],["#uname","hiit.name"],["#cmem","hiit.mem"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
+for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#gmodel3","hiit.gmodel3"],["#gmodel4","hiit.gmodel4"],["#anam","hiit.anam"],["#zie","hiit.ziele"],["#uname","hiit.name"],["#cmem","hiit.mem"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
 {let sx=null,sy=0;
  document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX<24?t.clientX:null;sy=t.clientY},{passive:true});
@@ -1419,7 +1457,7 @@ if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
 document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();ui.send()}});
 addEventListener("resize",()=>ui.aip());
 Store.load().then(()=>{ui.tm();ui.sync();ui.vcheck();ui.resume()});
-const SPH='<div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div>';
+const SPH='<div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div>';
 function endSplash(sp,force){sp.classList.add("out");setTimeout(()=>sp.remove(),450);if(force)return;try{if(Eng.run)return;ui.tab("timer");ui.nvr();if(!ui.nv)ui.nvRun(0)}catch(e){}}
 function showSplash(force){
  let sp=document.getElementById("splash");if(sp)sp.remove();sp=document.createElement("div");sp.id="splash";sp.setAttribute("aria-hidden","true");sp.innerHTML=SPH;document.body.appendChild(sp);

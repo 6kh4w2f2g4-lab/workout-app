@@ -31,3 +31,10 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Übungsbilder aus der free-exercise-db (gemeinfrei): Nivo ordnet per Gemini zu (Editor → Anleitung → Bilder, Sammelzuordnung unter Übungen).
 - Bilder werden einmal von raw.githubusercontent.com geladen und in IndexedDB gespeichert (offline nutzbar). CSP um raw.githubusercontent.com und blob: erweitert.
 - Training: "Ausführung ansehen" öffnet ein Fenster (Bilder, Hinweise, Fehler, Video) und pausiert das Training; in Pausen Vorschau der nächsten Übung.
+
+## v3.5
+- Neues Logo: N mit Funken. Haus-Icon für Start, schwarze Pille mit Logo für Nivo.
+- Nivo-Chat: Startzustand mit großem Logo und Vorschlägen, farbige Nivo-Blase, dunkle Nutzer-Blase, schmales Leuchten um die Eingabe während Nivo antwortet.
+- Modellkette: Modell + 3 Ausweichmodelle (Einstellungen → Nivo), automatischer Wechsel bei 503/Überlastung.
+- Anthropic-Schlüsselfeld entfernt (ein gespeicherter Schlüssel wird beim Start gelöscht).
+- Neue App-Icons: Zum Aktualisieren des Home-Bildschirm-Icons die App löschen und neu hinzufügen (vorher Datensicherung machen).
