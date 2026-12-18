@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="3.6.1">
+<meta name="app-version" content="3.7">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -302,6 +302,13 @@ nav button{margin:0 4px}nav button.ico:nth-child(2) svg{width:20.4px;height:20.4
 .chatin #micb{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:none;color:var(--mu)}
 #micb.rec{background:#E5484D;color:#fff;animation:micp 1.3s ease-in-out infinite}#micb.tx{opacity:.45;pointer-events:none}
 @keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.45)}50%{box-shadow:0 0 0 8px rgba(229,72,77,0)}}
+/* v3.7 */
+nav{transition:transform .28s ease,opacity .2s ease}
+body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
+.sw{position:relative;display:block}.sw input{padding-right:34px!important}
+.sx{position:absolute;right:9px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;padding:0;background:#8e8e93;color:#fff;display:flex;align-items:center;justify-content:center}
+.sx svg{width:10px;height:10px}
+.sw input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
 #splash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100;background:#e8590c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .spc{display:flex;flex-direction:column;align-items:center;gap:14px}#splash .spc svg{width:96px;height:96px;display:block}
@@ -528,7 +535,7 @@ nav button{margin:0 4px}nav button.ico:nth-child(2) svg{width:20.4px;height:20.4
  <div class="grp"><div class="lr"><span>Stimme</span><select id="spv" class="rin"></select></div></div>
  <div class="grp"><button class="ir cen acc" data-act="spTest">Stimme testen</button></div>
  <p class="mu fn" id="vdg"></p>
- <p class="mu fn">Es erscheinen alle deutschen Stimmen, die iOS der App zeigt. Weitere lädst du unter iOS-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen herunter.</p>
+ <p class="mu fn">Es erscheinen alle deutschen Stimmen, die iOS der App zeigt. Die Lautstärke der Sprachansagen erreicht bei Stufe 5 ihr Maximum (Grenze von iOS), höhere Stufen verstärken nur die Töne. Weitere Stimmen lädst du unter iOS-Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen herunter.</p>
  <div class="grp"><label class="ir" for="pre"><span class="t">Töne im Voraus planen<small>Experimentell. Kann Töne auch bei gesperrtem Bildschirm abspielen. Aus: Töne werden live ausgelöst.</small></span><input type="checkbox" switch id="pre"></label></div>
 </section>
 
@@ -609,7 +616,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="3.6.1";
+const APP_VER="3.7";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -652,7 +659,7 @@ const Store={k:"hiit.v1",d:null,be:"ls",
   if(!d){try{d=JSON.parse(localStorage.getItem(this.k))}catch(e){}}
   if(!Array.isArray(chat)){try{chat=JSON.parse(localStorage.getItem("hiit.chat"))}catch(e){}}
   this.d=d;ui.chat=Array.isArray(chat)?chat:[]},
- async restore(d,chat,prefs){if(prefs&&typeof prefs==="object")Object.entries(prefs).forEach(([k,v])=>{if(/^hiit\.(name|anam|equip|mem|gmodel[234]?|mic|speak|vname|pre|vol|goal)$/.test(k))try{localStorage.setItem(k,String(v))}catch(e){}});
+ async restore(d,chat,prefs){if(prefs&&typeof prefs==="object")Object.entries(prefs).forEach(([k,v])=>{if(/^hiit\.(name|anam|equip|mem|gmodel[234]?|mic|speak|vname|pre|vol|goal|ziele|fz)$/.test(k))try{localStorage.setItem(k,String(v))}catch(e){}});
   if(this.be==="idb"){await DB.put("data",d);if(Array.isArray(chat))await DB.put("chat",chat)}
   else{try{localStorage.setItem(this.k,JSON.stringify(d));if(Array.isArray(chat))localStorage.setItem("hiit.chat",JSON.stringify(chat))}catch(e){}}},
  flush(k){const q=this.q=this.q||{};if(q[k]==="run"){q[k]="dirty";return}if(q[k]==="dirty")return;q[k]="run";
@@ -762,7 +769,7 @@ document.addEventListener("visibilitychange",()=>{if(document.visibilityState===
 /* ===== UI ===== */
 const ui={
  cur:"timer",hist:[],pl:null,flt:new Set(),chat:(()=>{try{const a=JSON.parse(localStorage.getItem("hiit.chat"));return Array.isArray(a)?a:[]}catch(e){return[]}})(),busy:false,
- paint(){const p=Eng.ph[Eng.i];if(Eng.run&&ui.cur==="timer"&&p)document.body.dataset.p=p.t;else delete document.body.dataset.p},
+ paint(){const p=Eng.ph[Eng.i];if(Eng.run&&ui.cur==="timer"&&p)document.body.dataset.p=p.t;else delete document.body.dataset.p;const es=$("#es");document.body.classList.toggle("hn",!!(Eng.run&&ui.cur==="timer"&&p&&!Eng.paused&&es&&es.hidden))},
  mg(e){return(e.muscles||"").split(",").map(s=>s.trim()).filter(Boolean)},
  plans(){const d=Store.d,c=d.cfg;if(c.plan&&!d.routines.some(r=>r.id===c.plan))c.plan=null;
   const sel=c.plan&&d.routines.find(r=>r.id===c.plan),cnt=r=>r.exIds.filter(id=>d.ex.some(e=>e.id===id)).length;
@@ -810,7 +817,7 @@ const ui={
     nothink=()=>{try{return JSON.parse(localStorage.getItem("hiit.nothink")||"[]")}catch(x){return[]}},
     tcfg=mdl=>nothink().includes(mdl)?null:/gemini-2\./.test(mdl)?{thinkingBudget:512}:/^gemini-/.test(mdl)?{thinkingLevel:"low"}:null,
     once=async(mdl,tc)=>{const gc={responseMimeType:"application/json",temperature:.4};if(tc)gc.thinkingConfig=tc;
-     const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc}),ac=new AbortController(),to=setTimeout(()=>ac.abort(),60000),ts=Date.now();kb=Math.round(body.length/1024);
+     const body=JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc}),ac=new AbortController(),to=setTimeout(()=>ac.abort(),25000),ts=Date.now();kb=Math.round(body.length/1024);
      try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(mdl)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":key},body,signal:ac.signal});
       let j={};try{j=await r.json()}catch(x){}
       if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});return j}
@@ -883,7 +890,7 @@ const ui={
   $("#est").textContent=(r?r.name+": ":"")+n+" Übungen · "+sc.rounds+" Runden · ca. "+fmt(ui.tot(ids,ov,sc.work,sc.rest,sc.rounds))+" min"},
  fbt(l){const T={leicht:"zu leicht",passt:"passt",schwer:"zu schwer",schmerz:"Schmerz"},d=Store.d,t=Object.entries(l.fb||{}).map(([id,v])=>{const e=d.ex.find(x=>x.id===id);return(e?e.name:"?")+"="+T[v]+(v==="schmerz"&&(l.fbp||{})[id]?" ("+l.fbp[id]+")":"")}).join(", ");return t?" | Feedback: "+t:""},
  async vcheck(){try{const r=await fetch("index.html?v="+Date.now(),{cache:"no-store"}),t=await r.text(),m=t.match(/name="app-version" content="([^"]+)"/);if(m&&m[1]!==APP_VER)$("#upd").hidden=false}catch(e){}},
- prefs(){const o={};["name","anam","equip","mem","gmodel","gmodel2","gmodel3","gmodel4","mic","speak","vname","pre","vol","goal"].forEach(k=>{try{const v=localStorage.getItem("hiit."+k);if(v!=null)o["hiit."+k]=v}catch(e){}});return o},
+ prefs(){const o={};["name","anam","equip","mem","gmodel","gmodel2","gmodel3","gmodel4","mic","speak","vname","pre","vol","goal","ziele","fz"].forEach(k=>{try{const v=localStorage.getItem("hiit."+k);if(v!=null)o["hiit."+k]=v}catch(e){}});return o},
  bars(v,lab){const W=320,H=110,m=8,n=v.length,mx=Math.max(1,...v),bw=(W-m*2)/n;
   return`<svg viewBox="0 0 ${W} ${H+22}" style="width:100%;height:auto;margin-top:6px">${v.map((x,i)=>{const h=Math.round(x/mx*(H-22)),cx=m+i*bw+bw/2;return`<rect x="${m+i*bw+3}" y="${H-h}" width="${bw-6}" height="${h}" rx="3" style="fill:var(--ac)"/><text x="${cx}" y="${H-h-3}" font-size="9" text-anchor="middle" style="fill:currentColor">${x||""}</text><text x="${cx}" y="${H+13}" font-size="8" text-anchor="middle" style="fill:currentColor;opacity:.6">${lab[i]}</text>`}).join("")}</svg>`},
  line(pts){const W=320,H=130,m=34,t0=pts[0].t,t1=pts[pts.length-1].t,vs=pts.map(q=>q.v),lo=Math.min(...vs),hi=Math.max(...vs),sp=Math.max(1,hi-lo),
@@ -971,7 +978,7 @@ const ui={
  resume(){let st=null;try{st=JSON.parse(localStorage.getItem("hiit.run"))}catch(e){}if(!st||!st.ph||!st.ph.length)return;if(Date.now()-st.hb>6*36e5){Eng.clr();return}
   ui.rs=st;const p=st.ph[st.i]||{};$("#rsx").textContent="„"+st.name+"“, gestartet um "+new Date(st.t0).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+". Zuletzt aktiv: "+(p.t==="p"?"Countdown":(p.n||"")+(p.side?" ("+(p.side===1?"links":"rechts")+")":""))+".";$("#rs").hidden=false},
  gerr(e){const b=ui.gerr0(e),c=e&&e.st,m=String((e&&e.message)||e||"");
-  if(e&&e.to)return"Google hat nach 60 Sekunden nicht geantwortet (Zeitüberschreitung). Das Modell denkt wohl zu lange oder ist überlastet. Wähle in den Einstellungen ein schnelleres Modell, zum Beispiel gemini-flash-lite-latest.";
+  if(e&&e.to)return"Google hat nach 25 Sekunden nicht geantwortet (Zeitüberschreitung). Das Modell denkt wohl zu lange oder ist überlastet. Wähle in den Einstellungen ein schnelleres Modell, zum Beispiel gemini-flash-lite-latest.";
   return b+(c?"\n\nDetails: HTTP "+c+(m&&m!==String(c)?" · "+m.slice(0,200):""):m?"\n\nDetails: "+m.slice(0,120):"")},
  async gping(k,mdl){const t0=Date.now(),sec=()=>((Date.now()-t0)/1000).toFixed(1)+" s",
    go=async tc=>{const gc={maxOutputTokens:64};if(tc)gc.thinkingConfig=tc;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),30000);
@@ -1013,7 +1020,7 @@ const ui={
   return p.t==="w"?`<small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}`:`<b>Nächste Übung: ${esc(e.name)}</b><small>${m}</small><b>Hinweise zur Übung</b>${ui.ul(l)}<b>Häufige Fehler</b>${ui.ul((e.mistakes||[]).slice(0,3))}`},
  tab(n){["timer","routines","ex","log","settings","ai","chatlog","progress","backup","setyou","setcoach","setmem","setvoice","setfont"].forEach(t=>$("#v-"+t).hidden=t!==n);
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===(n==="log"||n==="chatlog"||n==="progress"||n==="backup"||/^set/.test(n)?"settings":n)));
-  $("#main").scrollTop=0;({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr,chatlog:ui.clog,progress:ui.prog,backup:ui.bkp,setyou:ui.settings,setcoach:ui.settings,setmem:ui.settings,setvoice:ui.settings,setfont:ui.settings})[n]();if(n!==ui.cur&&!ui.bk){ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;$("#back").textContent="‹ "+(TN[ui.hist[ui.hist.length-1]]||"Zurück");ui.paint()},
+  $("#main").scrollTop=0;({timer:ui.setup,routines:ui.routines,ex:ui.ex,log:ui.log,settings:ui.settings,ai:ui.chatr,chatlog:ui.clog,progress:ui.prog,backup:ui.bkp,setyou:ui.settings,setcoach:ui.settings,setmem:ui.settings,setvoice:ui.settings,setfont:ui.settings})[n]();if(n!=="ai"&&ui.mr){ui.mcancel=1;ui.micStop()}if(n!==ui.cur&&!ui.bk){if(["timer","routines","ex","ai","settings"].includes(n))ui.hist=[];else{ui.hist.push(ui.cur);if(ui.hist.length>20)ui.hist.shift()}}ui.bk=0;ui.cur=n;$("#back").hidden=!ui.hist.length;$("#back").textContent="‹ "+(TN[ui.hist[ui.hist.length-1]]||"Zurück");ui.paint()},
  pstat(){const p=ui.pl,el=$("#pstat");if(!p||!el)return;const ids=p.sel.filter(id=>Store.d.ex.some(e=>e.id===id)),m=ids.length?Math.max(1,Math.round(ui.tot(ids,p.ov||{},p.work,p.rest,p.rounds)/60)):0;
   el.innerHTML=`<span><b class="pm">${m}</b> min</span><span><b>${ids.length}</b> Übungen</span><span><b>${p.rounds}</b> Runden</span>`;const h=$("#pexh");if(h)h.textContent="Übungen · "+m+" min"},
  pedit(){const p=ui.pl,e=$("#pedit");$("#rhome").hidden=!!p;if(!p){e.hidden=true;return}e.hidden=false;
@@ -1160,7 +1167,7 @@ tmode(b){const m=b.dataset.m;try{localStorage.setItem("hiit.tmode",m)}catch(e){}
    toast("Nivo hat leere Felder ergänzt. Bitte prüfen und sichern.")}catch(e){toast(e.nokey?"Bitte zuerst den Gemini-Schlüssel unter Einstellungen → Nivo eintragen.":"Nivo-Fehler: "+String(e.message||e).slice(0,80))}
   b.disabled=false;b.textContent="Mit Nivo ausfüllen"}});
 try{localStorage.removeItem("hiit.key")}catch(e){}
-Object.assign(A,{goAI(){ui.tab("ai")},mic(){ui.mic()},quickAsk(b){if(ui.busy)return;ui.chat.push({r:"u",t:b.dataset.q,ts:Date.now()});ui.ask()},newChat(b){if(ui.busy)return;if(!ui.chat.length){toast("Der Chat ist schon leer.");return}if(b.dataset.a){delete b.dataset.a;b.classList.remove("arm");ui.chat=[];ui.chatr(1);toast("Chat gelöscht");return}b.dataset.a=1;b.classList.add("arm");toast("Nochmal tippen, um den Chat zu löschen");setTimeout(()=>{delete b.dataset.a;b.classList.remove("arm")},3000)},step(b){const c=Store.d.cfg,k=b.dataset.k;c[k]=Math.max(0,Math.min(600,(+c[k]||0)+ +b.dataset.d));Store.save();ui.lbl()},saveAsPlan(){A.newPlan();ui.tab("routines");setTimeout(()=>{const n=$("#pname");if(n)n.focus()},60)},
+Object.assign(A,{goAI(){ui.tab("ai")},sclr(b){const i=b.parentNode.querySelector("input");i.value="";i.dispatchEvent(new Event("input",{bubbles:true}));b.hidden=true;i.focus()},mic(){ui.mic()},quickAsk(b){if(ui.busy)return;ui.chat.push({r:"u",t:b.dataset.q,ts:Date.now()});ui.ask()},newChat(b){if(ui.busy)return;if(!ui.chat.length){toast("Der Chat ist schon leer.");return}if(b.dataset.a){delete b.dataset.a;b.classList.remove("arm");ui.chat=[];ui.chatr(1);toast("Chat gelöscht");return}b.dataset.a=1;b.classList.add("arm");toast("Nochmal tippen, um den Chat zu löschen");setTimeout(()=>{delete b.dataset.a;b.classList.remove("arm")},3000)},step(b){const c=Store.d.cfg,k=b.dataset.k;c[k]=Math.max(0,Math.min(600,(+c[k]||0)+ +b.dataset.d));Store.save();ui.lbl()},saveAsPlan(){A.newPlan();ui.tab("routines");setTimeout(()=>{const n=$("#pname");if(n)n.focus()},60)},
  retry(b){if(ui.busy)return;const i=+b.dataset.i,m=ui.chat[i];if(!m||m.r!=="u")return;if(ui.chat.slice(i+1).every(x=>x.err))ui.chat.length=i+1;else ui.chat.push({r:"u",t:m.t,ts:Date.now()});ui.ask()},
  copy(b){const m=ui.chat[+b.dataset.i];if(!m)return;const t=m.t,fb=()=>{const ta=document.createElement("textarea");ta.value=t;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Kopiert")}catch(e){toast("Kopieren nicht möglich")}ta.remove()};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast("Kopiert")).catch(fb);else fb()},
@@ -1485,6 +1492,11 @@ Object.assign(A,{
  axClose(){ui.axClose()},
  axtab(b){ui.axt=+b.dataset.i;ui.axr()}
 });
+document.querySelectorAll("input[type=search]").forEach(i=>{const w=document.createElement("span"),cs=getComputedStyle(i);w.className="sw";w.style.margin=cs.marginTop+" 0 "+cs.marginBottom;i.style.setProperty("margin","0","important");i.parentNode.insertBefore(w,i);w.appendChild(i);
+ const b=document.createElement("button");b.type="button";b.className="sx";b.hidden=true;b.setAttribute("aria-label","Eingabe löschen");b.dataset.act="sclr";b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';w.appendChild(b);
+ b.addEventListener("pointerdown",e=>e.preventDefault());i.addEventListener("input",()=>{b.hidden=!i.value});i.addEventListener("focus",()=>{b.hidden=!i.value})});
+document.addEventListener("click",()=>{document.querySelectorAll(".sw").forEach(w=>{w.lastChild.hidden=!w.firstChild.value})},true);
+new MutationObserver(()=>ui.paint()).observe($("#es"),{attributes:true,attributeFilter:["hidden"]});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&ui.mr){ui.mcancel=1;ui.micStop()}});
 for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#gmodel3","hiit.gmodel3"],["#gmodel4","hiit.gmodel4"],["#anam","hiit.anam"],["#zie","hiit.ziele"],["#uname","hiit.name"],["#cmem","hiit.mem"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
