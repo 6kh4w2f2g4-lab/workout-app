@@ -42,3 +42,8 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 ## v3.5.1
 - Tab-Leiste: schmalere Chips, Pläne-Icon 15 % kleiner, Nivo-Icon nur bei aktivem Tab mit schwarzem Hintergrund.
 - „Zum Start“ bei einem Nivo-Plan öffnet jetzt „Trainingsplan erstellen“ mit den Übungen zum Anpassen.
+
+## v3.6
+- Übungsbildschirm: ohne „Übung“-Chip, Lautstärke als saubere Kapsel, nächste Übung klein in Grau unter den Balken (in der Pause mit Vorschaubild), Pause/Bereit machen als Titel.
+- Kabelzug: Gewicht im Editor und im Training in 5-kg-Schritten (bis 120 kg). Kurzhantel weiter 0,5 kg.
+- Nivo-Chat: Mikrofon-Knopf (Aufnahme → Gemini → Text im Eingabefeld). Ein/Aus unter Einstellungen → „Mit Nivo sprechen“ (Standard: aus).
