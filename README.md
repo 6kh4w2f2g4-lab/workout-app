@@ -16,3 +16,13 @@ Startseite: Wochenkarte mit Serie, Nivo-Empfehlung für heute (lokale Logik plus
 
 ## v3.0
 App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mit automatischer Tagesempfehlung, Logo in der Tableiste, Settings heißt Einstellungen.
+
+## v3.2
+- Über dich neu: Trainings pro Woche (Stepper), Ausstattung als Chips, Ziele und Beschwerden als Textboxen mit Nivo-Chat ("Mit Nivo besprechen").
+- Nivo fragt nach, fasst zusammen, Übernahme per Button; Texte sind von Hand editierbar (`hiit.ziele`, `hiit.anam`).
+- Tagesempfehlung wird per Gemini gegen Beschwerden/Ziele/Ausstattung geprüft (max. 3 Übungen getauscht, Begründung nennt den Tausch).
+
+## v3.3
+- Übungen: Übersicht mit Favoriten, Muskelgruppen-Kacheln und Ausstattungs-Ordnern, Listenseiten, Suche.
+- Muskelgruppen-Icons: dünne Körper-Silhouetten mit hervorgehobener Zone.
+- Editor mit Reitern Details / Anleitung / Notizen; "Mit Nivo ausfüllen" nutzt Gemini (kein Anthropic-Schlüssel mehr nötig).

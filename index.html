@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="3.1">
+<meta name="app-version" content="3.3.1">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -261,10 +261,27 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 #splash .spc{display:flex;flex-direction:column;align-items:center;gap:14px}#splash .spc svg{width:96px;height:96px;display:block}
 #splash .spn{font-size:40px;font-weight:700;letter-spacing:-1.2px;line-height:1}#splash .spt{font-size:14px;opacity:.88}
 #splash .spb{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 48px);width:56px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-#splash .spb i{display:block;height:100%;width:0;background:#fff;animation:spl 3s linear forwards}@keyframes spl{to{width:100%}}
+#splash .spb i{display:block;height:100%;width:0;background:#fff;animation:spl 2s linear forwards}@keyframes spl{to{width:100%}}
+
+#cs{position:fixed;left:0;right:0;top:0;bottom:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.csh{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}.csh b{font-size:16px}.csh .lnk{font-size:16px;padding:6px 4px}.csh .bd{font-weight:600}
+#csp .pr{display:flex;gap:4px;margin:0 4px 8px}#csp .pr i{flex:1;height:3px;border-radius:2px;background:var(--bd)}#csp .pr i.o{background:var(--ac)}
+#csm{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#cs .chatin{position:static;margin-top:6px;padding:5px 5px 5px 16px}#cs .chatin textarea{resize:none;max-height:120px}
+#cssnd{width:38px;height:38px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;flex:none;background:var(--ac);color:#fff}
+.csum{background:var(--card);border-radius:14px;border:1.5px solid var(--ac);padding:11px 13px;margin:8px 0}.csl{font-size:11px;color:var(--ac);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.csum .tai{padding:6px 0!important;width:100%}.csb{display:flex;gap:8px;margin-top:8px}.cb{flex:1;border-radius:10px;padding:10px;font-weight:600;font-size:14px;background:var(--bg);color:var(--tx)}.cb.p{background:var(--ac);color:#fff}
+
+.gi{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;flex:none;padding:2px;box-sizing:border-box}.gi svg{width:100%;height:100%}.gi.l{width:56px;height:56px;border-radius:14px;padding:5px}
+.hs{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:0 14px 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.hc{flex:none;width:108px;background:var(--card);border-radius:14px;padding:10px;text-align:left;color:var(--tx);display:block}.hc .gi{margin-bottom:8px}.hc b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hc small{color:var(--mu);font-size:12px}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tile{background:var(--card);border-radius:14px;padding:10px 12px;text-align:left;color:var(--tx);display:block}.tile .tp{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}.tile .n{font-size:22px;font-weight:700}.tile b{font-weight:600;font-size:15px}
+.sct.row2{display:flex;justify-content:space-between;align-items:center}.sct.row2 .lnk{text-transform:none;font-size:14px;padding:0;margin:0}
+.exh{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}.exm{flex:1;min-width:0}.exn{border:0!important;background:none!important;padding:0 0 2px!important;font-size:20px!important;font-weight:700;width:100%;outline:none;border-radius:0!important;min-height:0!important}
+.bl{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--bd)}.bl:last-child{border:0}.bl textarea{flex:1;resize:none;overflow:hidden}.ldel{background:none;color:var(--mu);padding:12px 2px;font-size:16px;min-height:0}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div></div>
-<script>(function(){try{var d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),e=document.getElementById("splash");if(localStorage.getItem("hiit.splash")===k)e.remove();else localStorage.setItem("hiit.splash",k)}catch(x){}})()</script>
+
 
 <main id="main">
 <section id="v-timer">
@@ -325,27 +342,42 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
  <div id="exhome">
   <div class="ph"><h2>Übungen</h2><div class="pbs"><button class="rbn" id="explus" data-act="newEx" aria-label="Neue Übung">+</button></div></div>
   <input type="search" id="eq" class="srch" placeholder="Suchen">
-  <div class="chips" id="eqc"></div>
-  <div class="grp" id="exlist"></div>
+  <div id="exov"></div>
+  <div class="grp" id="exlist" hidden></div>
+ </div>
+ <div id="exlv" hidden>
+  <div class="enav"><button class="lnk" data-act="exBack">‹ Übungen</button><span></span></div>
+  <div class="ph"><h2 id="exlt"></h2><div class="pbs"><button class="rbn" data-act="newEx" aria-label="Neue Übung">+</button></div></div>
+  <div class="grp" id="exl2"></div>
  </div>
  <div id="exed" hidden>
   <input type="hidden" id="eid">
   <div class="enav"><button class="lnk" data-act="cancelEx">‹ Übungen</button><b>Übung</b><button class="lnk bd" data-act="saveEx">Sichern</button></div>
-  <div class="grp"><div class="lr"><span>Name</span><input type="text" id="ename" class="rin" placeholder="Name der Übung" autocomplete="off"></div><div class="lr"><span>Muskelgruppen</span><input type="text" id="emus" class="rin" placeholder="Rücken, Bizeps" autocomplete="off"></div></div>
-  <div class="sct">Ausstattung</div>
-  <div class="grp"><select id="eeq" hidden><option>Eigengewicht</option><option>Kurzhantel</option><option>Kabelzug</option><option>Sonstiges</option></select><div class="chips" id="eqch"><button class="chip" data-act="eqset" data-v="Eigengewicht">Eigengewicht</button><button class="chip" data-act="eqset" data-v="Kurzhantel">Kurzhantel</button><button class="chip" data-act="eqset" data-v="Kabelzug">Kabelzug</button><button class="chip" data-act="eqset" data-v="Sonstiges">Sonstiges</button></div></div>
-  <div class="sct">Training</div>
-  <div class="grp">
-   <div class="lr wt" id="swrow" hidden><span>Startgewicht</span><span class="cc"><output id="swv">0 kg</output><span class="stp"><button data-act="wstep" data-d="-0.5" aria-label="Leichter">−</button><button data-act="wstep" data-d="0.5" aria-label="Schwerer">+</button></span></span><input type="range" id="esw" min="0" max="60" step="0.5" value="0" hidden></div>
-   <div class="lr"><span>Übungszeit</span><span class="cc"><input type="number" id="etime" class="numi" min="0" max="600" inputmode="numeric" placeholder="Standard"><span class="u">Sek.</span></span></div>
-   <div class="lr"><span>Einseitig (Seitenwechsel)</span><input type="checkbox" switch id="eside"></div>
+  <div class="exh"><div id="exgi" style="flex:none"></div><div class="exm"><input type="text" id="ename" class="exn" placeholder="Name der Übung" autocomplete="off"><span class="mu" id="exsub"></span></div></div>
+  <div class="seg ios" id="exseg" style="margin:0 0 4px"><button class="on" data-act="expt" data-i="0">Details</button><button data-act="expt" data-i="1">Anleitung</button><button data-act="expt" data-i="2">Notizen</button></div>
+  <div id="ep0">
+   <div class="sct">Muskelgruppen</div>
+   <div class="grp"><div class="lr" style="display:block;padding-bottom:6px;border-bottom:0"><div class="chips" id="mgc"></div><input type="text" id="mgadd" class="rin" style="text-align:left;width:100%;margin:0 0 4px" placeholder="Weitere Muskelgruppe hinzufügen" enterkeyhint="done" autocapitalize="sentences"></div><input type="hidden" id="emus"></div>
+   <div class="sct">Ausstattung</div>
+   <div class="grp"><select id="eeq" hidden><option>Eigengewicht</option><option>Kurzhantel</option><option>Kabelzug</option><option>Sonstiges</option></select><div class="chips" id="eqch" style="margin:0;padding:12px 0 6px"><button class="chip" data-act="eqset" data-v="Eigengewicht">Eigengewicht</button><button class="chip" data-act="eqset" data-v="Kurzhantel">Kurzhantel</button><button class="chip" data-act="eqset" data-v="Kabelzug">Kabelzug</button><button class="chip" data-act="eqset" data-v="Sonstiges">Sonstiges</button></div></div>
+   <div class="sct">Training</div>
+   <div class="grp">
+    <div class="lr wt" id="swrow" hidden><span>Startgewicht</span><span class="cc"><output id="swv">0 kg</output><span class="stp"><button data-act="wstep" data-d="-0.5" aria-label="Leichter">−</button><button data-act="wstep" data-d="0.5" aria-label="Schwerer">+</button></span></span><input type="range" id="esw" min="0" max="60" step="0.5" value="0" hidden></div>
+    <div class="lr"><span>Übungszeit</span><span class="cc"><input type="number" id="etime" class="numi" min="0" max="600" inputmode="numeric" placeholder="Standard"><span class="u">Sek.</span></span></div>
+    <div class="lr"><span>Einseitig (Seitenwechsel)</span><input type="checkbox" switch id="eside"></div>
+   </div>
   </div>
-  <div class="sct">Hinweise (eine Zeile pro Stichpunkt)</div><div class="grp"><textarea id="ehow" rows="4" class="tai" placeholder="Wichtigste zuerst"></textarea></div>
-  <div class="sct">Häufige Fehler</div><div class="grp"><textarea id="emis" rows="3" class="tai" placeholder="Eine Zeile pro Stichpunkt"></textarea></div>
-  <div class="sct">Notizen</div><div class="grp"><textarea id="enot" rows="2" class="tai"></textarea></div>
-  <div class="grp"><div class="lr"><span>Erklärvideo</span><input type="url" id="evid" class="rin" placeholder="https://..." inputmode="url" autocapitalize="off"></div></div>
-  <div class="grp"><button class="ir cen acc" id="aibtn" data-act="ai">Mit KI ausfüllen</button></div>
-  <div class="grp" id="exdel" hidden><button class="ir del" id="exdelb" data-act="delEx" data-t="Übung löschen">Übung löschen</button></div>
+  <div id="ep1" hidden>
+   <div class="grp" style="margin-top:12px"><button class="ir cen acc" id="aibtn" data-act="ai" style="border-bottom:0">Mit Nivo ausfüllen</button></div>
+   <div class="sct">Hinweise</div><div class="grp" id="hwl"></div>
+   <div class="sct">Häufige Fehler</div><div class="grp" id="mil"></div>
+   <div class="sct">Erklärvideo</div><div class="grp"><div class="lr"><input type="url" id="evid" class="rin" style="text-align:left;width:100%" placeholder="https://..." inputmode="url" autocapitalize="off"></div></div>
+   <textarea id="ehow" hidden></textarea><textarea id="emis" hidden></textarea>
+  </div>
+  <div id="ep2" hidden>
+   <div class="sct">Notizen</div><div class="grp"><textarea id="enot" rows="6" class="tai" placeholder="Eigene Notizen zur Übung"></textarea></div>
+  </div>
+  <div class="grp" id="exdel" hidden style="margin-top:18px"><button class="ir del" id="exdelb" data-act="delEx" data-t="Übung löschen" style="border-bottom:0">Übung löschen</button></div>
  </div>
 </section>
 
@@ -357,7 +389,7 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 
 <section id="v-settings" hidden>
  <div class="ph"><h2>Einstellungen</h2></div>
- <div class="grp"><button class="ir" data-act="goSet" data-p="setyou"><span class="av" id="sav">·</span><span class="t"><b id="snm">Über dich</b><small>Name, Wochenziel, Beschwerden, Ausstattung</small></span><span class="ch">›</span></button></div>
+ <div class="grp"><button class="ir" data-act="goSet" data-p="setyou"><span class="av" id="sav">·</span><span class="t"><b id="snm">Über dich</b><small>Name, Training, Ziele, Beschwerden</small></span><span class="ch">›</span></button></div>
  <div class="sct">Daten</div>
  <div class="grp">
   <button class="ir" data-act="goProg"><span class="ik" style="background:#E8590C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><span class="t">Fortschritt</span><span class="ch">›</span></button>
@@ -381,12 +413,17 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 
 <section id="v-setyou" hidden>
  <div class="ph"><h2>Über dich</h2></div>
- <div class="grp"><div class="lr"><span>Name</span><input type="text" id="uname" class="rin" autocomplete="off" placeholder="Dein Name"></div><div class="lr"><span>Wochenziel</span><input type="number" id="wgoal" class="rin" min="0" max="14" inputmode="numeric" placeholder="Trainings pro Woche"></div></div>
- <div class="sct">Anamnese und Beschwerden</div>
- <div class="grp"><textarea id="anam" rows="4" class="tai" placeholder="z. B. Schulter rechts nach OP, Knie links belastbar nur eingeschränkt"></textarea></div>
- <div class="sct">Ausstattung</div>
- <div class="grp"><textarea id="equip" rows="3" class="tai" placeholder="z. B. Kurzhantel, Kabelzug"></textarea></div>
- <p class="mu fn">Wird nur auf diesem Gerät gespeichert (nicht in der Datensicherung). Nivo berücksichtigt das und sendet es dabei an Google. Eigengewicht ist immer möglich.</p>
+ <div class="grp"><div class="lr"><span>Name</span><input type="text" id="uname" class="rin" autocomplete="off" placeholder="Dein Name"></div></div>
+ <div class="sct">Training</div>
+ <div class="grp">
+  <div class="lr"><span>Trainings pro Woche</span><span class="cc"><output id="wgv">Aus</output><span class="stp"><button data-act="wgstep" data-d="-1" aria-label="Weniger Trainings pro Woche">−</button><button data-act="wgstep" data-d="1" aria-label="Mehr Trainings pro Woche">+</button></span></span></div>
+  <div class="lr" style="display:block;padding-bottom:8px"><div>Ausstattung</div><div class="chips" id="eqx"></div><input type="text" id="eqadd" class="rin" style="text-align:left;width:100%;margin:0 0 4px" placeholder="Weitere Ausstattung hinzufügen" enterkeyhint="done" autocapitalize="sentences"></div>
+ </div>
+ <div class="sct">Deine Ziele</div>
+ <div class="grp"><textarea id="zie" rows="3" class="tai" placeholder="Was möchtest du erreichen? Nivo hilft dir beim Formulieren."></textarea><button class="ir cen acc" data-act="chatOpen" data-k="ziele">Mit Nivo besprechen</button></div>
+ <div class="sct">Beschwerden</div>
+ <div class="grp"><textarea id="anam" rows="3" class="tai" placeholder="z. B. Schulter rechts nach OP, Knie links belastbar nur eingeschränkt"></textarea><button class="ir cen acc" data-act="chatOpen" data-k="besch">Mit Nivo besprechen</button></div>
+ <p class="mu fn">Du kannst die Texte auch von Hand ändern. Alles bleibt auf diesem Gerät (nicht in der Datensicherung). Wenn Nivo etwas berücksichtigt oder du mit ihm schreibst, geht der Inhalt an Google (Gemini). Eigengewicht ist immer möglich.</p>
 </section>
 
 <section id="v-setcoach" hidden>
@@ -460,6 +497,12 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 </section>
 
 </main>
+<div id="cs" hidden>
+ <div class="csh"><button class="lnk" data-act="chatClose">Abbrechen</button><b id="cst"></b><button class="lnk bd" data-act="chatDone">Fertig</button></div>
+ <div id="csp"></div>
+ <div id="csm"></div>
+ <div class="chatin"><textarea id="csin" rows="1" enterkeyhint="send" placeholder="Nachricht an Nivo"></textarea><button class="p" id="cssnd" data-act="chatSend" aria-label="Senden"></button></div>
+</div>
 <nav>
  <button data-tab="ex" class="ico" aria-label="Übungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/><rect x="0" y="212" width="18" height="88" rx="9"/><rect x="494" y="212" width="18" height="88" rx="9"/></svg></button><button data-tab="routines" class="ico" aria-label="Pläne"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><circle cx="36" cy="79" r="36"/><circle cx="36" cy="255" r="36"/><circle cx="36" cy="433" r="36"/><rect x="134" y="46" width="378" height="66" rx="33"/><rect x="134" y="222" width="378" height="66" rx="33"/><rect x="134" y="400" width="378" height="66" rx="33"/></svg></button><button data-tab="timer" class="on logo" aria-label="Start"><svg viewBox="-40 -40 80 80" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="currentColor" stroke="none"/></svg></button><button data-tab="ai" class="ico" aria-label="AI Coach"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg></button><button data-tab="settings" class="ico" aria-label="Einstellungen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10.4 2.2h3.2l.45 2.4c.62.2 1.2.44 1.75.76l2.15-1.05 2.26 2.26-1.05 2.15c.32.55.56 1.13.76 1.75l2.4.45v3.2l-2.4.45c-.2.62-.44 1.2-.76 1.75l1.05 2.15-2.26 2.26-2.15-1.05c-.55.32-1.13.56-1.75.76l-.45 2.4h-3.2l-.45-2.4c-.62-.2-1.2-.44-1.75-.76l-2.15 1.05-2.26-2.26 1.05-2.15c-.32-.55-.56-1.13-.76-1.75l-2.4-.45v-3.2l2.4-.45c.2-.62.44-1.2.76-1.75L4.3 6.57l2.26-2.26 2.15 1.05c.55-.32 1.13-.56 1.75-.76l.45-2.4zM12 15.6a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2z"/></svg></button>
 </nav>
@@ -488,12 +531,12 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="3.1";
+const APP_VER="3.3.1";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
 const IC_HIST='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>',IC_EDIT='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',IC_UP='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>';
-document.querySelector("#hib").innerHTML=IC_HIST;document.querySelector("#ncb").innerHTML=IC_EDIT;document.querySelector("#sndb").innerHTML=IC_UP;
+document.querySelector("#hib").innerHTML=IC_HIST;document.querySelector("#ncb").innerHTML=IC_EDIT;document.querySelector("#sndb").innerHTML=IC_UP;document.querySelector("#cssnd").innerHTML=IC_UP;
 document.querySelector("#end").innerHTML=IC_STOP;document.querySelector(".ctl3 [data-act=skip]").innerHTML=IC_SKIP;
 const IC_RETRY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.7-6"/><path d="M20 4v4.5h-4.5"/></svg>',IC_COPY='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>',IC_STAR='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 1 0 12A12 12 0 0 1 12 24A12 12 0 0 1 24 12A12 12 0 0 1 12 0Z"/></svg>';
 const SYS=`Du heißt Nivo und bist ein erfahrener Trainings-Coach (Fitness, Mobility, physiotherapienah) in einer HIIT- und Routinen-App. Du antwortest immer auf Deutsch, knapp und konkret.
@@ -651,7 +694,7 @@ const ui={
  fz(){let v=100;try{v=parseInt(localStorage.getItem("hiit.fz"))||100}catch(e){}v=Math.max(85,Math.min(125,v));document.documentElement.style.setProperty("--fz",v/100);return v},
  sinfo(){const z=ui.fz();$("#sfz").textContent=z+" %";$("#fzv").textContent=z+" %";let n="",k="",m="",v="";try{n=localStorage.getItem("hiit.name")||"";k=localStorage.getItem("hiit.gkey")||"";m=localStorage.getItem("hiit.mem")||"";v=localStorage.getItem("hiit.vname")||""}catch(e){}
   $("#sav").textContent=(n.trim()[0]||"·").toUpperCase();$("#snm").textContent=n.trim()||"Über dich";$("#snv").textContent=k?"Eingerichtet":"Kein Schlüssel";const c=m.split("\n").filter(x=>x.trim()).length;$("#smm").textContent=c?c+(c>1?" Notizen":" Notiz"):"Leer";$("#svn").textContent=v||"Automatisch"},
- settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#equip").value=localStorage.getItem("hiit.equip")||"";$("#uname").value=localStorage.getItem("hiit.name")||"";$("#wgoal").value=localStorage.getItem("hiit.goal")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag();ui.sinfo()},
+ settings(){try{$("#gkey").value=localStorage.getItem("hiit.gkey")||"";$("#gmodel").value=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";{const v=localStorage.getItem("hiit.gmodel2");$("#gmodel2").value=v===null?"gemini-flash-lite-latest":v}$("#anam").value=localStorage.getItem("hiit.anam")||"";$("#zie").value=localStorage.getItem("hiit.ziele")||"";ui.eqr();ui.wgr();$("#uname").value=localStorage.getItem("hiit.name")||"";$("#cmem").value=localStorage.getItem("hiit.mem")||""}catch(e){}Sp.fill();$("#verp").textContent="Version "+APP_VER;ui.diag();ui.sinfo()},
  msg(m,i){const t=esc(m.t).replace(/\n/g,"<br>"),tt=m.ts?`<div style="font-size:11px;opacity:.65;margin-top:4px">${new Date(m.ts).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}${m.dur>0?" · "+m.dur+" s":""}</div>`:"";if(m.r==="u")return`<div class="msg u">${t}${tt}</div><div class="mact"><button data-act="retry" data-i="${i}" aria-label="Erneut senden">${IC_RETRY}</button><button data-act="copy" data-i="${i}" aria-label="Kopieren">${IC_COPY}</button></div>`;
   let h=`<div class="msg c"><div class="who">${IC_STAR}Nivo</div>${t}`,ex="";
   if(m.plan){const p=m.plan,b=p.mode==="block";h+=`<div class="plc"><div class="pn">${esc(p.name)}</div><div class="pst"><div><b>${p.ids.length}</b><small>Übungen</small></div><div><b>${p.rounds}</b><small>${b?"Sätze":"Runden"}</small></div><div><b>${Math.round(p.total/60)}</b><small>Minuten</small></div></div><div class="pd">${p.work} s Übung · ${p.rest} s Pause · ${b?"Block":"Sequenz"}</div>${p.note?`<div class="pd">${esc(p.note)}</div>`:""}<details><summary>Übungen anzeigen</summary><ol>${p.ids.map(id=>{const e=Store.d.ex.find(x=>x.id===id);return`<li>${esc(e?e.name:"?")}</li>`}).join("")}</ol></details><div class="pb"><button class="p" data-act="goStart">Zum Start</button><button data-act="savePlanAI" data-i="${i}">Als Plan speichern</button></div></div>`;
@@ -681,7 +724,7 @@ const ui={
   try{const d=Store.d,c=d.cfg,
     list=d.ex.map(e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht",favorit:!!e.fav,vorschlag_kg:(ui.sug(e.id)||{}).v||null,zeit_sek:e.time||null,einseitig:!!e.sides})),
     cur=c.sel.map(id=>{const e=d.ex.find(x=>x.id===id);return e&&e.name}).filter(Boolean),
-    sys=SYS+"\n\nNAME DES NUTZERS: "+(nm||"unbekannt")+"\nHEUTE: "+new Date().toLocaleDateString("sv-SE")+"\nWOCHENZIEL: "+(gl?gl+" Trainings pro Woche (diese Woche bisher: "+ui.weekCount()+")":"keines gesetzt")+"\nCOACH-NOTIZEN (dein Gedächtnis zu diesem Nutzer):\n"+(mem||"(noch leer)")+"\n\nTRAININGSHISTORIE (neueste zuerst, lokale Daten):\n"+ui.logSum()+"\n\nANAMNESE/BESCHWERDEN DES NUTZERS: "+(an||"keine Angaben")+"\nAUSSTATTUNG ZUHAUSE: "+(eq||"nicht angegeben (nur Eigengewicht annehmen)")+"\n\nÜBUNGEN IN DER APP (nur diese ids erlaubt):\n"+JSON.stringify(list)+"\n\nAKTUELLER PLAN AUF DEM STARTBILDSCHIRM: "+JSON.stringify({uebungen:cur,uebung_sek:c.work,pause_sek:c.rest,runden:c.rounds,modus:c.mode==="block"?"block":"sequenz"}),
+    sys=SYS+"\n\nNAME DES NUTZERS: "+(nm||"unbekannt")+"\nHEUTE: "+new Date().toLocaleDateString("sv-SE")+"\nWOCHENZIEL: "+(gl?gl+" Trainings pro Woche (diese Woche bisher: "+ui.weekCount()+")":"keines gesetzt")+"\nCOACH-NOTIZEN (dein Gedächtnis zu diesem Nutzer):\n"+(mem||"(noch leer)")+"\n\nTRAININGSHISTORIE (neueste zuerst, lokale Daten):\n"+ui.logSum()+"\n\nANAMNESE/BESCHWERDEN DES NUTZERS: "+(an||"keine Angaben")+"\nZIELE DES NUTZERS: "+(localStorage.getItem("hiit.ziele")||"keine Angaben")+"\nAUSSTATTUNG ZUHAUSE: "+(eq||"nicht angegeben (nur Eigengewicht annehmen)")+"\n\nÜBUNGEN IN DER APP (nur diese ids erlaubt):\n"+JSON.stringify(list)+"\n\nAKTUELLER PLAN AUF DEM STARTBILDSCHIRM: "+JSON.stringify({uebungen:cur,uebung_sek:c.work,pause_sek:c.rest,runden:c.rounds,modus:c.mode==="block"?"block":"sequenz"}),
     contents=ui.chat.filter(m=>!m.err&&m.t).slice(-8).map(m=>({role:m.r==="u"?"user":"model",parts:[{text:m.t}]}));
    while(contents.length&&contents[0].role!=="user")contents.shift();
    const t0=Date.now(),sleep=ms=>new Promise(r=>setTimeout(r,ms)),
@@ -814,13 +857,23 @@ const ui={
   throw new Error("keine Antwort")},
  async nvRun(k){const L=ui.nvCand(),n0=Store.d.log.length;if(!L.length){ui.nv={none:1,n:n0};ui.nvr();return}
   const i=((k%L.length)+L.length)%L.length,p=L[i],tok={};ui.nv={k:i,pick:p,loading:true,n:n0,open:false,tok};ui.nvr();
-  let text=ui.nvLocal(p);
+  let text=ui.nvLocal(p),sw=[];
   try{const d=Store.d,ld=localStorage.getItem.bind(localStorage),exn=p.plan.exIds.map(id=>(d.ex.find(e=>e.id===id)||{}).name).filter(Boolean),dk=x=>new Date(x).toDateString(),today=d.log.some(l=>dk(l.ts)===dk(Date.now()));
    const sys='Du bist Nivo, der Trainings-Coach in einer HIIT-App. Antworte auf Deutsch in der Du-Form. Formuliere eine kurze Begründung (höchstens 2 Sätze, höchstens 35 Wörter), warum heute dieses Training empfohlen wird. Nutze nur die gegebenen Fakten und erfinde nichts. Antworte als JSON: {"begruendung":"..."}.',
-    txt="NAME: "+(ld("hiit.name")||"unbekannt")+"\nEMPFOHLEN: "+p.group+(p.custom?" (zusammengestelltes Training)":" mit dem Plan \""+p.plan.name+"\"")+"\nLETZTES TRAINING DIESER MUSKELGRUPPE: "+(p.days===null?"noch nie":p.days===0?"heute":p.days+" Tage her")+"\nÜBUNGEN: "+exn.join(", ")+"\nDAUER: ca. "+p.min+" Minuten\nWOCHENZIEL: "+(ld("hiit.goal")||"keins")+", diese Woche bisher "+ui.weekCount()+"\nHEUTE SCHON TRAINIERT: "+(today?"ja":"nein")+"\nBESCHWERDEN: "+(ld("hiit.anam")||"keine").slice(0,300)+"\nNOTIZEN: "+(ld("hiit.mem")||"keine").slice(-400);
-   text=await ui.nvGem(sys,txt)}catch(e){}
-  if(ui.nv&&ui.nv.tok===tok){ui.nv.text=text;ui.nv.loading=false;try{localStorage.setItem("hiit.nv",JSON.stringify({day:new Date().toDateString(),k:i,n:n0,g:p.group,text}))}catch(e){}ui.nvr()}},
- nvRestore(){let c=null;try{c=JSON.parse(localStorage.getItem("hiit.nv")||"null")}catch(e){}if(!c||c.day!==new Date().toDateString()||c.n!==Store.d.log.length)return null;const p=ui.nvCand()[c.k];if(!p||p.group!==c.g)return null;return ui.nv={k:c.k,pick:p,text:c.text,n:c.n,open:false}},
+    txt="NAME: "+(ld("hiit.name")||"unbekannt")+"\nEMPFOHLEN: "+p.group+(p.custom?" (zusammengestelltes Training)":" mit dem Plan \""+p.plan.name+"\"")+"\nLETZTES TRAINING DIESER MUSKELGRUPPE: "+(p.days===null?"noch nie":p.days===0?"heute":p.days+" Tage her")+"\nÜBUNGEN: "+exn.join(", ")+"\nDAUER: ca. "+p.min+" Minuten\nWOCHENZIEL: "+(ld("hiit.goal")||"keins")+", diese Woche bisher "+ui.weekCount()+"\nHEUTE SCHON TRAINIERT: "+(today?"ja":"nein")+"\nBESCHWERDEN: "+(ld("hiit.anam")||"keine").slice(0,300)+"\nNOTIZEN: "+(ld("hiit.mem")||"keine").slice(-400)+"\nZIELE: "+(ld("hiit.ziele")||"keine").slice(0,300)+"\nAUSSTATTUNG: "+(ld("hiit.equip")||"nur Eigengewicht");
+   let ok=false;
+   if((ld("hiit.anam")||"").trim()||(ld("hiit.ziele")||"").trim()){try{
+    const pool=d.ex.filter(e=>!ui.hurt(e.id)&&!p.plan.exIds.includes(e.id)&&ui.mg(e).some(m=>m.toLowerCase()===p.group.toLowerCase())).slice(0,40),
+     row=e=>({id:e.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht"}),
+     sys2='Du bist Nivo, der Trainings-Coach in einer HIIT-App. Antworte auf Deutsch in der Du-Form. Du prüfst ein vorgeschlagenes Training gegen BESCHWERDEN, ZIELE und AUSSTATTUNG des Nutzers. Tausche höchstens 3 Übungen aus (Feld "tausch": [{"raus":id,"rein":id}]), aber nur, wenn eine Übung eindeutig nicht zu den Beschwerden passt oder nötige Ausstattung fehlt (Eigengewicht ist immer möglich). "raus" muss eine id aus PLAN sein, "rein" eine id aus ALTERNATIVEN. Passt alles, ist "tausch" leer. "begruendung": höchstens 2 Sätze und 40 Wörter, warum heute dieses Training empfohlen wird; wurde getauscht, nenne Tausch und Grund (z. B. wegen des Knies); passt das Training zu einem Ziel, erwähne es kurz. Nutze nur die gegebenen Fakten und erfinde nichts. Antworte als JSON: {"begruendung":"...","tausch":[]}.',
+     o=await ui.gjson(sys2,[{role:"user",parts:[{text:txt+"\nPLAN: "+JSON.stringify(p.plan.exIds.map(id=>d.ex.find(e=>e.id===id)).filter(Boolean).map(row))+"\nALTERNATIVEN: "+JSON.stringify(pool.map(row))}]}],25000),
+     b=String(o.begruendung||"").trim();if(b.length<8)throw new Error("leer");
+    const fx=id=>d.ex.find(e=>String(e.id)===String(id));
+    sw=ui.nvApply(p,(Array.isArray(o.tausch)?o.tausch:[]).slice(0,3).map(t=>{const a=fx(t&&t.raus),c=fx(t&&t.rein);return a&&c?[a.id,c.id]:null}).filter(Boolean));
+    text=b.slice(0,320);ok=true}catch(e){sw=[]}}
+   if(!ok)text=await ui.nvGem(sys,txt)}catch(e){}
+  if(ui.nv&&ui.nv.tok===tok){ui.nv.text=text;ui.nv.loading=false;try{localStorage.setItem("hiit.nv",JSON.stringify({day:new Date().toDateString(),k:i,n:n0,g:p.group,text,sw}))}catch(e){}ui.nvr()}},
+ nvRestore(){let c=null;try{c=JSON.parse(localStorage.getItem("hiit.nv")||"null")}catch(e){}if(!c||c.day!==new Date().toDateString()||c.n!==Store.d.log.length)return null;const p=ui.nvCand()[c.k];if(!p||p.group!==c.g)return null;if(c.sw&&c.sw.length)ui.nvApply(p,c.sw);return ui.nv={k:c.k,pick:p,text:c.text,n:c.n,open:false}},
  nvr(){const el=$("#nv");if(!el)return;let S=ui.nv;if(S&&S.n!==Store.d.log.length)ui.nv=S=null;if(!S)S=ui.nvRestore();
   const hd=t=>`<div class="nvh">${IC_STAR}<span>${t}</span></div>`;
   if(!S){el.innerHTML=hd("Nivo")+`<div class="nvt">Was ist heute dran?</div><button class="nvb w" data-act="nvGo">Nivos Empfehlung für heute</button>`;return}
@@ -922,11 +975,6 @@ ${p.id?`<div class="grp"><button class="ir del" data-act="pdel" data-t="Plan lö
  routines(){const d=Store.d;$("#rhome").hidden=!!ui.pl;$("#pedit").hidden=!ui.pl;$("#rstar").innerHTML=IC_STAR;
   $("#rlist").innerHTML=d.routines.length?d.routines.map(r=>{const ids=r.exIds.filter(id=>d.ex.some(e=>e.id===id)),n=ids.length,mn=n?Math.max(1,Math.round(ui.tot(ids,r.ov||{},r.work,r.rest,r.rounds)/60)):0,bars="<i></i>".repeat(Math.min(n,12));
    return`<div class="pcd"><div class="row" style="align-items:flex-start"><div><div class="pcn">${esc(r.name)}</div><div class="pcsub">${r.mode==="block"?"Block":"Sequenz"} · ${r.work} s Übung · ${r.rest} s Pause</div></div><button class="pdots" data-act="pmenu" aria-label="Mehr">⋯</button></div><div class="pcs"><span><b class="pm">${mn}</b> min</span><span><b>${n}</b> Übungen</span><span><b>${r.rounds}</b> Runden</span></div>${bars?`<div class="pcbar">${bars}</div>`:""}<div class="pcm" hidden><button data-act="dupPlan" data-id="${r.id}">Duplizieren</button><button data-act="delRoutine" data-id="${r.id}" data-t="Löschen">Löschen</button></div><div class="pcb"><button class="p" data-act="runRoutine" data-id="${r.id}">Start</button><button class="g" data-act="editPlan" data-id="${r.id}">Bearbeiten</button></div></div>`}).join(""):'<div class="grp" style="padding:14px"><p class="mu" style="margin:0">Noch keine Pläne. Tippe oben auf +, um einen Plan anzulegen.</p></div>'},
- ex(){const d=Store.d,ed=!!ui.exe;$("#exhome").hidden=ed;$("#exed").hidden=!ed;
-  if(ed){$("#exdel").hidden=!$("#eid").value;$("#exdelb").dataset.id=$("#eid").value;ui.swvis();return}
-  const q=ui.eq||"",f=ui.eqf||"",L=d.ex.filter(e=>(!q||(e.name+" "+e.muscles).toLowerCase().includes(q))&&(!f||(e.equip||"Eigengewicht")===f));
-  $("#eqc").innerHTML=["","Eigengewicht","Kurzhantel","Kabelzug","Sonstiges"].map(v=>`<button class="chip ${f===v?"on":""}" data-act="eqf" data-v="${v}">${v||"Alle"}</button>`).join("");
-  $("#exlist").innerHTML=L.map(e=>`<div class="ir exr" data-act="editEx" data-id="${e.id}" role="button" tabindex="0"><span class="ik" style="background:rgba(232,89,12,.14);color:var(--ac)">${IC_DB}</span><span class="t"><b>${esc(e.name)}</b>${e.sides?" <small style=\"display:inline\">↔</small>":""}<small>${esc(e.muscles||"–")} · ${esc(e.equip||"Eigengewicht")}${e.start?" · "+ui.kg(e.start):""}</small></span><button class="fvb" data-act="fav" data-id="${e.id}" aria-label="Favorit">${e.fav?"★":"☆"}</button><span class="ch">›</span></div>`).join("")||'<p class="mu" style="padding:12px 0;margin:0">Keine Übungen.</p>'},
  log(){const L=Store.d.log.slice().sort((a,b)=>b.ts-a.ts);
   $("#loglist").innerHTML=L.length?L.map(l=>`<div class="it"><div class="row"><div><b>${esc(l.name)}</b> ${l.done?"✓":"<small>(abgebrochen)</small>"}<br><small>${new Date(l.ts).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})} · ${fmt(l.secs)} min · ${l.rounds} Runden · ${l.work}s/${l.rest}s</small><br><small>${esc(l.ex.join(", "))}</small></div><div class="acts">${l.rows?`<button class="s" data-act="openLog" data-id="${l.id}">Details</button>`:""}<button class="s" data-act="delLog" data-id="${l.id}" data-t="Löschen">Löschen</button></div></div></div>`).join(""):'<p class="mu">Noch keine Einträge.</p>'}};
 
@@ -954,13 +1002,13 @@ const A={
  info(b){const d=b.closest(".xi").querySelector(".det");d.hidden=!d.hidden},editFromTimer(b){ui.tab("ex");A.editEx(b)},
  saveRoutine(){const n=$("#rname").value.trim(),c=Store.d.cfg;if(!n||!c.sel.length){toast("Name und Übungen im Timer wählen.");return}
   Store.d.routines.push({id:uid(),name:n,exIds:c.sel.slice(),rounds:c.rounds,work:c.work,rest:c.rest,mode:c.mode||"seq"});Store.save();$("#rname").value="";ui.routines()},
- runRoutine(b){const r=Store.d.routines.find(x=>x.id===b.dataset.id);if(!r)return;ui.po=null;Store.d.cfg.plan=r.id;Store.save();ui.tab("timer");begin()},
+ runRoutine(b){const r=Store.d.routines.find(x=>x.id===b.dataset.id);if(!r)return;ui.po=null;try{localStorage.setItem("hiit.tmode","plan")}catch(e){}Store.d.cfg.plan=r.id;Store.save();ui.tm();ui.tab("timer");begin()},
  delRoutine(b){armed(b,()=>{Store.d.routines=Store.d.routines.filter(x=>x.id!==b.dataset.id);Store.save();ui.routines()})},
  saveEx(){const n=$("#ename").value.trim();if(!n){toast("Bitte einen Namen eingeben.");return}
   const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),id=$("#eid").value,o={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value),start:$("#eeq").value==="Eigengewicht"?0:+$("#esw").value,time:Math.max(0,Math.min(600,parseInt($("#etime").value)||0)),sides:$("#eside").checked,video:(/^https?:\/\//i.test($("#evid").value.trim())?$("#evid").value.trim():""),fav:(Store.d.ex.find(x=>x.id===$("#eid").value)||{}).fav||false};
   if(id)Object.assign(Store.d.ex.find(e=>e.id===id),o);else Store.d.ex.push({id:uid(),...o});
   Store.save();A.cancelEx();ui.ex()},
- editEx(b){const e=Store.d.ex.find(x=>x.id===b.dataset.id);$("#eid").value=e.id;$("#ename").value=e.name;$("#emus").value=e.muscles;$("#enot").value=e.notes;$("#eeq").value=e.equip||"Eigengewicht";$("#ehow").value=(e.how||[]).join("\n");$("#emis").value=(e.mistakes||[]).join("\n");$("#esw").value=e.start||0;ui.swvis();$("#etime").value=e.time||"";$("#eside").checked=!!e.sides;$("#evid").value=e.video||"";ui.exe=true;ui.ex();$("#main").scrollTop=0},
+ editEx(b){const e=Store.d.ex.find(x=>x.id===b.dataset.id);$("#eid").value=e.id;$("#ename").value=e.name;$("#emus").value=e.muscles;$("#enot").value=e.notes;$("#eeq").value=e.equip||"Eigengewicht";$("#ehow").value=(e.how||[]).join("\n");$("#emis").value=(e.mistakes||[]).join("\n");$("#esw").value=e.start||0;ui.swvis();$("#etime").value=e.time||"";$("#eside").checked=!!e.sides;$("#evid").value=e.video||"";ui.exe=true;ui.ept=0;ui.exx();ui.ex();$("#main").scrollTop=0},
  cancelEx(){["eid","ename","emus","enot","ehow","emis"].forEach(i=>$("#"+i).value="");$("#eeq").value="Eigengewicht";$("#esw").value=0;ui.swvis();$("#etime").value="";$("#eside").checked=false;$("#evid").value="";ui.exe=false;ui.ex();$("#main").scrollTop=0},
  delEx(b){const d=Store.d,id=b.dataset.id,n=d.routines.filter(r=>r.exIds.includes(id)).length,
   go=()=>{d.ex=d.ex.filter(e=>e.id!==id);d.cfg.sel=d.cfg.sel.filter(x=>x!==id);d.routines.forEach(r=>{r.exIds=r.exIds.filter(x=>x!==id);if(r.ov)delete r.ov[id]});Store.save();A.cancelEx()};
@@ -1009,24 +1057,22 @@ if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.s
 Object.assign(A,{
 tmode(b){const m=b.dataset.m;try{localStorage.setItem("hiit.tmode",m)}catch(e){}if(m==="create"){Store.d.cfg.plan=null;ui.po=null;Store.save()}ui.tm();ui.plans();ui.order();ui.sel()},
  pickPlan(b){const c=Store.d.cfg;c.plan=c.plan===b.dataset.id?null:b.dataset.id;Store.save();ui.lbl()},
- async ai(){const k=$("#akey").value.trim(),n=$("#ename").value.trim();
+ async ai(){const n=$("#ename").value.trim();
   if(!n){toast("Bitte zuerst einen Namen eingeben.");return}
-  if(!k){toast("Bitte unten den KI-Schlüssel eintragen.");return}
   const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),
    cur={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value)},
    ex=Store.d.ex.find(e=>e.how&&e.how.length&&e.mistakes&&e.mistakes.length),b=$("#aibtn");
-  b.disabled=true;b.textContent="KI arbeitet …";
-  try{const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-    body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:1000,messages:[{role:"user",content:`Du bist Fitness-Coach. Vervollständige diese Übung. Vorhandene Angaben: ${JSON.stringify(cur)}. Fülle nur leere Felder (muscles: kommagetrennte Muskelgruppen; equip: eins aus Eigengewicht, Kurzhantel, Kabelzug, Sonstiges; notes: ein kurzer Tipp; how: 5 kurze Stichpunkte zu Ausführung und Worauf achten, wichtigste zuerst; mistakes: 3 häufige Fehler). Vorhandene Einträge nicht ändern. Stil und Länge wie im Beispiel${ex?": "+JSON.stringify({how:ex.how,mistakes:ex.mistakes}):""}. Antworte nur mit JSON {"muscles":"","equip":"","notes":"","how":[],"mistakes":[]} auf Deutsch.`}]})});
-   const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
-   const t=j.content.map(x=>x.text||"").join(""),o=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
-   if(!cur.muscles&&o.muscles)$("#emus").value=o.muscles;
-   if(!cur.notes&&o.notes)$("#enot").value=o.notes;
-   if(cur.equip==="Eigengewicht"&&["Eigengewicht","Kurzhantel","Kabelzug","Sonstiges"].includes(o.equip))$("#eeq").value=o.equip,ui.swvis();
-   if(!cur.how.length&&o.how)$("#ehow").value=o.how.join("\n");
-   if(!cur.mistakes.length&&o.mistakes)$("#emis").value=o.mistakes.join("\n");
-   toast("KI hat leere Felder ergänzt. Bitte prüfen und speichern.")}catch(e){toast("KI-Fehler: "+String(e.message||e).slice(0,80))}
-  b.disabled=false;b.textContent="Mit KI ausfüllen"}});
+  b.disabled=true;b.textContent="Nivo arbeitet …";
+  try{const sys='Du bist Nivo, ein Fitness-Coach. Vervollständige die Übung. Fülle nur Felder, die in den Angaben leer sind; für bereits ausgefüllte Felder gibst du "" bzw. [] zurück. muscles: kommagetrennt, höchstens 3, nur aus: Brust, Rücken, Schultern, Arme, Core, Beine, Gesäß, Hüfte, Nacken, Ganzkörper. equip: genau eins aus Eigengewicht, Kurzhantel, Kabelzug, Sonstiges. notes: ein kurzer Tipp. how: 5 kurze Stichpunkte zu Ausführung und Worauf achten, wichtigste zuerst. mistakes: 3 häufige Fehler. Deutsch, Stil und Länge wie im Beispiel. Antworte nur als JSON: {"muscles":"","equip":"","notes":"","how":[],"mistakes":[]}.',
+   o=await ui.gjson(sys,[{role:"user",parts:[{text:"ÜBUNG: "+JSON.stringify(cur)+(ex?"\nBEISPIEL: "+JSON.stringify({how:ex.how,mistakes:ex.mistakes}):"")}]}],40000);
+   if(!cur.muscles&&typeof o.muscles==="string"&&o.muscles.trim())$("#emus").value=o.muscles.trim();
+   if(!cur.notes&&typeof o.notes==="string")$("#enot").value=o.notes.trim();
+   if(cur.equip==="Eigengewicht"&&["Eigengewicht","Kurzhantel","Kabelzug","Sonstiges"].includes(o.equip))$("#eeq").value=o.equip;
+   if(!cur.how.length&&Array.isArray(o.how))$("#ehow").value=o.how.map(String).join("\n");
+   if(!cur.mistakes.length&&Array.isArray(o.mistakes))$("#emis").value=o.mistakes.map(String).join("\n");
+   ui.swvis();ui.exx();ui.lgrow();
+   toast("Nivo hat leere Felder ergänzt. Bitte prüfen und sichern.")}catch(e){toast(e.nokey?"Bitte zuerst den Gemini-Schlüssel unter Einstellungen → Nivo eintragen.":"Nivo-Fehler: "+String(e.message||e).slice(0,80))}
+  b.disabled=false;b.textContent="Mit Nivo ausfüllen"}});
 try{$("#akey").value=localStorage.getItem("hiit.key")||""}catch(e){}
 $("#akey").addEventListener("input",e=>{try{localStorage.setItem("hiit.key",e.target.value.trim())}catch(x){}});
 Object.assign(A,{goAI(){ui.tab("ai")},quickAsk(b){if(ui.busy)return;ui.chat.push({r:"u",t:b.dataset.q,ts:Date.now()});ui.ask()},newChat(b){if(ui.busy)return;if(!ui.chat.length){toast("Der Chat ist schon leer.");return}if(b.dataset.a){delete b.dataset.a;b.classList.remove("arm");ui.chat=[];ui.chatr(1);toast("Chat gelöscht");return}b.dataset.a=1;b.classList.add("arm");toast("Nochmal tippen, um den Chat zu löschen");setTimeout(()=>{delete b.dataset.a;b.classList.remove("arm")},3000)},step(b){const c=Store.d.cfg,k=b.dataset.k;c[k]=Math.max(0,Math.min(600,(+c[k]||0)+ +b.dataset.d));Store.save();ui.lbl()},saveAsPlan(){A.newPlan();ui.tab("routines");setTimeout(()=>{const n=$("#pname");if(n)n.focus()},60)},
@@ -1126,13 +1172,137 @@ Object.assign(A,{
  pstart(){ui.sid=null;A.savePlan();if(ui.sid)A.runRoutine({dataset:{id:ui.sid}})},
  pdel(b){armed(b,()=>{const d=Store.d,id=ui.pl&&ui.pl.id;if(!id)return;d.routines=d.routines.filter(x=>x.id!==id);if(d.cfg.plan===id){d.cfg.plan=null;ui.po=null}Store.save();ui.pl=null;ui.pedit();ui.refreshPlans();toast("Plan gelöscht")})},
  goSet(b){ui.tab(b.dataset.p)},
- eqset(b){$("#eeq").value=b.dataset.v;ui.swvis()},
- eqf(b){ui.eqf=b.dataset.v||"";ui.ex()},
- newEx(){A.cancelEx();ui.exe=true;ui.ex();$("#main").scrollTop=0}
+ eqset(b){$("#eeq").value=b.dataset.v;ui.swvis();ui.exhd()},
+ 
+ newEx(){A.cancelEx();const l=ui.exl;if(l&&l.t==="g")$("#emus").value=l.v;if(l&&l.t==="e")$("#eeq").value=l.v;ui.exe=true;ui.ept=0;ui.exx();ui.ex();$("#main").scrollTop=0}
 });
 ui.fz();
 {const np=A.newPlan,ep=A.editPlan,cp=A.cancelPlan;A.newPlan=b=>{np(b);$("#main").scrollTop=0};A.editPlan=b=>{ep(b);$("#main").scrollTop=0};A.cancelPlan=b=>{cp(b);ui.routines();$("#main").scrollTop=0}}
-for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#anam","hiit.anam"],["#equip","hiit.equip"],["#uname","hiit.name"],["#cmem","hiit.mem"],["#wgoal","hiit.goal"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
+const DEQ=["Kurzhanteln","Kettlebell","Klimmzugstange","Widerstandsbänder","Matte","Kabelzug","Langhantel","Bank","Medizinball"];
+const CHS={ziele:{t:"Deine Ziele",key:"hiit.ziele",el:"#zie",n:5},besch:{t:"Beschwerden",key:"hiit.anam",el:"#anam",n:0}};
+const CS_COMMON='Du bist Nivo, der persönliche Trainings-Coach in einer Workout-App. Du schreibst Deutsch in der Du-Form, warm und knapp (höchstens 2 Sätze pro Nachricht). Stelle pro Nachricht genau EINE Frage. Antworte ausschließlich als JSON: {"antwort":"...","antworten":["..."],"fertig":false,"zusammenfassung":""}. "antworten" sind 0 bis 4 sehr kurze Antwortvorschläge (höchstens 3 Wörter) zum Antippen, nur wenn sinnvoll, sonst []. Ist das Gespräch abgeschlossen, setze "fertig":true und fülle "zusammenfassung"; "antwort" ist dann ein kurzer Abschlusssatz. Schreibt der Nutzer "Bitte jetzt zusammenfassen.", setze sofort "fertig":true und fasse das bisher Bekannte zusammen.';
+const CS_SPEC={
+ besch:'AUFGABE: Erfasse Beschwerden, damit das Training passend gewählt wird. Frage zuerst, ob der Nutzer aktuell Beschwerden oder Schmerzen hat. Pro Beschwerde stellst du höchstens 2 Rückfragen (z. B. Körperstelle und Bewegung, die weh tut; Stärke von 1 bis 10 und seit wann). Danach frage, ob es noch weitere Beschwerden gibt. Stelle keine Diagnosen und gib keine Therapie- oder Behandlungstipps. Bei Warnzeichen (Taubheit, Ausstrahlung, Schwindel, Brustschmerz, starke Schmerzen, Beschwerden nach einem Unfall) rate in einem Satz zu einer ärztlichen Abklärung. ZUSAMMENFASSUNG: sachlicher Text, eine Zeile pro Beschwerde im Format "Körperstelle: Art, seit wann, Stärke → Trainingshinweis (was meiden oder anpassen)". Gibt es keine Beschwerden, lautet sie "Keine Beschwerden."',
+ ziele:'AUFGABE: Erfasse Ziele und Wünsche des Nutzers. Frage zuerst nach seinen Zielen und Wünschen. Gehe auf jede Antwort kurz ein (ein Halbsatz, was dafür wichtig ist), dann stelle gezielte Zusatzfragen, z. B. ob er einen Bürojob hat und viel sitzt, wie viel Trainingserfahrung er hat, wie viel Zeit er pro Einheit hat, wo er trainiert, was er gern oder ungern macht. Insgesamt etwa 4 bis 6 Fragen, nicht mehr. Frage nicht nach Beschwerden (eigener Bereich) und nicht nach Gewicht, Größe oder Alter. ZUSAMMENFASSUNG: knapper, sachlicher Text ohne Ich-Form, höchstens 60 Wörter, z. B. "Rücken stärken und fitter werden. Bürojob, sitzt ca. 8 Std am Tag. Kurze Einheiten bevorzugt."'};
+Object.assign(ui,{
+ eqGet(){let v="";try{v=localStorage.getItem("hiit.equip")||""}catch(e){}return v.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean)},
+ eqSet(a){try{localStorage.setItem("hiit.equip",a.join(", "))}catch(e){}},
+ eqr(){const on=ui.eqGet(),has=(a,x)=>a.some(o=>o.toLowerCase()===x.toLowerCase()),all=DEQ.concat(on.filter(x=>!has(DEQ,x)));$("#eqx").innerHTML=all.map(x=>`<button class="chip${has(on,x)?" on":""}" data-act="eqtog" data-v="${esc(x)}">${esc(x)}</button>`).join("")},
+ wgr(){let g=0;try{g=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}$("#wgv").textContent=g?g+" ×":"Aus"},
+ nvReset(){try{localStorage.removeItem("hiit.nv")}catch(e){}ui.nv=null},
+ nvApply(p,sw){const d=Store.d,pl=p.plan,done=[];(sw||[]).forEach(([a,b])=>{const i=pl.exIds.indexOf(a);if(i<0||pl.exIds.includes(b)||!d.ex.some(e=>e.id===b))return;pl.exIds[i]=b;if(pl.ov&&pl.ov[a]!==undefined){const o=Object.assign({},pl.ov);delete o[a];pl.ov=o}done.push([a,b])});
+  if(done.length){if(pl.id){pl.id=null;pl.name=pl.name+" (angepasst)"}p.min=Math.max(1,Math.round(ui.tot(pl.exIds,pl.ov,pl.work,pl.rest,pl.rounds)/60))}return done},
+ async gjson(sys,contents,tmo){let k="",m1="",m2="",nt=[];try{k=localStorage.getItem("hiit.gkey")||"";m1=localStorage.getItem("hiit.gmodel")||"gemini-flash-latest";const v=localStorage.getItem("hiit.gmodel2");m2=v===null?"gemini-flash-lite-latest":v;nt=JSON.parse(localStorage.getItem("hiit.nothink")||"[]")}catch(e){}
+  if(!k)throw Object.assign(new Error("kein Schlüssel"),{nokey:1});
+  const once=async(m,tc)=>{const gc={responseMimeType:"application/json",temperature:.5};if(tc)gc.thinkingConfig=tc;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),tmo||30000);
+   try{const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{method:"POST",headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:gc}),signal:ac.signal});
+    let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.error&&j.error.message||r.status),{st:r.status});
+    const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(x=>x.text||"").join("");return JSON.parse(t)}
+   catch(e){if(e.name==="AbortError")throw Object.assign(new Error("Zeitüberschreitung"),{st:504});throw e}finally{clearTimeout(to)}};
+  let last=null;for(const m of [m1,m2].filter(Boolean)){const tc=nt.includes(m)?null:/gemini-2\./.test(m)?{thinkingBudget:512}:/^gemini-/.test(m)?{thinkingLevel:"low"}:null;
+   try{try{return await once(m,tc)}catch(e){if(e.st===400&&tc&&!/api key/i.test(e.message))return await once(m,null);throw e}}catch(e){last=e;if(e.st===400&&/api key/i.test(e.message))throw e}}
+  throw last||new Error("keine Antwort")},
+ csSys(S){const ld=k=>{try{return(localStorage.getItem(k)||"").trim()}catch(e){return""}},C=CHS[S.k];
+  return CS_COMMON+"\n\n"+CS_SPEC[S.k]+"\n\nNAME DES NUTZERS: "+(ld("hiit.name")||"unbekannt")+"\nAUSSTATTUNG: "+(ld("hiit.equip")||"nicht angegeben")+(S.k==="ziele"?"\nBESCHWERDEN (nur zur Info, nicht erfragen): "+(ld("hiit.anam")||"keine"):"\nZIELE (nur zur Info): "+(ld("hiit.ziele")||"keine"))+"\n\nBISHERIGER TEXT DES NUTZERS ZU "+C.t.toUpperCase()+": "+(S.cur||"(noch leer)")+"\nIst bereits Text vorhanden, beginne mit einem Satz zum Bisherigen und frage, ob sich etwas geändert hat oder etwas dazukommt. Die neue Zusammenfassung ersetzt den gesamten bisherigen Text und übernimmt unveränderte Inhalte."},
+ async csAsk(){const S=ui.cs;if(!S||S.busy)return;S.busy=true;S.err=null;const g=++S.gen;ui.csr();
+  try{const o=await ui.gjson(ui.csSys(S),S.msgs.map(m=>({role:m.r==="u"?"user":"model",parts:[{text:m.t}]})),30000);
+   if(ui.cs!==S||S.gen!==g)return;
+   const a=String(o.antwort||"").trim(),sm=String(o.zusammenfassung||"").trim(),fin=!!sm&&(o.fertig||S.force);
+   if(!a&&!sm)throw new Error("leer");
+   S.msgs.push({r:"c",t:a||"Hier ist meine Zusammenfassung. Du kannst sie noch anpassen.",ch:fin?[]:(Array.isArray(o.antworten)?o.antworten.map(x=>String(x).slice(0,30)).slice(0,4):[])});
+   S.sum=fin?sm:null;S.force=false}
+  catch(e){if(ui.cs===S&&S.gen===g)S.err=e.nokey?"Bitte zuerst unter Einstellungen → Nivo deinen Gemini-API-Schlüssel eintragen.":"Nivo konnte gerade nicht antworten ("+(e.message||"Fehler")+"). Prüfe die Verbindung."}
+  finally{if(ui.cs===S&&S.gen===g){S.busy=false;ui.csr()}}},
+ csr(){const S=ui.cs;if(!S)return;const C=CHS[S.k],vis=S.msgs.filter(m=>!m.hid),ans=vis.filter(m=>m.r==="u").length;
+  $("#csp").innerHTML=C.n?'<div class="pr">'+Array.from({length:C.n},(_,i)=>`<i${i<ans?' class="o"':""}></i>`).join("")+"</div>":"";
+  let h=vis.map(m=>`<div class="msg ${m.r}">${esc(m.t).replace(/\n/g,"<br>")}</div>`).join("");
+  if(S.busy)h+='<div class="msg c" style="color:var(--mu)">Nivo schreibt …</div>';
+  if(S.err)h+=`<div class="msg c">${esc(S.err)}</div><button class="lnk" data-act="chatRetry">Erneut versuchen</button>`;
+  if(!S.busy&&!S.err){const l=vis[vis.length-1];
+   if(S.sum!==null)h+=`<div class="csum"><div class="csl">Zusammenfassung</div><textarea id="csum" class="tai" rows="4">${esc(S.sum)}</textarea><div class="csb"><button class="cb p" data-act="chatTake">In Textbox übernehmen</button><button class="cb" data-act="chatMore">Weiter besprechen</button></div></div>`;
+   else if(l&&l.r==="c"&&l.ch&&l.ch.length)h+='<div class="chips">'+l.ch.map(x=>`<button class="chip" data-act="chatQ" data-v="${esc(x)}">${esc(x)}</button>`).join("")+"</div>"}
+  const m=$("#csm");m.innerHTML=h;m.scrollTop=m.scrollHeight},
+ csFit(){const c=$("#cs"),v=window.visualViewport;if(!v||c.hidden)return;c.style.top=v.offsetTop+"px";c.style.bottom="auto";c.style.height=v.height+"px"},
+ csClose(){if(ui.cs)ui.cs.gen++;ui.cs=null;const c=$("#cs");c.hidden=true;c.style.top=c.style.height=c.style.bottom="";$("#csin").blur()}
+});
+Object.assign(A,{
+ eqtog(b){const v=b.dataset.v,a=ui.eqGet(),i=a.findIndex(x=>x.toLowerCase()===v.toLowerCase());if(i>=0)a.splice(i,1);else a.push(v);ui.eqSet(a);ui.eqr()},
+ wgstep(b){let g=0;try{g=parseInt(localStorage.getItem("hiit.goal"))||0}catch(e){}g=Math.max(0,Math.min(14,g+ +b.dataset.d));try{localStorage.setItem("hiit.goal",String(g))}catch(e){}ui.wgr()},
+ chatOpen(b){const k=b.dataset.k,C=CHS[k];if(!C)return;ui.cs={k,msgs:[{r:"u",t:"Starte das Gespräch.",hid:1}],busy:false,sum:null,err:null,gen:0,force:false,cur:($(C.el).value||"").trim()};$("#cst").textContent=C.t;$("#csin").value="";$("#cs").hidden=false;ui.csFit();ui.csr();ui.csAsk()},
+ chatClose(){ui.csClose()},
+ chatRetry(){ui.csAsk()},
+ chatSend(){const S=ui.cs,i=$("#csin"),q=i.value.trim();if(!S||S.busy||!q)return;S.msgs.push({r:"u",t:q});S.sum=null;i.value="";i.style.height="";ui.csr();ui.csAsk()},
+ chatQ(b){const S=ui.cs;if(!S||S.busy)return;S.msgs.push({r:"u",t:b.dataset.v});S.sum=null;ui.csr();ui.csAsk()},
+ chatDone(){const S=ui.cs;if(!S)return;if(S.sum!==null){A.chatTake();return}if(S.busy)return;if(!S.msgs.some(m=>m.r==="u"&&!m.hid)){ui.csClose();return}S.msgs.push({r:"u",t:"Bitte jetzt zusammenfassen.",hid:1});S.force=true;ui.csr();ui.csAsk()},
+ chatMore(){const S=ui.cs;if(!S)return;S.sum=null;S.msgs.push({r:"c",t:"Alles klar. Was möchtest du ergänzen oder ändern?",ch:[]});ui.csr()},
+ chatTake(){const S=ui.cs,t=$("#csum");if(!S||!t)return;const v=t.value.trim();if(!v)return;const C=CHS[S.k];try{localStorage.setItem(C.key,v)}catch(e){}$(C.el).value=v;ui.nvReset();ui.csClose();toast("Gespeichert")}
+});
+{const i=$("#csin");i.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();A.chatSend()}});i.addEventListener("input",e=>{e.target.style.height="auto";e.target.style.height=Math.min(120,e.target.scrollHeight)+"px"});
+ $("#eqadd").addEventListener("change",e=>{const v=e.target.value.trim();e.target.value="";if(!v)return;const a=ui.eqGet();if(!a.some(x=>x.toLowerCase()===v.toLowerCase())){a.push(v);ui.eqSet(a)}ui.eqr()});
+ ["#anam","#zie"].forEach(q=>$(q).addEventListener("change",()=>ui.nvReset()));
+ if(window.visualViewport){visualViewport.addEventListener("resize",ui.csFit);visualViewport.addEventListener("scroll",ui.csFit)}}
+const GDEF=["Brust","Rücken","Schultern","Arme","Core","Beine","Gesäß","Ganzkörper"];
+const GORD=["Brust","Rücken","Schultern","Arme","Core","Beine","Gesäß","Hüfte","Nacken","Ganzkörper"];
+const GB=o=>'<circle cx="20" cy="6.5" r="3.2" opacity="'+o+'"/><path d="M14.2 14.2Q20 12.2 25.8 14.2L24 28.5H16Z" opacity="'+o+'"/><path d="M13.2 14.8L10.6 27M26.8 14.8L29.4 27M18 29.5L17.4 38M22 29.5L22.6 38" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="'+o+'"/>';
+const GD={
+ "Brust":["#FF9500",'<path d="M14.8 14.8Q20 13.2 25.2 14.8L24.5 20Q20 21.5 15.5 20Z"/>'],
+ "Rücken":["#5856D6",'<path d="M14.2 14.2Q20 12.2 25.8 14.2L24 28.5H16Z"/><path d="M20 14.5V28" stroke="COL" stroke-width="1" fill="none" opacity=".7"/>'],
+ "Schultern":["#007AFF",'<circle cx="14.2" cy="15" r="2.7"/><circle cx="25.8" cy="15" r="2.7"/>'],
+ "Arme":["#AF52DE",'<path d="M13.2 15.5L10.6 27M26.8 15.5L29.4 27" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/>'],
+ "Core":["#FF2D55",'<rect x="16.8" y="20.8" width="6.4" height="7.4" rx="1.6"/>'],
+ "Beine":["#34C759",'<path d="M18 29.5L17.4 38M22 29.5L22.6 38" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>'],
+ "Gesäß":["#E8590C",'<path d="M16.2 27Q20 25.6 23.8 27L24.2 31.4Q20 33 15.8 31.4Z"/>'],
+ "Hüfte":["#00A7A0",'<path d="M15.2 26Q20 24.6 24.8 26L25 30Q20 31.2 15 30Z"/>'],
+ "Nacken":["#A2845E",'<rect x="18.4" y="9.4" width="3.2" height="3.6" rx="1.2"/>'],
+ "Ganzkörper":["#5AC8FA",""]};
+const GA={bizeps:"Arme",trizeps:"Arme",unterarme:"Arme",arm:"Arme",po:"Gesäß",glutes:"Gesäß",gluteus:"Gesäß",oberschenkel:"Beine",quadrizeps:"Beine",beinbeuger:"Beine",waden:"Beine",wade:"Beine",bauch:"Core",rumpf:"Core",bauchmuskeln:"Core",schulter:"Schultern",latissimus:"Rücken",fullbody:"Ganzkörper",hueft:"Hüfte"};
+Object.assign(ui,{
+ gk(n){const k=String(n||"").trim().toLowerCase();if(!k)return null;return Object.keys(GD).find(g=>g.toLowerCase()===k)||GA[k]||null},
+ gi(n,sz){const k=ui.gk(n),col=k?GD[k][0]:"#8e8e93",hl=k?(k==="Ganzkörper"?GB(1):GB(.5)+GD[k][1].replace("COL",col)):GB(.85);
+  return`<span class="gi ${sz||""}" style="background:${col}"><svg viewBox="7 1.5 26 38" fill="#fff" aria-hidden="true">${hl}</svg></span>`},
+ exrow(e){return`<div class="ir exr" data-act="editEx" data-id="${e.id}" role="button" tabindex="0">${ui.gi(ui.mg(e)[0])}<span class="t"><b>${esc(e.name)}</b>${e.sides?" <small style=\"display:inline\">↔</small>":""}<small>${esc(e.muscles||"–")} · ${esc(e.equip||"Eigengewicht")}${e.start?" · "+ui.kg(e.start):""}</small></span><button class="fvb" data-act="fav" data-id="${e.id}" aria-label="Favorit">${e.fav?"★":"☆"}</button><span class="ch">›</span></div>`},
+ exov(){const d=Store.d,favs=d.ex.filter(e=>e.fav),gm=new Map(),em=new Map();
+  d.ex.forEach(e=>{ui.mg(e).forEach(m=>{const k=m.toLowerCase();if(!gm.has(k))gm.set(k,{n:m,c:0});gm.get(k).c++});const q=e.equip||"Eigengewicht";em.set(q,(em.get(q)||0)+1)});
+  const gi=n=>{const k=ui.gk(n);return k?GORD.indexOf(k):99},gs=[...gm.values()].sort((a,b)=>gi(a.n)-gi(b.n)||b.c-a.c||a.n.localeCompare(b.n,"de")),
+   EO=["Eigengewicht","Kurzhantel","Kabelzug","Sonstiges"],es=[...em.keys()].sort((a,b)=>(EO.indexOf(a)<0?9:EO.indexOf(a))-(EO.indexOf(b)<0?9:EO.indexOf(b))),
+   IL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+   IP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M7 10l5-2 5 2M9 21l3-7 3 7"/></svg>',
+   EC={"Eigengewicht":["#5AC8FA",IP],"Kurzhantel":["#E8590C",IC_DB],"Kabelzug":["#34C759",IC_DB],"Sonstiges":["#AF52DE",IC_DB]};
+  let h="";
+  if(favs.length)h+=`<div class="sct row2"><span>Favoriten</span><button class="lnk" data-act="exOpen" data-t="f">Alle</button></div><div class="hs">`+favs.map(e=>`<button class="hc" data-act="editEx" data-id="${e.id}">${ui.gi(ui.mg(e)[0])}<b>${esc(e.name)}</b><small>${esc(ui.mg(e)[0]||"–")}</small></button>`).join("")+`</div>`;
+  h+=`<div class="sct">Muskelgruppen</div><div class="tl">`+gs.map(g=>`<button class="tile" data-act="exOpen" data-t="g" data-v="${esc(g.n)}"><span class="tp">${ui.gi(g.n)}<span class="n">${g.c}</span></span><b>${esc(g.n)}</b></button>`).join("")+`</div>`;
+  h+=`<div class="sct">Ausstattung</div><div class="grp"><button class="ir" data-act="exOpen" data-t="a"><span class="ik" style="background:#8e8e93">${IL}</span><span class="t">Alle Übungen</span><span class="v">${d.ex.length}</span><span class="ch">›</span></button>`+es.map(q=>{const c=EC[q]||["#8e8e93",IC_DB];return`<button class="ir" data-act="exOpen" data-t="e" data-v="${esc(q)}"><span class="ik" style="background:${c[0]}">${c[1]}</span><span class="t">${esc(q)}</span><span class="v">${em.get(q)}</span><span class="ch">›</span></button>`}).join("")+`</div>`;
+  $("#exov").innerHTML=h},
+ ex(){const d=Store.d,ed=!!ui.exe,l=ui.exl;$("#exhome").hidden=ed||!!l;$("#exlv").hidden=ed||!l;$("#exed").hidden=!ed;
+  if(ed){$("#exdel").hidden=!$("#eid").value;$("#exdelb").dataset.id=$("#eid").value;ui.swvis();ui.eptr();return}
+  const none='<p class="mu" style="padding:12px 0;margin:0">Keine Übungen.</p>';
+  if(l){const L=d.ex.filter(e=>l.t==="a"||(l.t==="f"&&e.fav)||(l.t==="g"&&ui.mg(e).some(m=>m.toLowerCase()===l.v.toLowerCase()))||(l.t==="e"&&(e.equip||"Eigengewicht")===l.v)).sort((a,b)=>a.name.localeCompare(b.name,"de"));
+   $("#exlt").textContent=l.t==="a"?"Alle Übungen":l.t==="f"?"Favoriten":l.v;$("#exl2").innerHTML=L.map(ui.exrow).join("")||none;return}
+  const q=ui.eq||"";$("#exov").hidden=!!q;$("#exlist").hidden=!q;
+  if(q)$("#exlist").innerHTML=d.ex.filter(e=>(e.name+" "+e.muscles).toLowerCase().includes(q)).map(ui.exrow).join("")||none;else ui.exov()},
+ mgSel(){return $("#emus").value.split(",").map(x=>x.trim()).filter(Boolean)},
+ mgr(){const sel=ui.mgSel(),has=(a,x)=>a.some(o=>o.toLowerCase()===x.toLowerCase()),all=[...GDEF];Store.d.ex.forEach(e=>ui.mg(e).forEach(m=>{if(!has(all,m))all.push(m)}));sel.forEach(m=>{if(!has(all,m))all.push(m)});
+  $("#mgc").innerHTML=all.map(x=>`<button class="chip${has(sel,x)?" on":""}" data-act="mgtog" data-v="${esc(x)}">${esc(x)}</button>`).join("")},
+ exhd(){const sel=ui.mgSel();$("#exgi").innerHTML=ui.gi(sel[0],"l");$("#exsub").textContent=(sel.join(", ")||"Keine Muskelgruppe")+" · "+($("#eeq").value||"Eigengewicht")},
+ eptr(){const i=ui.ept||0;[0,1,2].forEach(k=>$("#ep"+k).hidden=k!==i);document.querySelectorAll("#exseg button").forEach((b,k)=>b.classList.toggle("on",k===i))},
+ lgrow(){document.querySelectorAll("#hwl textarea,#mil textarea").forEach(t=>{t.style.height="auto";if(t.scrollHeight)t.style.height=t.scrollHeight+"px"})},
+ lnl(){const rd=id=>$(id).value.split("\n").map(x=>x.trim()).filter(Boolean);ui.ln={how:rd("#ehow"),mis:rd("#emis")};ui.lnr("how");ui.lnr("mis")},
+ lnr(k){const el=$(k==="how"?"#hwl":"#mil"),a=ui.ln[k],w=k==="how"?"Hinweis":"Fehler";
+  el.innerHTML=a.map((t,i)=>`<div class="bl"><textarea rows="1" class="tai" data-ln="${k}" data-i="${i}" placeholder="${w}">${esc(t)}</textarea><button class="ldel" data-act="lnDel" data-k="${k}" data-i="${i}" aria-label="Entfernen">✕</button></div>`).join("")+`<button class="ir cen acc" data-act="lnAdd" data-k="${k}" style="border-bottom:0">+ ${w} hinzufügen</button>`;ui.lgrow()},
+ lns(k){$(k==="how"?"#ehow":"#emis").value=ui.ln[k].map(x=>x.trim()).filter(Boolean).join("\n")},
+ exx(){ui.lnl();ui.mgr();ui.exhd();ui.eptr()}
+});
+Object.assign(A,{
+ exOpen(b){ui.exl={t:b.dataset.t,v:b.dataset.v||""};ui.ex();$("#main").scrollTop=0},
+ exBack(){ui.exl=null;ui.ex();$("#main").scrollTop=0},
+ expt(b){ui.ept=+b.dataset.i;ui.eptr();ui.lgrow()},
+ mgtog(b){const v=b.dataset.v,a=ui.mgSel(),i=a.findIndex(x=>x.toLowerCase()===v.toLowerCase());if(i>=0)a.splice(i,1);else a.push(v);$("#emus").value=a.join(", ");ui.mgr();ui.exhd()},
+ lnAdd(b){const k=b.dataset.k;ui.ln[k].push("");ui.lnr(k);const t=$(k==="how"?"#hwl":"#mil").querySelectorAll("textarea");t[t.length-1].focus()},
+ lnDel(b){const k=b.dataset.k;ui.ln[k].splice(+b.dataset.i,1);ui.lns(k);ui.lnr(k)}
+});
+{["#hwl","#mil"].forEach(q=>$(q).addEventListener("input",e=>{const t=e.target,k=t.dataset.ln;if(!k)return;ui.ln[k][+t.dataset.i]=t.value;ui.lns(k);t.style.height="auto";t.style.height=t.scrollHeight+"px"}));
+ $("#mgadd").addEventListener("change",e=>{let v=e.target.value.trim();e.target.value="";if(!v)return;v=v[0].toUpperCase()+v.slice(1);const a=ui.mgSel();if(!a.some(x=>x.toLowerCase()===v.toLowerCase()))a.push(v);$("#emus").value=a.join(", ");ui.mgr();ui.exhd()})}
+for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#anam","hiit.anam"],["#zie","hiit.ziele"],["#uname","hiit.name"],["#cmem","hiit.mem"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
 {let sx=null,sy=0;
  document.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX<24?t.clientX:null;sy=t.clientY},{passive:true});
@@ -1143,11 +1313,10 @@ addEventListener("resize",()=>ui.aip());
 Store.load().then(()=>{ui.tm();ui.sync();ui.vcheck();ui.resume()});
 const SPH='<div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div>';
 function endSplash(sp,force){sp.classList.add("out");setTimeout(()=>sp.remove(),450);if(force)return;try{if(Eng.run)return;ui.tab("timer");ui.nvr();if(!ui.nv)ui.nvRun(0)}catch(e){}}
-function showSplash(force){const d=new Date(),k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
- if(!force){try{if(localStorage.getItem("hiit.splash")===k)return;localStorage.setItem("hiit.splash",k)}catch(e){}}
+function showSplash(force){
  let sp=document.getElementById("splash");if(sp)sp.remove();sp=document.createElement("div");sp.id="splash";sp.setAttribute("aria-hidden","true");sp.innerHTML=SPH;document.body.appendChild(sp);
- setTimeout(()=>endSplash(sp,force),3000)}
-{const sp=document.getElementById("splash");if(sp)setTimeout(()=>endSplash(sp,false),3000)}
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!document.getElementById("splash")&&!Eng.run)showSplash(false)});
+ setTimeout(()=>endSplash(sp,force),2000)}
+{const sp=document.getElementById("splash");if(sp)setTimeout(()=>endSplash(sp,false),2000)}
+{let hid=0;document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){hid=Date.now();return}if(hid&&Date.now()-hid>3e4&&!document.getElementById("splash")&&!Eng.run)showSplash(false);hid=0})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-(ui.vt||0)>3e5){ui.vt=Date.now();ui.vcheck()}});
 </script></body></html>
