@@ -47,3 +47,6 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Übungsbildschirm: ohne „Übung“-Chip, Lautstärke als saubere Kapsel, nächste Übung klein in Grau unter den Balken (in der Pause mit Vorschaubild), Pause/Bereit machen als Titel.
 - Kabelzug: Gewicht im Editor und im Training in 5-kg-Schritten (bis 120 kg). Kurzhantel weiter 0,5 kg.
 - Nivo-Chat: Mikrofon-Knopf (Aufnahme → Gemini → Text im Eingabefeld). Ein/Aus unter Einstellungen → „Mit Nivo sprechen“ (Standard: aus).
+
+## v3.6.1
+- Mikrofon: Fehlermeldung zeigt jetzt den echten Fehlernamen (Diagnose).
