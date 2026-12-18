@@ -26,3 +26,8 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Übungen: Übersicht mit Favoriten, Muskelgruppen-Kacheln und Ausstattungs-Ordnern, Listenseiten, Suche.
 - Muskelgruppen-Icons: dünne Körper-Silhouetten mit hervorgehobener Zone.
 - Editor mit Reitern Details / Anleitung / Notizen; "Mit Nivo ausfüllen" nutzt Gemini (kein Anthropic-Schlüssel mehr nötig).
+
+## v3.4
+- Übungsbilder aus der free-exercise-db (gemeinfrei): Nivo ordnet per Gemini zu (Editor → Anleitung → Bilder, Sammelzuordnung unter Übungen).
+- Bilder werden einmal von raw.githubusercontent.com geladen und in IndexedDB gespeichert (offline nutzbar). CSP um raw.githubusercontent.com und blob: erweitert.
+- Training: "Ausführung ansehen" öffnet ein Fenster (Bilder, Hinweise, Fehler, Video) und pausiert das Training; in Pausen Vorschau der nächsten Übung.

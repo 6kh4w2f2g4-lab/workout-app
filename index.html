@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://generativelanguage.googleapis.com https://api.anthropic.com https://raw.githubusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 
 <meta name="mobile-web-app-capable" content="yes">
@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="3.3.1">
+<meta name="app-version" content="3.4">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -279,6 +279,20 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 .sct.row2{display:flex;justify-content:space-between;align-items:center}.sct.row2 .lnk{text-transform:none;font-size:14px;padding:0;margin:0}
 .exh{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}.exm{flex:1;min-width:0}.exn{border:0!important;background:none!important;padding:0 0 2px!important;font-size:20px!important;font-weight:700;width:100%;outline:none;border-radius:0!important;min-height:0!important}
 .bl{display:flex;align-items:flex-start;gap:8px;border-bottom:1px solid var(--bd)}.bl:last-child{border:0}.bl textarea{flex:1;resize:none;overflow:hidden}.ldel{background:none;color:var(--mu);padding:12px 2px;font-size:16px;min-height:0}
+
+#ax{position:fixed;inset:0;z-index:35;display:flex;align-items:flex-end;justify-content:center}
+.axb{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.axs{position:relative;background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow-y:auto}
+.axg{width:36px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 10px}
+.axh{display:flex;justify-content:space-between;align-items:center}.axh b{font-size:18px}
+.axp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.axp.one{grid-template-columns:1fr}
+.axi{position:relative;border-radius:12px;overflow:hidden;background:rgba(120,120,128,.16);aspect-ratio:4/3}.axi img{width:100%;height:100%;object-fit:cover;display:block}
+.axi span{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:8px}
+.axl{padding:9px 0;border-bottom:1px solid var(--bd);font-size:15px}.axl:last-child{border:0}
+.rimg{display:flex;align-items:center;gap:10px;margin:6px auto 0;background:rgba(120,120,128,.16);border-radius:12px;padding:6px 14px 6px 6px;color:var(--tx);font-size:14px}.rimg .rt2{width:56px;height:42px;border-radius:8px;overflow:hidden;background:rgba(120,120,128,.2);flex:none}.rimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mcd{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px}.mcd .mh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.mcd .mh b{font-size:15px;display:block}.mcd small{color:var(--mu)}
+.bgd{border-radius:10px;padding:3px 9px;font-size:11.5px;white-space:nowrap;background:rgba(120,120,128,.16);color:var(--mu)}.bgd.g{background:rgba(52,199,89,.16);color:#1c7a3a}.bgd.o{background:rgba(255,149,0,.16);color:#a35a00}
+.mrow{background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px}.mrow.ok{color:#1c7a3a}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><circle cx="20" cy="-27" r="6" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div></div>
 
@@ -319,13 +333,14 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
  <div id="run" class="card" hidden>
   <div class="rtop"><div id="meta"></div><div class="vol"><button class="vbt" data-act="volm" aria-label="Leiser">−</button><span id="vi"></span><button class="vbt" data-act="volp" aria-label="Lauter">+</button></div></div>
   <div class="rhead"><span id="ph"></span><div id="rname"></div></div>
+  <button id="rimg" class="rimg" data-act="axNext" hidden></button>
   <div class="ring"><svg viewBox="0 0 216 216" aria-hidden="true"><circle class="rt" cx="108" cy="108" r="96"/><circle class="ra" id="rarc" cx="108" cy="108" r="96" transform="rotate(-90 108 108)"/></svg><div class="rc"><div id="big"></div><div id="rsub"></div></div></div>
   <div id="segs"></div>
   <div class="mid"><div class="card nx" id="nxc"><small>Als Nächstes</small><div id="cur"></div></div>
   <div id="wrun"></div></div>
   <div class="ctl3"><button class="rb" id="end" data-act="reset" aria-label="Beenden"></button><button class="rb main" id="pp" data-act="pause" aria-label="Pause"></button><button class="rb" data-act="skip" aria-label="Überspringen"></button></div>
   <button class="lnk" id="qs" data-act="quick" hidden>Schnellstart (5 s)</button>
-  <div class="ibr"><button class="lnk" id="ib" data-act="tipsToggle" hidden>ⓘ Hinweise zur Übung</button><a class="lnk" id="vb" target="_blank" rel="noopener" hidden>▶ Erklärvideo</a></div>
+  <div class="ibr"><button class="lnk" id="ib" data-act="axCur" hidden>Ausführung ansehen</button><a class="lnk" id="vb" target="_blank" rel="noopener" hidden>▶ Erklärvideo</a></div>
   <div id="tips"></div>
  </div>
 </section>
@@ -344,6 +359,12 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
   <input type="search" id="eq" class="srch" placeholder="Suchen">
   <div id="exov"></div>
   <div class="grp" id="exlist" hidden></div>
+ </div>
+ <div id="exmt" hidden>
+  <div class="enav"><button class="lnk" data-act="mtClose">‹ Übungen</button><b>Bilder zuordnen</b><button class="lnk bd" data-act="mtAll">Alle sicheren</button></div>
+  <p class="mu fn" id="mtst" style="margin:0 6px 10px"></p>
+  <div id="mtl"></div>
+  <p class="mu fn">Bilder: free-exercise-db (gemeinfrei). Sie werden einmal geladen und auf diesem Gerät gespeichert.</p>
  </div>
  <div id="exlv" hidden>
   <div class="enav"><button class="lnk" data-act="exBack">‹ Übungen</button><span></span></div>
@@ -368,6 +389,7 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
    </div>
   </div>
   <div id="ep1" hidden>
+   <div class="sct">Bilder</div><div class="grp" id="eimg" style="padding:0 14px"></div>
    <div class="grp" style="margin-top:12px"><button class="ir cen acc" id="aibtn" data-act="ai" style="border-bottom:0">Mit Nivo ausfüllen</button></div>
    <div class="sct">Hinweise</div><div class="grp" id="hwl"></div>
    <div class="sct">Häufige Fehler</div><div class="grp" id="mil"></div>
@@ -497,6 +519,17 @@ nav button.logo.on{box-shadow:0 0 0 2px var(--ac)}
 </section>
 
 </main>
+<div id="ax" hidden>
+ <div class="axb" data-act="axClose"></div>
+ <div class="axs">
+  <div class="axg"></div>
+  <div class="axh"><b id="axt"></b><button class="lnk" data-act="axClose">Schließen</button></div>
+  <div class="axp" id="axp"></div>
+  <div class="seg ios" id="axseg"></div>
+  <div id="axc"></div>
+  <p class="mu" style="font-size:11px;margin:10px 0 0">Bilder: free-exercise-db (gemeinfrei)</p>
+ </div>
+</div>
 <div id="cs" hidden>
  <div class="csh"><button class="lnk" data-act="chatClose">Abbrechen</button><b id="cst"></b><button class="lnk bd" data-act="chatDone">Fertig</button></div>
  <div id="csp"></div>
@@ -531,7 +564,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="3.3.1";
+const APP_VER="3.4";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -971,6 +1004,7 @@ ${p.id?`<div class="grp"><button class="ir del" data-act="pdel" data-t="Plan lö
   {const C=603.2,dur=Math.max(1,p.d||1),fr=Math.max(0,Math.min(1,rem/dur)),a=$("#rarc");a.style.strokeDasharray=(fr*C).toFixed(1)+" "+C;a.style.opacity=rem>0?1:0;
    const sg=$("#segs");if(sg.children.length!==Eng.N)sg.innerHTML="<i></i>".repeat(Eng.N);const cu=(w||p.sw)?p.e:-1,dn=(w||p.sw)?p.e:(p.t==="p"?0:p.e+1);[...sg.children].forEach((x,k)=>{x.className=k<dn?"d":k===cu?"c":""})}{const h=ui.tips(p,nx);if(ui.th!==h){ui.th=h;$("#tips").innerHTML=h}}
   {const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x)),id=e&&ui.hw(e)?e.id:0;if(ui.wrid!==id){ui.wrid=id;$("#wrun").innerHTML=id?`<div class="wt"><span class="wl">Gewicht</span><output>${ui.kg(ui.wcur(id))}</output><span class="stp"><button data-act="wstep" data-d="-0.5" aria-label="Weniger Gewicht">−</button><button data-act="wstep" data-d="0.5" aria-label="Mehr Gewicht">+</button></span><input type="range" min="0" max="60" step="0.5" value="${ui.wcur(id)}" data-wid="${id}" hidden>${ui.sugHtml(id)}</div>`:""}}
+  {const e2=!w&&nx?Store.d.ex.find(x=>x.id===nx.x):null,k=e2&&e2.img?e2.id:"",r=$("#rimg");r.hidden=!k;if(ui.rik!==k){ui.rik=k;r.innerHTML=k?`<span class="rt2"><img data-img="${esc(e2.img.id)}|0" alt=""></span><span>Ausführung ansehen</span>`:"";if(k)ui.imgHyd(r)}}
   $("#qs").hidden=p.t!=="p";{const pk=Eng.paused?1:0;if(ui.ppk!==pk){ui.ppk=pk;$("#pp").innerHTML=pk?IC_PLAY:IC_PAUSE;$("#pp").setAttribute("aria-label",pk?"Fortsetzen":"Pause")}}ui.paint()},
  routines(){const d=Store.d;$("#rhome").hidden=!!ui.pl;$("#pedit").hidden=!ui.pl;$("#rstar").innerHTML=IC_STAR;
   $("#rlist").innerHTML=d.routines.length?d.routines.map(r=>{const ids=r.exIds.filter(id=>d.ex.some(e=>e.id===id)),n=ids.length,mn=n?Math.max(1,Math.round(ui.tot(ids,r.ov||{},r.work,r.rest,r.rounds)/60)):0,bars="<i></i>".repeat(Math.min(n,12));
@@ -1005,11 +1039,11 @@ const A={
  runRoutine(b){const r=Store.d.routines.find(x=>x.id===b.dataset.id);if(!r)return;ui.po=null;try{localStorage.setItem("hiit.tmode","plan")}catch(e){}Store.d.cfg.plan=r.id;Store.save();ui.tm();ui.tab("timer");begin()},
  delRoutine(b){armed(b,()=>{Store.d.routines=Store.d.routines.filter(x=>x.id!==b.dataset.id);Store.save();ui.routines()})},
  saveEx(){const n=$("#ename").value.trim();if(!n){toast("Bitte einen Namen eingeben.");return}
-  const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),id=$("#eid").value,o={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value),start:$("#eeq").value==="Eigengewicht"?0:+$("#esw").value,time:Math.max(0,Math.min(600,parseInt($("#etime").value)||0)),sides:$("#eside").checked,video:(/^https?:\/\//i.test($("#evid").value.trim())?$("#evid").value.trim():""),fav:(Store.d.ex.find(x=>x.id===$("#eid").value)||{}).fav||false};
+  const ln=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),id=$("#eid").value,o={name:n,muscles:$("#emus").value.trim(),notes:$("#enot").value.trim(),equip:$("#eeq").value,how:ln($("#ehow").value),mistakes:ln($("#emis").value),start:$("#eeq").value==="Eigengewicht"?0:+$("#esw").value,time:Math.max(0,Math.min(600,parseInt($("#etime").value)||0)),sides:$("#eside").checked,video:(/^https?:\/\//i.test($("#evid").value.trim())?$("#evid").value.trim():""),fav:(Store.d.ex.find(x=>x.id===$("#eid").value)||{}).fav||false,img:ui.ei&&ui.ei.ok?{id:ui.ei.id,n:ui.ei.n}:undefined};
   if(id)Object.assign(Store.d.ex.find(e=>e.id===id),o);else Store.d.ex.push({id:uid(),...o});
   Store.save();A.cancelEx();ui.ex()},
- editEx(b){const e=Store.d.ex.find(x=>x.id===b.dataset.id);$("#eid").value=e.id;$("#ename").value=e.name;$("#emus").value=e.muscles;$("#enot").value=e.notes;$("#eeq").value=e.equip||"Eigengewicht";$("#ehow").value=(e.how||[]).join("\n");$("#emis").value=(e.mistakes||[]).join("\n");$("#esw").value=e.start||0;ui.swvis();$("#etime").value=e.time||"";$("#eside").checked=!!e.sides;$("#evid").value=e.video||"";ui.exe=true;ui.ept=0;ui.exx();ui.ex();$("#main").scrollTop=0},
- cancelEx(){["eid","ename","emus","enot","ehow","emis"].forEach(i=>$("#"+i).value="");$("#eeq").value="Eigengewicht";$("#esw").value=0;ui.swvis();$("#etime").value="";$("#eside").checked=false;$("#evid").value="";ui.exe=false;ui.ex();$("#main").scrollTop=0},
+ editEx(b){const e=Store.d.ex.find(x=>x.id===b.dataset.id);$("#eid").value=e.id;$("#ename").value=e.name;$("#emus").value=e.muscles;$("#enot").value=e.notes;$("#eeq").value=e.equip||"Eigengewicht";$("#ehow").value=(e.how||[]).join("\n");$("#emis").value=(e.mistakes||[]).join("\n");$("#esw").value=e.start||0;ui.swvis();$("#etime").value=e.time||"";$("#eside").checked=!!e.sides;$("#evid").value=e.video||"";ui.ei=e.img?{id:e.img.id,n:e.img.n||2,ok:true}:null;ui.exe=true;ui.ept=0;ui.exx();ui.ex();$("#main").scrollTop=0},
+ cancelEx(){["eid","ename","emus","enot","ehow","emis"].forEach(i=>$("#"+i).value="");$("#eeq").value="Eigengewicht";$("#esw").value=0;ui.swvis();$("#etime").value="";$("#eside").checked=false;$("#evid").value="";ui.ei=null;ui.exe=false;ui.ex();$("#main").scrollTop=0},
  delEx(b){const d=Store.d,id=b.dataset.id,n=d.routines.filter(r=>r.exIds.includes(id)).length,
   go=()=>{d.ex=d.ex.filter(e=>e.id!==id);d.cfg.sel=d.cfg.sel.filter(x=>x!==id);d.routines.forEach(r=>{r.exIds=r.exIds.filter(x=>x!==id);if(r.ov)delete r.ov[id]});Store.save();A.cancelEx()};
   if(b.dataset.a){go();return}b.dataset.a=1;b.textContent=n?"In "+n+(n>1?" Plänen":" Plan")+" verwendet. Löschen?":"Sicher?";setTimeout(()=>{delete b.dataset.a;b.textContent=b.dataset.t},4000)},
@@ -1272,9 +1306,11 @@ Object.assign(ui,{
   if(favs.length)h+=`<div class="sct row2"><span>Favoriten</span><button class="lnk" data-act="exOpen" data-t="f">Alle</button></div><div class="hs">`+favs.map(e=>`<button class="hc" data-act="editEx" data-id="${e.id}">${ui.gi(ui.mg(e)[0])}<b>${esc(e.name)}</b><small>${esc(ui.mg(e)[0]||"–")}</small></button>`).join("")+`</div>`;
   h+=`<div class="sct">Muskelgruppen</div><div class="tl">`+gs.map(g=>`<button class="tile" data-act="exOpen" data-t="g" data-v="${esc(g.n)}"><span class="tp">${ui.gi(g.n)}<span class="n">${g.c}</span></span><b>${esc(g.n)}</b></button>`).join("")+`</div>`;
   h+=`<div class="sct">Ausstattung</div><div class="grp"><button class="ir" data-act="exOpen" data-t="a"><span class="ik" style="background:#8e8e93">${IL}</span><span class="t">Alle Übungen</span><span class="v">${d.ex.length}</span><span class="ch">›</span></button>`+es.map(q=>{const c=EC[q]||["#8e8e93",IC_DB];return`<button class="ir" data-act="exOpen" data-t="e" data-v="${esc(q)}"><span class="ik" style="background:${c[0]}">${c[1]}</span><span class="t">${esc(q)}</span><span class="v">${em.get(q)}</span><span class="ch">›</span></button>`}).join("")+`</div>`;
+  {const o=d.ex.filter(e=>!e.img).length;h+=`<div class="grp" style="margin-top:14px"><button class="ir cen acc" data-act="mtOpen" style="border-bottom:0">Bilder mit Nivo zuordnen${o?" ("+o+" offen)":""}</button></div>`}
   $("#exov").innerHTML=h},
- ex(){const d=Store.d,ed=!!ui.exe,l=ui.exl;$("#exhome").hidden=ed||!!l;$("#exlv").hidden=ed||!l;$("#exed").hidden=!ed;
+ ex(){const d=Store.d,ed=!!ui.exe,l=ui.exl,m=!!ui.exm;$("#exhome").hidden=ed||!!l||m;$("#exlv").hidden=ed||!l||m;$("#exmt").hidden=ed||!m;$("#exed").hidden=!ed;
   if(ed){$("#exdel").hidden=!$("#eid").value;$("#exdelb").dataset.id=$("#eid").value;ui.swvis();ui.eptr();return}
+  if(m){ui.mtr();return}
   const none='<p class="mu" style="padding:12px 0;margin:0">Keine Übungen.</p>';
   if(l){const L=d.ex.filter(e=>l.t==="a"||(l.t==="f"&&e.fav)||(l.t==="g"&&ui.mg(e).some(m=>m.toLowerCase()===l.v.toLowerCase()))||(l.t==="e"&&(e.equip||"Eigengewicht")===l.v)).sort((a,b)=>a.name.localeCompare(b.name,"de"));
    $("#exlt").textContent=l.t==="a"?"Alle Übungen":l.t==="f"?"Favoriten":l.v;$("#exl2").innerHTML=L.map(ui.exrow).join("")||none;return}
@@ -1290,7 +1326,7 @@ Object.assign(ui,{
  lnr(k){const el=$(k==="how"?"#hwl":"#mil"),a=ui.ln[k],w=k==="how"?"Hinweis":"Fehler";
   el.innerHTML=a.map((t,i)=>`<div class="bl"><textarea rows="1" class="tai" data-ln="${k}" data-i="${i}" placeholder="${w}">${esc(t)}</textarea><button class="ldel" data-act="lnDel" data-k="${k}" data-i="${i}" aria-label="Entfernen">✕</button></div>`).join("")+`<button class="ir cen acc" data-act="lnAdd" data-k="${k}" style="border-bottom:0">+ ${w} hinzufügen</button>`;ui.lgrow()},
  lns(k){$(k==="how"?"#ehow":"#emis").value=ui.ln[k].map(x=>x.trim()).filter(Boolean).join("\n")},
- exx(){ui.lnl();ui.mgr();ui.exhd();ui.eptr()}
+ exx(){ui.lnl();ui.mgr();ui.exhd();ui.eptr();ui.eimr()}
 });
 Object.assign(A,{
  exOpen(b){ui.exl={t:b.dataset.t,v:b.dataset.v||""};ui.ex();$("#main").scrollTop=0},
@@ -1302,6 +1338,78 @@ Object.assign(A,{
 });
 {["#hwl","#mil"].forEach(q=>$(q).addEventListener("input",e=>{const t=e.target,k=t.dataset.ln;if(!k)return;ui.ln[k][+t.dataset.i]=t.value;ui.lns(k);t.style.height="auto";t.style.height=t.scrollHeight+"px"}));
  $("#mgadd").addEventListener("change",e=>{let v=e.target.value.trim();e.target.value="";if(!v)return;v=v[0].toUpperCase()+v.slice(1);const a=ui.mgSel();if(!a.some(x=>x.toLowerCase()===v.toLowerCase()))a.push(v);$("#emus").value=a.join(", ");ui.mgr();ui.exhd()})}
+const FDB_JSON="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json",FDB_IMG="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/";
+const FM_SYS='Du ordnest Übungen aus einer deutschen Fitness-App passenden Einträgen der englischen Übungsdatenbank free-exercise-db zu. Antworte nur als JSON: {"treffer":[{"id":"<id der App-Übung>","kandidaten":["<db-id>"],"sicher":"hoch"}]}. "kandidaten": bis zu 3 ids, beste zuerst, ausschließlich ids aus der Liste DATENBANK. Die Datenbank-Übung muss dieselbe Bewegung zeigen. Beachte die Ausstattung (Eigengewicht entspricht "body only"). "sicher": hoch, mittel oder niedrig. Passt nichts, ist "kandidaten" leer und "sicher" niedrig.';
+Object.assign(ui,{
+ iu:new Map(),
+ async fdbIdx(){if(ui.fx)return ui.fx;let a=null;try{if(Store.be==="idb")a=await DB.get("fdb:index")}catch(e){}
+  if(!a||!a.length){const r=await fetch(FDB_JSON);if(!r.ok)throw new Error("Datenbank nicht erreichbar ("+r.status+")");const j=await r.json();a=j.map(x=>({id:x.id,name:x.name,eq:x.equipment||"",n:(x.images||[]).length||2}));try{if(Store.be==="idb")await DB.put("fdb:index",a)}catch(e){}}
+  ui.fx=a;ui.fxm=new Map(a.map(x=>[x.id,x]));return a},
+ async imgUrl(id,i){const key="img:"+id+":"+i;if(ui.iu.has(key))return ui.iu.get(key);let u=null;
+  try{let rec=Store.be==="idb"?await DB.get(key):null;
+   if(!rec){const r=await fetch(FDB_IMG+encodeURIComponent(id)+"/"+i+".jpg");if(!r.ok)throw new Error(r.status);rec={t:r.headers.get("content-type")||"image/jpeg",b:await r.arrayBuffer()};if(Store.be==="idb")try{await DB.put(key,rec)}catch(e){}}
+   u=URL.createObjectURL(new Blob([rec.b],{type:rec.t}))}catch(e){}
+  if(u)ui.iu.set(key,u);return u},
+ imgHyd(root){root.querySelectorAll("img[data-img]").forEach(el=>{const[id,i]=el.dataset.img.split("|");ui.imgUrl(id,i).then(u=>{if(u)el.src=u;else{const p=el.parentElement;if(p)p.classList.add("noimg");el.remove()}})})},
+ imgPre(img){if(!img)return;for(let i=0;i<Math.min(2,img.n||2);i++)ui.imgUrl(img.id,i)},
+ async fmatch(items){const idx=await ui.fdbIdx(),o=await ui.gjson(FM_SYS,[{role:"user",parts:[{text:"APP-ÜBUNGEN:\n"+JSON.stringify(items)+"\n\nDATENBANK (id|equipment):\n"+idx.map(x=>x.id+"|"+x.eq).join("\n")}]}],60000),out={};
+  (Array.isArray(o.treffer)?o.treffer:[]).forEach(t=>{if(!t)return;const c=(Array.isArray(t.kandidaten)?t.kandidaten:[]).map(String).filter(x=>ui.fxm.has(x)).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3);out[String(t.id)]={cand:c,sicher:["hoch","mittel","niedrig"].includes(t.sicher)?t.sicher:"niedrig"}});return out},
+ pics(id,n){return`<div class="axp${n>1?"":" one"}" style="margin:8px 0">`+[0,1].slice(0,n>1?2:1).map(i=>`<div class="axi"><img data-img="${esc(id)}|${i}" alt=""><span>${i?"Ende":"Start"}</span></div>`).join("")+"</div>"},
+ ferr(e){return e.nokey?"Bitte zuerst den Gemini-Schlüssel unter Einstellungen → Nivo eintragen.":"Das hat nicht geklappt ("+String(e.message||e).slice(0,70)+")."},
+ eimr(){const el=$("#eimg"),S=ui.ei;let h;
+  if(!S)h='<button class="ir cen acc" data-act="eiFind" style="border-bottom:0">Bild von Nivo vorschlagen</button>';
+  else if(S.busy)h='<p class="mu" style="margin:12px 0">Nivo sucht ein passendes Bild …</p>';
+  else if(S.err)h=`<p class="mu" style="margin:12px 0">${esc(S.err)}</p><button class="ir cen acc" data-act="eiFind" style="border-bottom:0">Erneut versuchen</button>`;
+  else if(S.ok)h=ui.pics(S.id,S.n)+'<div class="csb" style="margin:0 0 12px"><button class="cb" data-act="eiFind">Neu suchen</button><button class="cb" data-act="eiRm" style="color:#e5484d">Entfernen</button></div>';
+  else{const x=ui.fxm&&ui.fxm.get(S.cand[S.ci]);h=`<div class="mu" style="margin:12px 0 0;font-size:13px">Vorschlag: ${esc(x?x.name:S.cand[S.ci])}</div>`+ui.pics(S.cand[S.ci],x?x.n:2)+`<div class="csb" style="margin:0 0 12px"><button class="cb" data-act="eiAlt"${S.cand.length>1?"":" disabled"}>Anderes Bild</button><button class="cb p" data-act="eiOk">Übernehmen</button></div>`}
+  el.innerHTML=h;ui.imgHyd(el)},
+ mtr(){const S=ui.exm;if(!S)return;const d=Store.d,done=S.items.filter(x=>x.st!=="wait").length;
+  $("#mtst").textContent=S.err?S.err:S.busy?"Nivo sucht Bilder … ("+done+" von "+S.items.length+")":S.items.filter(x=>x.st==="open").length?"Prüfe die Vorschläge und übernimm sie.":"Fertig.";
+  $("#mtl").innerHTML=S.items.map((it,k)=>{const e=d.ex.find(x=>x.id===it.id);if(!e)return"";
+   if(it.st==="wait")return`<div class="mrow"><span class="mu">${esc(e.name)} · Nivo sucht …</span></div>`;
+   if(it.st==="none")return`<div class="mrow"><span class="mu">Kein passendes Bild für ${esc(e.name)}</span></div>`;
+   const cid=it.cand[it.ci],x=ui.fxm.get(cid);
+   if(it.st==="ok")return`<div class="mrow ok">✓ ${esc(e.name)} <span class="mu">· ${esc(x?x.name:cid)}</span></div>`;
+   const bg=it.sicher==="hoch"?'<span class="bgd g">sehr sicher</span>':it.sicher==="mittel"?'<span class="bgd o">wahrscheinlich</span>':'<span class="bgd">unsicher</span>';
+   return`<div class="mcd"><div class="mh"><div><b>${esc(e.name)}</b><small>${esc(e.muscles||"–")}</small></div>${bg}</div><div class="mu" style="font-size:12px;margin-top:8px">Vorschlag: ${esc(x?x.name:cid)}</div>${ui.pics(cid,x?x.n:2)}<div class="csb" style="margin:0"><button class="cb" data-act="mtAlt" data-i="${k}"${it.cand.length>1?"":" disabled"}>Anderes Bild</button><button class="cb p" data-act="mtOk" data-i="${k}">Übernehmen</button></div></div>`}).join("");ui.imgHyd($("#mtl"))},
+ async mtRun(){const S=ui.exm,d=Store.d;
+  try{for(let i=0;i<S.items.length;i+=20){const part=S.items.slice(i,i+20),r=await ui.fmatch(part.map(it=>{const e=d.ex.find(x=>x.id===it.id);return{id:it.id,name:e.name,gruppen:e.muscles,ausstattung:e.equip||"Eigengewicht"}}));if(ui.exm!==S)return;
+    part.forEach(it=>{const m=r[it.id];if(m&&m.cand.length){it.cand=m.cand;it.sicher=m.sicher;it.st="open"}else it.st="none"});ui.mtr()}}
+  catch(e){if(ui.exm===S)S.err=ui.ferr(e)}
+  if(ui.exm===S){S.busy=false;S.items.forEach(it=>{if(it.st==="wait")it.st="none"});ui.mtr()}},
+ axr(){const e=ui.axe;if(!e)return;$("#axt").textContent=e.name;
+  $("#axp").className="axp"+(e.img&&(e.img.n||2)<2?" one":"");
+  $("#axp").innerHTML=e.img?[0,1].slice(0,(e.img.n||2)>1?2:1).map(i=>`<div class="axi"><img data-img="${esc(e.img.id)}|${i}" alt=""><span>${i?"Ende":"Start"}</span></div>`).join(""):'<p class="mu" style="grid-column:1/-1;margin:0">Noch kein Bild. Im Editor kannst du mit Nivo eines zuordnen.</p>';
+  ui.imgHyd($("#axp"));
+  const T=["Hinweise","Fehler"].concat(e.video?["Video"]:[]),t=Math.min(ui.axt||0,T.length-1);
+  $("#axseg").innerHTML=T.map((x,k)=>`<button class="${k===t?"on":""}" data-act="axtab" data-i="${k}">${x}</button>`).join("");$("#axseg").style.margin="4px 0 8px";
+  const L=t===0?(e.how||[]):t===1?(e.mistakes||[]):[];
+  $("#axc").innerHTML=t===2?`<a class="lnk" href="${esc(e.video)}" target="_blank" rel="noopener">▶ Erklärvideo öffnen</a>`:(L.map(x=>`<div class="axl">${esc(x)}</div>`).join("")||`<p class="mu" style="margin:6px 0">${t===0?"Keine Hinweise hinterlegt.":"Keine Fehler hinterlegt."}</p>`)},
+ axOpen(id){const e=Store.d.ex.find(x=>x.id===id);if(!e)return;ui.axp=Eng.run&&!Eng.paused;if(ui.axp)Eng.pause();ui.axt=0;ui.axe=e;ui.axr();$("#ax").hidden=false},
+ axClose(){if($("#ax").hidden)return;$("#ax").hidden=true;if(ui.axp&&Eng.run&&Eng.paused)Eng.pause();ui.axp=false;ui.axe=null}
+});
+Object.assign(A,{
+ async eiFind(){const n=$("#ename").value.trim();if(!n){toast("Bitte zuerst einen Namen eingeben.");return}
+  const S=ui.ei={busy:true};ui.eimr();
+  try{const r=await ui.fmatch([{id:"x",name:n,gruppen:$("#emus").value,ausstattung:$("#eeq").value}]),m=r.x;
+   if(ui.ei!==S)return;ui.ei=(!m||!m.cand.length)?{err:"Nivo hat kein passendes Bild gefunden."}:{cand:m.cand,ci:0,sicher:m.sicher}}
+  catch(e){if(ui.ei===S)ui.ei={err:ui.ferr(e)}}
+  ui.eimr()},
+ eiAlt(){const S=ui.ei;if(!S||!S.cand)return;S.ci=(S.ci+1)%S.cand.length;ui.eimr()},
+ eiOk(){const S=ui.ei;if(!S||!S.cand)return;const x=ui.fxm.get(S.cand[S.ci]);ui.ei={id:S.cand[S.ci],n:x?x.n:2,ok:true};ui.imgPre(ui.ei);ui.eimr()},
+ eiRm(){ui.ei=null;ui.eimr()},
+ mtOpen(){const d=Store.d,it=d.ex.filter(e=>!e.img).map(e=>({id:e.id,cand:[],ci:0,st:"wait"}));if(!it.length){toast("Alle Übungen haben schon ein Bild.");return}
+  ui.exm={items:it,busy:true,err:""};ui.ex();$("#main").scrollTop=0;ui.mtRun()},
+ mtClose(){ui.exm=null;ui.ex();$("#main").scrollTop=0},
+ mtAlt(b){const it=ui.exm&&ui.exm.items[+b.dataset.i];if(!it)return;it.ci=(it.ci+1)%it.cand.length;ui.mtr()},
+ mtOk(b){const it=ui.exm&&ui.exm.items[+b.dataset.i];if(!it)return;A.mtTake(it);ui.mtr()},
+ mtTake(it){const e=Store.d.ex.find(x=>x.id===it.id),x=ui.fxm.get(it.cand[it.ci]);if(!e||it.st!=="open")return;e.img={id:it.cand[it.ci],n:x?x.n:2};it.st="ok";Store.save();ui.imgPre(e.img)},
+ mtAll(){const S=ui.exm;if(!S)return;S.items.filter(it=>it.st==="open"&&it.sicher==="hoch").forEach(A.mtTake);ui.mtr()},
+ axCur(){const p=Eng.ph[Eng.i];if(p&&p.x)ui.axOpen(p.x)},
+ axNext(){const nx=Eng.ph.slice(Eng.i+1).find(x=>x.t==="w");if(nx)ui.axOpen(nx.x)},
+ axClose(){ui.axClose()},
+ axtab(b){ui.axt=+b.dataset.i;ui.axr()}
+});
 for(const[i,k]of[["#gkey","hiit.gkey"],["#gmodel","hiit.gmodel"],["#gmodel2","hiit.gmodel2"],["#anam","hiit.anam"],["#zie","hiit.ziele"],["#uname","hiit.name"],["#cmem","hiit.mem"]])$(i).addEventListener("input",e=>{try{localStorage.setItem(k,e.target.value.trim())}catch(x){}if(k==="hiit.name")ui.hero()});
 if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>Sp.fill();
 {let sx=null,sy=0;
