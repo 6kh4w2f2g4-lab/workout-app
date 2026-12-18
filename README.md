@@ -50,3 +50,15 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 
 ## v3.6.1
 - Mikrofon: Fehlermeldung zeigt jetzt den echten Fehlernamen (Diagnose).
+
+## v3.7
+- Datensicherung enthält jetzt auch Ziele und Schriftgröße.
+- Suchfelder: rundes „x“ zum Leeren (Start: Übung suchen, Übungen: Suchen).
+- Zurück-Knopf nur noch auf Unterseiten; Wischgeste ebenso.
+- Tab-Leiste im Training ausgeblendet, sie erscheint bei Pause und beim Beenden-Dialog.
+- Mikrofon-Aufnahme bricht beim Tabwechsel ab.
+- Zeitlimit pro Modell 25 s (vorher 60 s).
+
+## v3.8
+- Übungsmodus neu: Zeit als großer Balken (läuft leer), Runde/Übung als Punkte, nächste Übung größer, Gewicht als Karte mit großen −/+ und Chips „zuletzt“ und „Vorschlag“.
+- Nivo-Zugang: orangefarbenes Logo oben rechts auf Start und in den Plänen.

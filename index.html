@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="3.7">
+<meta name="app-version" content="3.8">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -163,13 +163,11 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 #big{font-size:clamp(46px,14.5vw,62px);font-weight:600;color:var(--tx);line-height:1;font-variant-numeric:tabular-nums}
 #rsub{font-size:12px;color:var(--mu);margin-top:6px;min-height:15px}
 #segs{display:flex;gap:4px;margin:0 6px 14px}#segs i{flex:1;height:5px;border-radius:3px;background:rgba(120,120,128,.22)}#segs i.d{background:var(--c)}#segs i.c{background:var(--c);opacity:.55}
-#run .nx{padding:10px 14px;margin:0 0 8px;text-align:left;border:0;border-radius:16px}#run .nx small{display:block;font-size:11px}#cur{font-size:14.5px;font-weight:500;margin:0;color:var(--mu)}
-#wrun .wt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border-radius:16px;margin:0 0 8px;padding:8px 14px;text-align:left}
-#wrun .wl{flex:1;font-size:15px}#wrun output{color:var(--mu);font-size:15px}#wrun .wt>div{flex-basis:100%}
+#run .nx{padding:10px 14px;margin:0 0 8px;text-align:left;border:0;border-radius:16px}#run .nx small{display:block;font-size:11px}#cur{font-size:18px;font-weight:500;margin:0;color:var(--mu)}
 .ibr{display:flex;justify-content:center;gap:16px;margin:0 0 8px}.ibr a.lnk{text-decoration:none;display:inline-block}
 #run #tips{background:var(--card);border-radius:16px;padding:10px 14px;margin:0 0 10px}#tips:empty{display:none}
 #qs{display:block;margin:0 auto 10px}
-.mid{min-height:116px}.ctl3{display:flex;align-items:center;justify-content:center;gap:26px;margin:4px 0 6px}
+.mid{min-height:0}.ctl3{display:flex;align-items:center;justify-content:center;gap:26px;margin:4px 0 6px}
 .rb{width:58px;height:58px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(120,120,128,.18);color:var(--tx)}
 .rb.main{width:78px;height:78px;background:var(--c);color:#fff}#run[data-t=p] .rb.main{color:#1a1200}
 #end.rb{background:rgba(229,72,77,.16);color:#D92D32}
@@ -309,6 +307,27 @@ body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
 .sx{position:absolute;right:9px;top:50%;margin-top:-9px;width:18px;height:18px;border-radius:50%;padding:0;background:#8e8e93;color:#fff;display:flex;align-items:center;justify-content:center}
 .sx svg{width:10px;height:10px}
 .sw input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+/* v3.8 Übungsmodus, Nivo-Logo */
+#dg{display:flex;gap:22px}#dg .g small{display:block;font-size:11px;font-weight:500;color:var(--mu);margin-bottom:5px}
+#dg .dg3{display:flex;gap:5px;align-items:center;height:10px}#dg .dg3 i{width:8px;height:8px;border-radius:50%;background:rgba(120,120,128,.3)}#dg .dg3 i.d{background:var(--ac)}#dg .dg3 i.c{background:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 28%,transparent)}
+#dg .dgt{font-size:13px;font-weight:600;line-height:10px}
+.rtop{align-items:flex-start}
+#tmc{position:relative;height:150px;border-radius:30px;overflow:hidden;margin:14px 0 0;background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+#tmc .tl{position:absolute;left:0;top:0;bottom:0;right:0;display:flex;align-items:center;justify-content:center;font-size:clamp(64px,22vw,92px);font-weight:700;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums;color:var(--tx)}
+#tfl{position:absolute;left:0;top:0;bottom:0;width:100%;overflow:hidden;background:var(--c);transition:width .25s linear}
+#tfl .tl{right:auto;color:#fff}#run[data-t=p] #tfl .tl{color:#1a1200}
+#nxc{margin:14px 2px 0}
+#run .ctl3{margin-top:26px}
+#wrun .wc{display:block;background:var(--card);border-radius:22px;padding:12px 14px;margin:14px 0 0;text-align:left}
+#wrun .wr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#wrun .wm{text-align:center;min-width:0;flex:1}#wrun .wl{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wrun output{display:block;font-size:32px;font-weight:700;letter-spacing:-.5px;line-height:1.05;color:var(--tx)}
+#wrun .rbt{width:54px;height:54px;border-radius:50%;padding:0;background:rgba(120,120,128,.14);color:var(--tx);font-size:30px;font-weight:300;display:flex;align-items:center;justify-content:center;flex:none}
+#wrun .rbt.p{background:color-mix(in srgb,var(--ac) 16%,transparent);color:var(--ac)}
+#wrun .chs{display:flex;gap:6px;margin-top:10px;justify-content:center;flex-wrap:wrap}
+#wrun .chp{font-size:12px;padding:5px 10px;border-radius:14px;background:rgba(120,120,128,.14);color:var(--tx)}#wrun button.chp.o{background:none;border:1px solid var(--ac);color:var(--ac)}
+#aib.orb,#rstar.orb{padding:0;border:0;gap:0;font-size:0;font-weight:400;border-radius:50%;background:var(--card);color:var(--ac);flex:none}
+.orb.lg{width:41px;height:41px}.orb.lg svg{width:25px;height:25px}.orb.lg::before{inset:-8px}
 #splash{position:fixed;left:0;right:0;top:0;bottom:0;z-index:100;background:#e8590c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s}
 #splash.out{opacity:0;pointer-events:none}
 #splash .spc{display:flex;flex-direction:column;align-items:center;gap:14px}#splash .spc svg{width:96px;height:96px;display:block}
@@ -353,7 +372,7 @@ body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
 <main id="main">
 <section id="v-timer">
  <div id="setup">
-  <div class="row"><h1 class="hero" id="hero">Hi</h1><button id="aib" data-act="goAI"><span class="star"></span>Nivo</button></div>
+  <div class="row"><h1 class="hero" id="hero">Hi</h1><button id="aib" class="orb lg" data-act="goAI" aria-label="Nivo"><svg viewBox="-40 -40 80 80" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="currentColor"/></svg></button></div>
   <div class="card" id="goal"></div>
   <div class="nvc" id="nv"></div>
   <h3 class="sec" id="h-self">Selbst trainieren</h3>
@@ -384,10 +403,9 @@ body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
   <button class="p big" style="margin-top:14px" data-act="endSum">Training beenden</button>
  </div>
  <div id="run" class="card" hidden>
-  <div class="rtop"><div id="meta"></div><div class="vol"><button class="vbt" data-act="volm" aria-label="Leiser">−</button><span id="vi"></span><button class="vbt" data-act="volp" aria-label="Lauter">+</button></div></div>
+  <div class="rtop"><div id="dg"></div><div class="vol"><button class="vbt" data-act="volm" aria-label="Leiser">−</button><span id="vi"></span><button class="vbt" data-act="volp" aria-label="Lauter">+</button></div></div>
   <div class="rhead"><span id="ph"></span><div id="rname"></div></div>
-  <div class="ring"><svg viewBox="0 0 216 216" aria-hidden="true"><circle class="rt" cx="108" cy="108" r="96"/><circle class="ra" id="rarc" cx="108" cy="108" r="96" transform="rotate(-90 108 108)"/></svg><div class="rc"><div id="big"></div><div id="rsub"></div></div></div>
-  <div id="segs"></div>
+  <div id="tmc"><div class="tl"><span id="big"></span></div><div id="tfl"><div class="tl"><span id="big2"></span></div></div></div>
   <div class="mid"><div id="nxc" class="nxl"><button id="rimg" class="rimg" data-act="axNext" aria-label="Ausführung der nächsten Übung ansehen" hidden></button><div id="cur"></div></div>
   <div id="wrun"></div></div>
   <div class="ctl3"><button class="rb" id="end" data-act="reset" aria-label="Beenden"></button><button class="rb main" id="pp" data-act="pause" aria-label="Pause"></button><button class="rb" data-act="skip" aria-label="Überspringen"></button></div>
@@ -399,7 +417,7 @@ body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
 
 <section id="v-routines" hidden>
  <div id="rhome">
-  <div class="ph"><h2>Pläne</h2><div class="pbs"><button class="rbn" id="rstar" data-act="goAI" aria-label="Nivo"></button><button class="rbn" id="plus" data-act="newPlan" aria-label="Neuer Plan">+</button></div></div>
+  <div class="ph"><h2>Pläne</h2><div class="pbs"><button class="orb lg" id="rstar" data-act="goAI" aria-label="Nivo"></button><button class="rbn" id="plus" data-act="newPlan" aria-label="Neuer Plan">+</button></div></div>
   <div id="rlist"></div>
  </div>
  <div id="pedit" hidden></div>
@@ -616,7 +634,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="3.7";
+const APP_VER="3.8";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -1055,12 +1073,13 @@ ${p.id?`<div class="grp"><button class="ir del" data-act="pdel" data-t="Plan lö
   const w=p.t==="w";
   $("#run").dataset.t=p.t;const sd=q=>q&&q.side?" · "+(q.side===1?"Links":"Rechts"):"";$("#ph").textContent=w?"Übung"+sd(p):p.t==="p"?"Bereit machen":p.sw?"Seite wechseln":p.z?"Übergang":"Pause";
   {const lab=p.t==="p"?"Bereit machen":p.sw?"Seite wechseln":p.z?"Übergang":"Pause";$("#rname").textContent=w?p.n+sd(p):(nx?lab:"Letzte Übung geschafft")}$("#nxc").hidden=!nx;
-  $("#big").textContent=fmt(rem);$("#cur").textContent=nx?nx.n+(nx.side?" · "+(nx.side===1?"Links":"Rechts"):""):"";
-  $("#meta").textContent=`${Eng.mode==="block"?"Satz":"Runde"} ${p.r} von ${Eng.R}`;$("#rsub").textContent=p.t==="p"?"":`Übung ${p.e+1} von ${Eng.N}`;
+  {const ft=fmt(rem);$("#big").textContent=ft;$("#big2").textContent=ft}$("#cur").textContent=nx?nx.n+(nx.side?" · "+(nx.side===1?"Links":"Rechts"):""):"";
+  {const lw=w||p.sw||p.t==="p",rc=lw?p.r:(nx?nx.r:p.r),ec=(w||p.sw)?p.e:(p.t==="p"?0:(nx?nx.e:Eng.N-1)),dts=(n,c,t)=>n>12?`<span class="dgt">${c+1} von ${n}</span>`:'<span class="dg3" aria-label="'+t+" "+(c+1)+" von "+n+'">'+Array.from({length:n},(_,k)=>`<i${k<c?' class="d"':k===c?' class="c"':""}></i>`).join("")+"</span>",
+   h=`<div class="g"><small>${Eng.mode==="block"?"Satz":"Runde"}</small>${dts(Eng.R,rc-1,Eng.mode==="block"?"Satz":"Runde")}</div><div class="g"><small>Übung</small>${dts(Eng.N,ec,"Übung")}</div>`;if(ui.dgh!==h){ui.dgh=h;$("#dg").innerHTML=h}}
   $("#ib").hidden=!w;{const e=Store.d.ex.find(x=>x.id===p.x),a=$("#vb");a.hidden=!(w&&e&&e.video);if(!a.hidden)a.href=e.video}$("#tips").hidden=w&&!ui.tipsOpen;{const vk=Snd.lv>0?"1":"0";if(ui.vk!==vk+Snd.lv){ui.vk=vk+Snd.lv;$("#vi").innerHTML=(Snd.lv>0?IC_VOL:IC_VOL0)+"<span>"+Snd.lv+"</span>"}}
-  {const C=603.2,dur=Math.max(1,p.d||1),fr=Math.max(0,Math.min(1,rem/dur)),a=$("#rarc");a.style.strokeDasharray=(fr*C).toFixed(1)+" "+C;a.style.opacity=rem>0?1:0;
-   const sg=$("#segs");if(sg.children.length!==Eng.N)sg.innerHTML="<i></i>".repeat(Eng.N);const cu=(w||p.sw)?p.e:-1,dn=(w||p.sw)?p.e:(p.t==="p"?0:p.e+1);[...sg.children].forEach((x,k)=>{x.className=k<dn?"d":k===cu?"c":""})}{const h=ui.tips(p,nx);if(ui.th!==h){ui.th=h;$("#tips").innerHTML=h}}
-  {const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x)),id=e&&ui.hw(e)?e.id:0;if(ui.wrid!==id){ui.wrid=id;$("#wrun").innerHTML=id?`<div class="wt"><span class="wl">Gewicht</span><output>${ui.kg(ui.wcur(id))}</output><span class="stp"><button data-act="wstep" data-d="-0.5" aria-label="Weniger Gewicht">−</button><button data-act="wstep" data-d="0.5" aria-label="Mehr Gewicht">+</button></span><input type="range" min="0" max="120" step="0.5" value="${ui.wcur(id)}" data-wid="${id}" hidden>${ui.sugHtml(id)}</div>`:""}}
+  {const dur=Math.max(1,p.d||1),fr=Math.max(0,Math.min(1,rem/dur)),t=$("#tmc"),f=$("#tfl");f.style.width=(fr*100).toFixed(1)+"%";const W=t.offsetWidth;if(W)f.firstChild.style.width=W+"px"}{const h=ui.tips(p,nx);if(ui.th!==h){ui.th=h;$("#tips").innerHTML=h}}
+  {const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x)),id=e&&ui.hw(e)?e.id:0;const wk=id?id+(w?"1":"0"):0;if(ui.wrid!==wk){ui.wrid=wk;const L=id&&ui.last(id),g=id&&ui.sug(id),cu=id?ui.wcur(id):0;
+   $("#wrun").innerHTML=id?`<div class="wt wc"><div class="wr"><button class="rbt" data-act="wstep" data-d="-0.5" aria-label="Weniger Gewicht">−</button><div class="wm"><span class="wl">${w?"Gewicht":"Gewicht für "+esc(e.name)}</span><output>${ui.kg(cu)}</output></div><button class="rbt p" data-act="wstep" data-d="0.5" aria-label="Mehr Gewicht">+</button></div><input type="range" min="0" max="120" step="0.5" value="${cu}" data-wid="${id}" hidden><div class="chs">${L?`<span class="chp">zuletzt ${ui.kg(L.v)}</span>`:""}${g&&g.v!==cu?`<button class="chp o" data-act="takeSug" data-id="${id}" title="${esc(g.why)}">Vorschlag ${ui.kg(g.v)}</button>`:""}</div></div>`:""}}
   {const e2=!w&&nx?Store.d.ex.find(x=>x.id===nx.x):null,k=e2&&e2.img?e2.id:"",r=$("#rimg");r.hidden=!k;if(ui.rik!==k){ui.rik=k;r.innerHTML=k?`<span class="rt2"><img data-img="${esc(e2.img.id)}|0" alt=""></span>`:"";if(k)ui.imgHyd(r)}}
   $("#qs").hidden=p.t!=="p";{const pk=Eng.paused?1:0;if(ui.ppk!==pk){ui.ppk=pk;$("#pp").innerHTML=pk?IC_PLAY:IC_PAUSE;$("#pp").setAttribute("aria-label",pk?"Fortsetzen":"Pause")}}ui.paint()},
  routines(){const d=Store.d;$("#rhome").hidden=!!ui.pl;$("#pedit").hidden=!ui.pl;$("#rstar").innerHTML=IC_STAR;
