@@ -92,3 +92,28 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Ausstattung wird aus dem Namen abgeleitet (Eigengewicht, Kurzhantel, Kabelzug, Sonstiges) und lässt sich im Bearbeiten mit Chips ändern.
 - Übungen-Tab: Kategorien, Ausstattung, Suche, Filter-Chips in der Liste. Tippen auf eine Übung öffnet die Ansicht mit GIF, Muskeln, Position, Ausführung und Fehlern. „Bearbeiten“ öffnet den Editor (neu: Position als Liste).
 - „GIFs per CSV verknüpfen“: Die CSV (Übungsname, GIF-Link, Seiten-Link) wird nur auf dem Gerät gelesen und über den Namen zugeordnet. Die Links stehen nicht im Code.
+
+## v5.1
+- Chat-Plan als übersichtliche Karte: Kennzahlen, darunter jede Übung als Zeile mit Mini-GIF, Kategorie und Zeit. Tippen öffnet die Ausführung (GIF, Position, Ausführung, Fehler) mit Vorherige/Nächste.
+- Jeder Plan enthält 2 bis 3 Übungen, die in den letzten 7 Tagen nicht trainiert wurden (Label „Neu“). Die Übungsliste wird bei jeder Anfrage gemischt und enthält „zuletzt_vor_tagen“.
+- Neuer Prompt: mehr Abwechslung, Übungszeiten mit mehreren Wiederholungen (Kraft 40 bis 60 s, einseitig mindestens 60 s), Favoriten nur noch bei gleicher Eignung.
+- Der Chat legt nie selbstständig Übungen an. Neue Übungen erscheinen nur als Vorschlag und werden erst mit „Hinzufügen“ aufgenommen.
+
+## v5.2
+- Startseite „Nivo empfiehlt heute“: bei jedem Tippen neue Auswahl (6 Übungen der Kategorie, länger nicht trainierte bevorzugt, 1 bis 2 „Neu“ aus den letzten 7 Tagen, Reihenfolge Mobilisation, Kraft, Dehnen). Der Pfeil gibt erst neue Übungen derselben Kategorie, dann die nächste Kategorie. Übungen sind antippbar (Ausführung). Die Empfehlung wird nicht mehr für den Tag gespeichert.
+- Fortschritt: Reiter Überblick, Trophäen, Rekorde. Level mit Punkten, 3 Wochen-Challenges, Wochen-Serie als Kette, Serie „Durchgezogen“, 12 Trophäen mit Stufen Bronze, Silber, Gold, Freischalt-Animation.
+- Joker: Verfehlst du in einer laufenden Serie das Wochenziel, rettet ein Joker die Serie (automatisch, einmal pro Quartal).
+- Trophäen aus der bisherigen Historie werden beim ersten Öffnen still freigeschaltet. Die Symbole stehen gesammelt in `TRG` im Code.
+- Nivo kennt Level, Serien, Trophäen, „fast geschafft“ und Challenges und motiviert, wo es passt.
+
+## v5.3
+- Neue Trophäen-Symbole im Apple-Stil: Fortschrittsring in der Farbe der Trophäe (zeigt den Weg zur nächsten Stufe), Linien-Symbol in der Mitte, Stufenschild Bronze, Silber oder Gold. Gleicher Stil bei Level, Challenges und der Freischalt-Animation (Ring füllt sich, Glow, Funken in der Trophäen-Farbe).
+
+## v5.4
+- „Dein Training“ überarbeitet: Griff links zieht sofort (ohne langes Halten), Mini-GIF antippen zeigt die Ausführung, Zeit als Pille (Tipp öffnet Fenster mit −/+ in 5-Sekunden-Schritten, Schnellwerten und Zurücksetzen auf die Standardzeit), „Neu“-Label, nach links wischen entfernt eine Übung.
+- „Übung hinzufügen“: Fenster mit Suche und Kategorie-Chips, länger nicht trainierte Übungen zuerst, mehrere Übungen nacheinander hinzufügbar.
+
+## v5.5
+- Plan bearbeiten nutzt dieselbe Liste wie "Dein Training": Griff zum Sortieren, Vorschaubild öffnet die Ausführung, Zeit antippen, nach links wischen zum Entfernen.
+- "Übung hinzufügen" zeigt alle Übungen; ein Haken lässt sich per Tipp wieder abwählen (Start-Tab und Plan-Editor).
+- Übungs-Editor (Reiter Anleitung): neues Feld "Bild-Link" für direkte Bild-/GIF-Links mit Vorschau. Der Link wird nur auf dem Gerät gespeichert.
