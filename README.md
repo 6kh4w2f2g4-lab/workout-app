@@ -81,3 +81,14 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Das GIF wird direkt von der Adresse geladen (Internet nötig) und nicht gespeichert. Lässt es sich nicht laden, zeigt die App einen Hinweis und den Link zur Seite.
 - Übung: GIF oben, darunter Muskelgruppe, Körperposition, Bewegungsausführung und Häufige Fehler sowie „Mehr dazu“. In „Ausführung ansehen“ gibt es die Reiter Position, Ausführung und Fehler.
 - Die Datei und die Links liegen nur auf dem Gerät, nicht im Repo. Die Zwischenspeicher-Technik aus v4.0 ist entfernt.
+
+## v4.2
+- GIF wird in Originalgröße und -format angezeigt (nicht mehr zugeschnitten).
+- Lädt das GIF nicht, versucht die App es erneut mit anderer Referrer-Einstellung, dann mit dem Standbild (-1280x720.webp). Erst danach erscheint der Hinweis, nun mit dem Dateinamen.
+
+## v5.0
+- Neue Übungsliste: 208 Übungen sind fest im Code hinterlegt (Name, Kategorien, Muskeln, Position, Ausführung, Häufige Fehler). Beim ersten Start von v5.0 werden die bisherigen Übungen und Pläne ersetzt. Die alte Liste bleibt auf dem Gerät und lässt sich im Übungen-Tab wiederherstellen. Historie und Gewichte bleiben.
+- Kategorien: Arme, Bauch, Beine, Brust, Rücken, Schulter (mehrere pro Übung). Sie ersetzen die bisherigen Muskelgruppen, auch bei Nivo und in der Statistik auf dem Start-Tab.
+- Ausstattung wird aus dem Namen abgeleitet (Eigengewicht, Kurzhantel, Kabelzug, Sonstiges) und lässt sich im Bearbeiten mit Chips ändern.
+- Übungen-Tab: Kategorien, Ausstattung, Suche, Filter-Chips in der Liste. Tippen auf eine Übung öffnet die Ansicht mit GIF, Muskeln, Position, Ausführung und Fehlern. „Bearbeiten“ öffnet den Editor (neu: Position als Liste).
+- „GIFs per CSV verknüpfen“: Die CSV (Übungsname, GIF-Link, Seiten-Link) wird nur auf dem Gerät gelesen und über den Namen zugeordnet. Die Links stehen nicht im Code.
