@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="4.0">
+<meta name="app-version" content="4.1">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -135,7 +135,7 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 .nvc.ld::before{content:"";position:absolute;inset:-1.5px;border-radius:19.5px;padding:1.5px;background:conic-gradient(from var(--nva),#FFE0C7,#E8590C 22%,#FF7AB6 48%,#FFB347 74%,#FFE0C7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:nvsp 3.2s linear infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.nvc.ld::before{animation:none}}
 
-.axi.wide{aspect-ratio:16/9}.axi.noimg{display:none}
+.axi.wide{aspect-ratio:16/9}.gifb{margin:10px 0 4px}.gifb img{object-fit:contain;background:#fff}.gifb .gfe{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13px;color:var(--mu);flex-direction:column;gap:4px}.gifb.gerr .gfe{display:flex}.gifb.gerr{aspect-ratio:auto;min-height:72px}.gfe a{color:var(--ac)}.infh{color:var(--ac);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 4px}.infl{font-size:15px;line-height:1.45;padding:2px 0}.axi.noimg{display:none}
 .cvr{padding:10px 0;border-bottom:1px solid var(--bd)}.cvr:last-child{border:0}.cvr b{font-size:14px;font-weight:600}.cvr select{margin-top:6px;padding:8px}
 .cvb{height:8px;border-radius:4px;background:rgba(120,120,128,.2);overflow:hidden;margin:12px 0 6px}.cvb i{display:block;height:100%;background:var(--ac);border-radius:4px;transition:width .2s}
 .cvt{font-size:14px;line-height:1.45;color:var(--mu);margin:8px 0}
@@ -481,6 +481,7 @@ body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
   <div class="exh"><div id="exgi" style="flex:none"></div><div class="exm"><input type="text" id="ename" class="exn" placeholder="Name der Übung" autocomplete="off"><span class="mu" id="exsub"></span></div></div>
   <div class="seg ios" id="exseg" style="margin:0 0 4px"><button class="on" data-act="expt" data-i="0">Details</button><button data-act="expt" data-i="1">Anleitung</button><button data-act="expt" data-i="2">Notizen</button></div>
   <div id="ep0">
+   <div id="exinfo"></div>
    <div class="sct">Muskelgruppen</div>
    <div class="grp"><div class="lr" style="display:block;padding-bottom:6px;border-bottom:0"><div class="chips" id="mgc"></div><input type="text" id="mgadd" class="rin" style="text-align:left;width:100%;margin:0 0 4px" placeholder="Weitere Muskelgruppe hinzufügen" enterkeyhint="done" autocapitalize="sentences"></div><input type="hidden" id="emus"></div>
    <div class="sct">Ausstattung</div>
@@ -638,7 +639,7 @@ body.hn nav{transform:translateY(150%);opacity:0;pointer-events:none}
  <div class="axb" data-act="cvClose"></div>
  <div class="axs">
   <div class="axg"></div>
-  <div class="axh"><b>Bilder importieren</b><button class="lnk" data-act="cvClose">Schließen</button></div>
+  <div class="axh"><b>Übungsliste ersetzen</b><button class="lnk" data-act="cvClose">Schließen</button></div>
   <div id="cvc"></div>
  </div>
 </div>
@@ -677,7 +678,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="4.0";
+const APP_VER="4.1";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -730,7 +731,7 @@ const Store={k:"hiit.v1",d:null,be:"ls",
   if(!this.d)this.d={ex:SEED.map(s=>({id:uid(),...s})),routines:[],log:[],cfg:{work:40,rest:20,rounds:3,sel:[]}};
   this.d.cfg.sel=this.d.cfg.sel.filter(id=>this.d.ex.some(e=>e.id===id));
   this.d.cfg.rounds=Math.min(5,Math.max(1,this.d.cfg.rounds||3));
-  this.d.ex.forEach(e=>{const s=SEED.find(x=>x.name===e.name);if(s)for(const k of["equip","how","mistakes"])if(e[k]==null)e[k]=s[k];if(e.equip==null)e.equip="Eigengewicht";if(!e.how)e.how=[];if(!e.mistakes)e.mistakes=[]});
+  this.d.ex.forEach(e=>{const s=SEED.find(x=>x.name===e.name);if(s)for(const k of["equip","how","mistakes"])if(e[k]==null)e[k]=s[k];if(e.equip==null)e.equip="Eigengewicht";delete e.pic;if(!e.how)e.how=[];if(!e.mistakes)e.mistakes=[]});
   if(!this.d.imp1){IMP.forEach(a=>{if(!this.d.ex.some(e=>e.name===a.name))this.d.ex.push({id:uid(),...a})});this.d.imp1=1}
   if(!this.d.imp2){this.d.ex.forEach(e=>{if(e.sides===undefined&&SIDES_RE.test(e.name))e.sides=true});this.d.imp2=1}
   this.d.ex.forEach(e=>{e.muscles=normMus(e.muscles)});this.save();this.saveChat()},
@@ -1149,7 +1150,7 @@ ${p.id?`<div class="grp"><button class="ir del" data-act="pdel" data-t="Plan lö
   {const dur=Math.max(1,p.d||1),fr=Math.max(0,Math.min(1,rem/dur)),t=$("#tmc"),f=$("#tfl");f.style.width=(fr*100).toFixed(1)+"%";const W=t.offsetWidth;if(W)f.firstChild.style.width=W+"px"}{const h=ui.tips(p,nx);if(ui.th!==h){ui.th=h;$("#tips").innerHTML=h}}
   {const e=Store.d.ex.find(x=>x.id===(p.t==="w"?p.x:nx&&nx.x)),id=e&&ui.hw(e)?e.id:0;const wk=id?id+(w?"1":"0"):0;if(ui.wrid!==wk){ui.wrid=wk;const L=id&&ui.last(id),g=id&&ui.sug(id),cu=id?ui.wcur(id):0;
    $("#wrun").innerHTML=id?`<div class="wt wc"><div class="wr"><button class="rbt" data-act="wstep" data-d="-0.5" aria-label="Weniger Gewicht">−</button><div class="wm"><span class="wl">${w?"Gewicht":"Gewicht für "+esc(e.name)}</span><output>${ui.kg(cu)}</output></div><button class="rbt p" data-act="wstep" data-d="0.5" aria-label="Mehr Gewicht">+</button></div><input type="range" min="0" max="120" step="0.5" value="${cu}" data-wid="${id}" hidden><div class="chs">${L?`<span class="chp">zuletzt ${ui.kg(L.v)}</span>`:""}${g&&g.v!==cu?`<button class="chp o" data-act="takeSug" data-id="${id}" title="${esc(g.why)}">Vorschlag ${ui.kg(g.v)}</button>`:""}</div></div>`:""}}
-  {const e2=!w&&nx?Store.d.ex.find(x=>x.id===nx.x):null,k=e2&&(e2.img||e2.pic)?e2.id:"",r=$("#rimg");r.hidden=!k;if(ui.rik!==k){ui.rik=k;r.innerHTML=k?(e2.pic?`<span class="rt2"><img src="px/${encodeURIComponent(e2.id)}" alt="" onerror="this.remove()"></span>`:`<span class="rt2"><img data-img="${esc(e2.img.id)}|0" alt=""></span>`):"";if(k&&!e2.pic)ui.imgHyd(r)}}
+  {const e2=!w&&nx?Store.d.ex.find(x=>x.id===nx.x):null,k=e2&&(e2.gif||e2.img)?e2.id:"",r=$("#rimg");r.hidden=!k;if(ui.rik!==k){ui.rik=k;r.innerHTML=k?(e2.gif?`<span class="rt2"><img src="${esc(e2.gif)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></span>`:`<span class="rt2"><img data-img="${esc(e2.img.id)}|0" alt=""></span>`):"";if(k&&!e2.gif)ui.imgHyd(r)}}
   $("#qs").hidden=p.t!=="p";{const pk=Eng.paused?1:0;if(ui.ppk!==pk){ui.ppk=pk;$("#pp").innerHTML=pk?IC_PLAY:IC_PAUSE;$("#pp").setAttribute("aria-label",pk?"Fortsetzen":"Pause")}}ui.paint()},
  routines(){const d=Store.d;$("#rhome").hidden=!!ui.pl;$("#pedit").hidden=!ui.pl;$("#rstar").innerHTML=IC_STAR;
   $("#rlist").innerHTML=d.routines.length?d.routines.map(r=>{const ids=r.exIds.filter(id=>d.ex.some(e=>e.id===id)),n=ids.length,mn=n?Math.max(1,Math.round(ui.tot(ids,r.ov||{},r.work,r.rest,r.rounds)/60)):0,bars="<i></i>".repeat(Math.min(n,12));
@@ -1477,7 +1478,7 @@ Object.assign(ui,{
   if(favs.length)h+=`<div class="sct row2"><span>Favoriten</span><button class="lnk" data-act="exOpen" data-t="f">Alle</button></div><div class="hs">`+favs.map(e=>`<button class="hc" data-act="editEx" data-id="${e.id}">${ui.gi(ui.mg(e)[0])}<b>${esc(e.name)}</b><small>${esc(ui.mg(e)[0]||"–")}</small></button>`).join("")+`</div>`;
   h+=`<div class="sct">Muskelgruppen</div><div class="tl">`+gs.map(g=>`<button class="tile" data-act="exOpen" data-t="g" data-v="${esc(g.n)}"><span class="tp">${ui.gi(g.n)}<span class="n">${g.c}</span></span><b>${esc(g.n)}</b></button>`).join("")+`</div>`;
   h+=`<div class="sct">Ausstattung</div><div class="grp"><button class="ir" data-act="exOpen" data-t="a"><span class="ik" style="background:#8e8e93">${IL}</span><span class="t">Alle Übungen</span><span class="v">${d.ex.length}</span><span class="ch">›</span></button>`+es.map(q=>{const c=EC[q]||["#8e8e93",IC_DB];return`<button class="ir" data-act="exOpen" data-t="e" data-v="${esc(q)}"><span class="ik" style="background:${c[0]}">${c[1]}</span><span class="t">${esc(q)}</span><span class="v">${em.get(q)}</span><span class="ch">›</span></button>`}).join("")+`</div>`;
-  {const o=d.ex.filter(e=>!e.img&&!e.pic).length;h+=`<div class="grp" style="margin-top:14px"><button class="ir cen acc" data-act="mtOpen">Bilder mit Nivo zuordnen${o?" ("+o+" offen)":""}</button><button class="ir cen acc" data-act="cvOpen" style="border-bottom:0">Bilder aus CSV-Datei importieren</button></div>`}
+  {const o=d.ex.filter(e=>!e.img&&!e.gif).length;h+=`<div class="grp" style="margin-top:14px"><button class="ir cen acc" data-act="mtOpen">Bilder mit Nivo zuordnen${o?" ("+o+" offen)":""}</button><button class="ir cen acc" data-act="cvOpen" style="border-bottom:0">Übungsliste aus CSV ersetzen</button></div>`}
   $("#exov").innerHTML=h},
  ex(){const d=Store.d,ed=!!ui.exe,l=ui.exl,m=!!ui.exm;$("#exhome").hidden=ed||!!l||m;$("#exlv").hidden=ed||!l||m;$("#exmt").hidden=ed||!m;$("#exed").hidden=!ed;
   if(ed){$("#exdel").hidden=!$("#eid").value;$("#exdelb").dataset.id=$("#eid").value;ui.swvis();ui.eptr();return}
@@ -1497,7 +1498,7 @@ Object.assign(ui,{
  lnr(k){const el=$(k==="how"?"#hwl":"#mil"),a=ui.ln[k],w=k==="how"?"Hinweis":"Fehler";
   el.innerHTML=a.map((t,i)=>`<div class="bl"><textarea rows="1" class="tai" data-ln="${k}" data-i="${i}" placeholder="${w}">${esc(t)}</textarea><button class="ldel" data-act="lnDel" data-k="${k}" data-i="${i}" aria-label="Entfernen">✕</button></div>`).join("")+`<button class="ir cen acc" data-act="lnAdd" data-k="${k}" style="border-bottom:0">+ ${w} hinzufügen</button>`;ui.lgrow()},
  lns(k){$(k==="how"?"#ehow":"#emis").value=ui.ln[k].map(x=>x.trim()).filter(Boolean).join("\n")},
- exx(){ui.lnl();ui.mgr();ui.exhd();ui.eptr();ui.eimr()}
+ exx(){ui.lnl();ui.mgr();ui.exhd();ui.eptr();ui.eimr();ui.exinf()}
 });
 Object.assign(A,{
  exOpen(b){ui.exl={t:b.dataset.t,v:b.dataset.v||""};ui.ex();$("#main").scrollTop=0},
@@ -1549,13 +1550,13 @@ Object.assign(ui,{
   catch(e){if(ui.exm===S)S.err=ui.ferr(e)}
   if(ui.exm===S){S.busy=false;S.items.forEach(it=>{if(it.st==="wait")it.st="none"});ui.mtr()}},
  axr(){const e=ui.axe;if(!e)return;$("#axt").textContent=e.name;
-  $("#axn").hidden=!!e.pic;$("#axp").className="axp"+((e.img&&(e.img.n||2)<2)||e.pic?" one":"");
-  $("#axp").innerHTML=e.pic?`<div class="axi wide"><img src="px/${encodeURIComponent(e.id)}" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>`:e.img?[0,1].slice(0,(e.img.n||2)>1?2:1).map(i=>`<div class="axi"><img data-img="${esc(e.img.id)}|${i}" alt=""><span>${i?"Ende":"Start"}</span></div>`).join(""):'<p class="mu" style="grid-column:1/-1;margin:0">Noch kein Bild. Im Editor kannst du mit Nivo eines zuordnen.</p>';
+  $("#axn").hidden=!!e.gif;$("#axp").className="axp"+((e.img&&(e.img.n||2)<2)||e.gif?" one":"");
+  $("#axp").innerHTML=e.gif?ui.gifh(e):e.img?[0,1].slice(0,(e.img.n||2)>1?2:1).map(i=>`<div class="axi"><img data-img="${esc(e.img.id)}|${i}" alt=""><span>${i?"Ende":"Start"}</span></div>`).join(""):'<p class="mu" style="grid-column:1/-1;margin:0">Noch kein Bild. Im Editor kannst du mit Nivo eines zuordnen.</p>';
   ui.imgHyd($("#axp"));
-  const T=["Hinweise","Fehler"].concat(e.video?["Video"]:[]),t=Math.min(ui.axt||0,T.length-1);
+  const cat=!!(e.pos||e.exec),T=(cat?["Position","Ausführung","Fehler"]:["Hinweise","Fehler"]).concat(e.video?["Video"]:[]),t=Math.min(ui.axt||0,T.length-1),nm=T[t];
   $("#axseg").innerHTML=T.map((x,k)=>`<button class="${k===t?"on":""}" data-act="axtab" data-i="${k}">${x}</button>`).join("");$("#axseg").style.margin="4px 0 8px";
-  const L=t===0?(e.how||[]):t===1?(e.mistakes||[]):[];
-  $("#axc").innerHTML=t===2?`<a class="lnk" href="${esc(e.video)}" target="_blank" rel="noopener">▶ Erklärvideo öffnen</a>`:(L.map(x=>`<div class="axl">${esc(x)}</div>`).join("")||`<p class="mu" style="margin:6px 0">${t===0?"Keine Hinweise hinterlegt.":"Keine Fehler hinterlegt."}</p>`)},
+  const L=nm==="Position"?ui.spl(e.pos):nm==="Ausführung"?ui.spl(e.exec):nm==="Hinweise"?(e.how||[]):nm==="Fehler"?(e.mistakes||[]):[];
+  $("#axc").innerHTML=(nm==="Video"?`<a class="lnk" href="${esc(e.video)}" target="_blank" rel="noopener">▶ Erklärvideo öffnen</a>`:(L.map(x=>`<div class="axl">${esc(x)}</div>`).join("")||`<p class="mu" style="margin:6px 0">${nm==="Fehler"?"Keine Fehler hinterlegt.":"Keine Angaben hinterlegt."}</p>`))+(e.page?`<a class="lnk" style="display:inline-block;margin:12px 0 2px" href="${esc(e.page)}" target="_blank" rel="noopener noreferrer">Mehr dazu ↗</a>`:"")},
  axOpen(id){const e=Store.d.ex.find(x=>x.id===id);if(!e)return;ui.axp=Eng.run&&!Eng.paused;if(ui.axp)Eng.pause();ui.axt=0;ui.axe=e;ui.axr();$("#ax").hidden=false},
  axClose(){if($("#ax").hidden)return;$("#ax").hidden=true;if(ui.axp&&Eng.run&&Eng.paused)Eng.pause();ui.axp=false;ui.axe=null}
 });
@@ -1569,7 +1570,7 @@ Object.assign(A,{
  eiAlt(){const S=ui.ei;if(!S||!S.cand)return;S.ci=(S.ci+1)%S.cand.length;ui.eimr()},
  eiOk(){const S=ui.ei;if(!S||!S.cand)return;const x=ui.fxm.get(S.cand[S.ci]);ui.ei={id:S.cand[S.ci],n:x?x.n:2,ok:true};ui.imgPre(ui.ei);ui.eimr()},
  eiRm(){ui.ei=null;ui.eimr()},
- mtOpen(){const d=Store.d,it=d.ex.filter(e=>!e.img&&!e.pic).map(e=>({id:e.id,cand:[],ci:0,st:"wait"}));if(!it.length){toast("Alle Übungen haben schon ein Bild.");return}
+ mtOpen(){const d=Store.d,it=d.ex.filter(e=>!e.img&&!e.gif).map(e=>({id:e.id,cand:[],ci:0,st:"wait"}));if(!it.length){toast("Alle Übungen haben schon ein Bild.");return}
   ui.exm={items:it,busy:true,err:""};ui.ex();$("#main").scrollTop=0;ui.mtRun()},
  mtClose(){ui.exm=null;ui.ex();$("#main").scrollTop=0},
  mtAlt(b){const it=ui.exm&&ui.exm.items[+b.dataset.i];if(!it)return;it.ci=(it.ci+1)%it.cand.length;ui.mtr()},
@@ -1597,60 +1598,60 @@ document.addEventListener("keydown",e=>{if(e.target.id==="cin"&&e.key==="Enter"&
 addEventListener("resize",()=>ui.aip());
 
 Object.assign(ui,{
- cvn(s){const st=new Set(["varianten","variante","mit","am","an","der","die","das","und","fuer","im","vom","von","dem","den","zur","zum","ohne"]);
-  return String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/\(.*?\)/g," ").replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(w=>w&&!st.has(w))},
- cvparse(t){t=String(t||"").replace(/^\uFEFF/,"");const out=[];
-  t.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;const d=l.includes(";")?";":",",i=l.lastIndexOf(d);if(i<1)return;
-   const n=l.slice(0,i).trim().replace(/^"|"$/g,"").trim(),u=l.slice(i+1).trim().replace(/^"|"$/g,"").trim();
-   if(n&&/^https?:\/\/\S+$/i.test(u))out.push({name:n,url:u})});
-  return out},
- cvmatch(rows){const ex=Store.d.ex.map(e=>({id:e.id,t:ui.cvn(e.name)})).filter(x=>x.t.length),used=new Set();
-  rows.forEach(r=>{const a=ui.cvn(r.name);let best=null,bs=0;
-   ex.forEach(e=>{if(used.has(e.id))return;const A=new Set(a),B=new Set(e.t),n=[...A].filter(x=>B.has(x)).length,u=new Set([...A,...B]).size,j=u?n/u:0,sub=n===Math.min(A.size,B.size)&&Math.min(A.size,B.size)>=2;
-    const sc=j>=0.5?j:0;if(sc>bs){bs=sc;best=e.id}});
-   r.sel=best?best:"skip";if(best)used.add(best);r.auto=!!best});
-  return rows},
- cvAsk(m){return new Promise((res,rej)=>{const c=navigator.serviceWorker&&navigator.serviceWorker.controller;if(!c){rej(new Error("nosw"));return}
-  const ch=new MessageChannel(),t=setTimeout(()=>rej(new Error("timeout")),40000);ch.port1.onmessage=e=>{clearTimeout(t);res(e.data)};c.postMessage(m,[ch.port2])})},
- cvim(id){return new Promise(r=>{const i=new Image();i.onload=()=>r(i.naturalWidth>0);i.onerror=()=>r(false);i.src="px/"+encodeURIComponent(id)+"?t="+Date.now()})},
- cvr(){const S=ui.cvs,el=$("#cvc");if(!S||!el)return;
-  if(S.st==="intro"){const n=Store.d.ex.filter(e=>e.pic).length;
-   el.innerHTML=`<p class="cvt">Wähle eine CSV-Datei mit zwei Spalten: Übungsname und Bildadresse (getrennt mit Semikolon oder Komma). Die Datei und die Bilder bleiben auf diesem Gerät und kommen nicht in die Datensicherung.</p><div class="cva"><button class="p" data-act="cvPick">CSV auswählen</button></div>`+(n?`<div class="cva"><button data-act="cvClear">Alle importierten Bilder löschen (${n})</button></div>`:"");return}
-  if(S.st==="review"){const opts=Store.d.ex.slice().sort((a,b)=>a.name.localeCompare(b.name,"de")).map(e=>`<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
-   const n=S.rows.filter(r=>r.sel!=="skip").length;
-   el.innerHTML=`<p class="cvt">${S.rows.length} Bilder gefunden, ${S.rows.filter(r=>r.auto).length} Übungen automatisch zugeordnet. Prüfe die Zuordnung. „Neue Übung“ legt die Übung mit dem Namen aus der Datei an.</p>`+S.rows.map((r,i)=>`<div class="cvr"><b>${esc(r.name)}</b><select data-pxi="${i}"><option value="skip"${r.sel==="skip"?" selected":""}>Überspringen</option><option value="new"${r.sel==="new"?" selected":""}>Neue Übung anlegen</option>`+opts.replace(`value="${r.sel}"`,`value="${r.sel}" selected`)+`</select></div>`).join("")+`<div class="cva"><button data-act="cvNewAll">Rest als neue Übungen</button><button class="p" data-act="cvGo"${n?"":" disabled"}>Bilder laden (${n})</button></div>`;return}
-  if(S.st==="load"){const p=S.tot?Math.round((S.done+S.fail)/S.tot*100):0;
-   el.innerHTML=`<p class="cvt">Bilder werden geladen. Lass die App geöffnet.</p><div class="cvb"><i style="width:${p}%"></i></div><p class="cvt" style="margin:0">${S.done+S.fail} von ${S.tot}${S.fail?" · "+S.fail+" fehlgeschlagen":""}</p><div class="cva"><button data-act="cvStop">Abbrechen</button></div>`;return}
+ cvparse(t){t=String(t||"").replace(/^\uFEFF/,"");const nl=t.indexOf("\n"),h=nl<0?t:t.slice(0,nl);
+  const cnt=c=>{let q=0,n=0;for(const ch of h){if(ch==='"')q^=1;else if(!q&&ch===c)n++}return n};
+  const dl=[";","\t",","].map(c=>[c,cnt(c)]).sort((x,y)=>y[1]-x[1])[0][0],R=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+   else if(c==='"')q=true;
+   else if(c===dl){r.push(f);f=""}
+   else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";if(r.some(x=>x.trim()))R.push(r);r=[]}
+   else f+=c}
+  if(f!==""||r.length){r.push(f);if(r.some(x=>x.trim()))R.push(r)}
+  if(R.length<2)return[];
+  const hd=R[0].map(x=>x.toLowerCase().replace(/[^a-zäöüß]/g,"")),fx=(...k)=>hd.findIndex(x=>k.some(y=>x.includes(y)));
+  let ix={n:fx("übung","uebung","name"),g:fx("gif"),p:fx("seiten"),m:fx("muskel"),k:fx("position"),b:fx("ausführung","ausfuehrung","bewegung"),f:fx("fehler")};
+  if(ix.n<0)ix.n=0;if(ix.g<0)ix.g=2;if(ix.p<0)ix.p=3;if(ix.m<0)ix.m=4;if(ix.k<0)ix.k=5;if(ix.b<0)ix.b=6;if(ix.f<0)ix.f=7;
+  const u=v=>{v=String(v||"").trim();return/^https:\/\/\S+$/i.test(v)?v:""},g=(row,i)=>String(row[i]||"").replace(/\s+/g," ").trim(),seen=new Set(),out=[];let skip=0;
+  R.slice(1).forEach(row=>{const n=g(row,ix.n);if(!n||seen.has(n.toLowerCase())){skip++;return}seen.add(n.toLowerCase());
+   out.push({name:n,gif:u(row[ix.g]),page:u(row[ix.p]),mtxt:g(row,ix.m),pos:g(row,ix.k),exec:g(row,ix.b),fe:g(row,ix.f)})});
+  out.skip=skip;return out},
+ spl(x){return String(x||"").split(";").map(v=>v.trim()).filter(Boolean)},
+ cvmus(x){const a=String(x||"").split(";")[0].replace(/\([^)]*\)/g,"").replace(/beinbizeps/gi,"Beinbeuger").replace(/^[^:,]*:\s*/,m=>/bauch|rumpf/i.test(m)?m.replace(/:\s*$/,", "):"");const k=new Set(normMus(a).split(", "));return GRP.filter(v=>k.has(v)).join(", ")},
+ cvmk(r){const eq="Eigengewicht";return{id:uid(),name:r.name,muscles:ui.cvmus(r.mtxt),notes:"",equip:eq,how:ui.spl(r.exec).slice(0,6),mistakes:ui.spl(r.fe).slice(0,8),start:0,time:0,sides:SIDES_RE.test(r.name),gif:r.gif||undefined,page:r.page||undefined,mtxt:r.mtxt||undefined,pos:r.pos||undefined,exec:r.exec||undefined}},
+ cvr(){const S=ui.cvs,el=$("#cvc");if(!S||!el)return;const d=Store.d;
+  if(S.st==="intro"){
+   el.innerHTML=`<p class="cvt">Wähle eine CSV-Datei (UTF-8, Semikolon oder Komma). Erwartet werden die Spalten Übung, GIF-Link, Seiten-Link, Muskelgruppe, Körperposition, Bewegungsausführung und Häufige Fehler. Die Datei und die Links bleiben auf diesem Gerät.</p><div class="cva"><button class="p" data-act="cvPick">CSV auswählen</button></div>`;return}
+  if(S.st==="review"){const w=S.rows.filter(r=>r.gif).length;
+   el.innerHTML=`<p class="cvt" style="margin-top:0"><b style="color:var(--tx)">${esc(S.fn)}</b></p>
+<div class="cvr"><b>${S.rows.length}</b> Übungen gefunden${S.rows.skip?` (${S.rows.skip} Zeilen ohne Namen oder doppelt übersprungen)`:""}</div>
+<div class="cvr"><b>${w}</b> mit GIF-Link${w<S.rows.length?`, ${S.rows.length-w} ohne`:""}</div>
+<div class="cvr">Aktuell in der App: <b>${d.ex.length}</b> Übungen, <b>${d.routines.length}</b> Pläne</div>
+<p class="cvt">Beim Ersetzen werden alle Übungen und alle Pläne gelöscht. Historie und gespeicherte Gewichte bleiben erhalten.</p>
+<div class="cva"><button data-act="cvBak">${S.bk?"Sicherung gespeichert ✓":"Sicherung speichern"}</button></div>
+<div class="cva"><button data-act="cvClose">Abbrechen</button><button class="p" data-act="cvGo">Alles ersetzen</button></div>`;return}
   if(S.st==="end"){
-   el.innerHTML=`<p class="cvt" style="color:var(--tx);font-size:16px">${S.done} Bilder gespeichert${S.fail?", "+S.fail+" fehlgeschlagen":""}.</p>`+(S.nosw?`<p class="cvt">Der Hintergrunddienst der App ist noch nicht aktiv. Öffne die App einmal neu und starte den Import dann erneut.</p>`:"")+(S.opq?`<p class="cvt">Die Quelle erlaubt kein direktes Auslesen. Die Bilder liegen im Zwischenspeicher des Geräts. Fehlen sie später, wiederhole den Import.</p>`:"")+`<div class="cva"><button class="p" data-act="cvClose">Fertig</button></div>`}},
- cvDone(){try{ui.ex()}catch(e){}},
- async cvRun(){const S=ui.cvs,d=Store.d;S.st="load";S.done=0;S.fail=0;S.opq=0;S.stop=false;const jobs=S.rows.filter(r=>r.sel!=="skip");S.tot=jobs.length;ui.cvr();
-  try{if(navigator.serviceWorker)await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(r,4000))])}catch(e){}
-  for(const r of jobs){if(ui.cvs!==S||S.stop)break;
-   let id=r.sel;if(id==="new"){const a=ui.addEx({name:r.name});id=a&&a.id}
-   if(!id){S.fail++;continue}
-   let ok=false;
-   try{const a=await ui.cvAsk({t:"px1",k:id,u:r.url});ok=!!(a&&a.ok);if(ok&&a.o)S.opq++}catch(e){if(e.message==="nosw"){S.nosw=true;break}}
-   if(ok)ok=await ui.cvim(id);
-   if(ok){const e=d.ex.find(x=>x.id===id);if(e)e.pic=1;S.done++}else S.fail++;
-   Store.save();ui.cvr();await new Promise(r=>setTimeout(r,120))}
-  if(ui.cvs!==S)return;S.st="end";Store.save();ui.cvr();ui.cvDone()}
+   el.innerHTML=`<p class="cvt" style="color:var(--tx);font-size:16px">${S.n} Übungen importiert. Alle Pläne wurden gelöscht.</p><p class="cvt">Die GIFs werden direkt von der Quelle geladen und brauchen Internet.</p><div class="cva"><button class="p" data-act="cvClose">Fertig</button></div>`}},
+ cvDone(){try{ui.exl=null;ui.exe=false;ui.ex()}catch(e){}},
+ exinf(){const el=$("#exinfo");if(!el)return;const e=Store.d.ex.find(x=>x.id===$("#eid").value);
+  if(!e||!(e.gif||e.pos||e.exec||e.mtxt)){el.innerHTML="";return}
+  const bl=(t,x)=>{const L=ui.spl(x);return L.length?`<div class="infh">${t}</div>`+L.map(v=>`<div class="infl">${esc(v)}</div>`).join(""):""};
+  el.innerHTML=(e.gif?ui.gifh(e):"")+bl("Muskelgruppe",e.mtxt)+bl("Körperposition",e.pos)+bl("Bewegungsausführung",e.exec)+bl("Häufige Fehler",(e.mistakes||[]).join(";"))+(e.page?`<a class="lnk" style="display:inline-block;margin:14px 0 4px" href="${esc(e.page)}" target="_blank" rel="noopener noreferrer">Mehr dazu ↗</a>`:"")},
+ gifh(e){return`<div class="axi wide gifb"><img src="${esc(e.gif)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('gerr');this.remove()"><div class="gfe">GIF konnte nicht geladen werden.${e.page?` <a href="${esc(e.page)}" target="_blank" rel="noopener noreferrer">Auf der Seite ansehen</a>`:""}</div></div>`}
 });
 Object.assign(A,{
  cvOpen(){ui.cvs={st:"intro",rows:[]};ui.cvr();$("#cvi").hidden=false},
- cvClose(){const S=ui.cvs;if(S)S.stop=true;$("#cvi").hidden=true;ui.cvs=null;ui.cvDone()},
+ cvClose(){ui.cvs=null;$("#cvi").hidden=true},
  cvPick(){$("#cvf").click()},
- cvNewAll(){const S=ui.cvs;if(!S)return;S.rows.forEach(r=>{if(r.sel==="skip")r.sel="new"});ui.cvr()},
- cvGo(){if(ui.cvs&&ui.cvs.st==="review")ui.cvRun()},
- cvStop(){if(ui.cvs)ui.cvs.stop=true},
- async cvClear(){if(!confirm("Alle importierten Bilder von diesem Gerät löschen?"))return;try{await ui.cvAsk({t:"pxclear"})}catch(e){}Store.d.ex.forEach(e=>{delete e.pic});Store.save();ui.cvr();ui.cvDone();toast("Bilder gelöscht")}
+ async cvBak(){const S=ui.cvs;if(!S)return;try{await A.backup();S.bk=true}catch(e){}ui.cvr()},
+ cvGo(){const S=ui.cvs,d=Store.d;if(!S||S.st!=="review")return;if(!confirm("Alle "+d.ex.length+" Übungen und "+d.routines.length+" Pläne löschen und durch "+S.rows.length+" neue Übungen ersetzen?"))return;
+  d.ex=S.rows.map(r=>ui.cvmk(r));d.routines=[];d.cfg.sel=[];d.cfg.ov={};
+  if(Eng.run)return;Store.save();ui.nvReset();S.n=d.ex.length;S.st="end";ui.cvr();ui.cvDone();try{ui.nvr()}catch(e){}}
 });
 $("#cvf").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f||!ui.cvs)return;
  let t="";try{t=await f.text()}catch(x){toast("Datei konnte nicht gelesen werden");return}
- const rows=ui.cvparse(t);if(!rows.length){toast("Keine Zeilen mit Name und Bildadresse gefunden");return}
- ui.cvs.rows=ui.cvmatch(rows);ui.cvs.st="review";ui.cvr()});
-$("#cvc").addEventListener("change",e=>{const b=e.target.closest("select[data-pxi]");if(!b||!ui.cvs)return;const r=ui.cvs.rows[+b.dataset.pxi];if(r){r.sel=b.value;r.auto=false}
- const g=document.querySelector("#cvc .cva .p");if(g){const n=ui.cvs.rows.filter(x=>x.sel!=="skip").length;g.textContent="Bilder laden ("+n+")";g.disabled=!n}});
+ const rows=ui.cvparse(t);if(!rows.length){toast("Keine Übungen in der Datei gefunden");return}
+ ui.cvs.rows=rows;ui.cvs.fn=f.name;ui.cvs.bk=false;ui.cvs.st="review";ui.cvr()});
 Store.load().then(()=>{ui.tm();ui.accReset();try{new MutationObserver(()=>ui.accr()).observe($("#est"),{childList:true,characterData:true,subtree:true});const cr=$("#car"),dt=document.querySelectorAll("#pgd i");cr.addEventListener("scroll",()=>{const k=cr.children[0],w=k.offsetWidth+10,i=Math.max(0,Math.min(dt.length-1,Math.round(cr.scrollLeft/w)));dt.forEach((d,j)=>d.classList.toggle("on",j===i))},{passive:true})}catch(e){}ui.sync();ui.vcheck();ui.resume()});
 const SPH='<div class="spc"><svg viewBox="-40 -40 80 80" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M-20 22V-14M-20 -14L20 22M20 22V-14"/><path class="sp" d="M21 -39Q21 -29 31 -29Q21 -29 21 -19Q21 -29 11 -29Q21 -29 21 -39Z" fill="#fff" stroke="none"/></svg><div class="spn">nivo</div><div class="spt">Ich bin dein Coach.</div></div><div class="spb"><i></i></div>';
 function endSplash(sp,force){sp.classList.add("out");setTimeout(()=>sp.remove(),450);if(force)return;try{if(Eng.run)return;ui.tab("timer");ui.nvr();if(!ui.nv)ui.nvRun(0)}catch(e){}}

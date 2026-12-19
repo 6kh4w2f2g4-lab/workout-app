@@ -69,8 +69,15 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - „Trainingsplan erstellen“: drei aufklappbare Schritte (1 Ablauf, 2 Übungen, 3 Dein Training) mit Kurzfassung und grünem Häkchen. Es ist immer nur ein Schritt offen. Nach „Zum Start“ von Nivo oder mit schon gewählten Übungen ist „Dein Training“ offen.
 - Volumen = Gewicht × Durchgänge, nur für Übungen mit eingetragenem Gewicht.
 
-## v4.0
+## v4.0 (ersetzt durch v4.1)
 - Übungen: „Bilder aus CSV-Datei importieren“. Die CSV hat zwei Spalten (Übungsname, Bildadresse). Die App ordnet Namen vorhandenen Übungen zu (änderbar, auch „Neue Übung anlegen“), lädt die Bilder einmal und speichert sie im Zwischenspeicher des Geräts.
 - Die Datei und die Adressen bleiben auf dem Gerät. Im Code und im Repo steht keine Bildquelle. Die Bilder sind nicht in der Datensicherung.
 - Die Bilder erscheinen unter „Ausführung ansehen“ und bei der nächsten Übung im Training. Importierte Bilder lassen sich im Importfenster wieder löschen.
 - Technisch: Der Hintergrunddienst (sw.js) lädt die Bilder und liefert sie unter ./px/… aus. Erlaubt die Quelle kein Auslesen (CORS), wird die Antwort unlesbar gespeichert. Dafür steht in der Sicherheitsregel img-src jetzt „https:“.
+
+## v4.1
+- Übungen: „Übungsliste aus CSV ersetzen“ ersetzt den Bildimport aus v4.0. Die CSV (UTF-8, Semikolon oder Komma) braucht die Spalten Übung, GIF-Link, Seiten-Link, Muskelgruppe, Körperposition, Bewegungsausführung und Häufige Fehler. Die Spalten werden an der Kopfzeile erkannt, Anführungszeichen, Kommas und Zeilenumbrüche in Zellen sind erlaubt.
+- Vor dem Ersetzen zeigt die App die Zahlen (gefunden, mit GIF-Link, aktuell vorhanden) und bietet „Sicherung speichern“ an. „Alles ersetzen“ löscht alle Übungen und alle Pläne. Historie und gespeicherte Gewichte bleiben.
+- Das GIF wird direkt von der Adresse geladen (Internet nötig) und nicht gespeichert. Lässt es sich nicht laden, zeigt die App einen Hinweis und den Link zur Seite.
+- Übung: GIF oben, darunter Muskelgruppe, Körperposition, Bewegungsausführung und Häufige Fehler sowie „Mehr dazu“. In „Ausführung ansehen“ gibt es die Reiter Position, Ausführung und Fehler.
+- Die Datei und die Links liegen nur auf dem Gerät, nicht im Repo. Die Zwischenspeicher-Technik aus v4.0 ist entfernt.
