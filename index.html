@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Nivo</title>
-<meta name="app-version" content="4.1">
+<meta name="app-version" content="4.2">
 <style>
 :root{--bg:#f3f4f6;--card:#fff;--tx:#14161a;--mu:#6b7280;--ac:#e8590c;--rs:#1c7ed6;--bd:#e2e4e8;color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0f12;--card:#1a1c21;--tx:#f1f2f4;--mu:#9aa0aa;--ac:#ff7a33;--rs:#4dabf7;--bd:#2a2d34;color-scheme:dark}}
@@ -135,7 +135,7 @@ nav button{border-radius:26px}nav button.on{background:rgba(232,89,12,.92)}
 .nvc.ld::before{content:"";position:absolute;inset:-1.5px;border-radius:19.5px;padding:1.5px;background:conic-gradient(from var(--nva),#FFE0C7,#E8590C 22%,#FF7AB6 48%,#FFB347 74%,#FFE0C7);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:nvsp 3.2s linear infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.nvc.ld::before{animation:none}}
 
-.axi.wide{aspect-ratio:16/9}.gifb{margin:10px 0 4px}.gifb img{object-fit:contain;background:#fff}.gifb .gfe{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13px;color:var(--mu);flex-direction:column;gap:4px}.gifb.gerr .gfe{display:flex}.gifb.gerr{aspect-ratio:auto;min-height:72px}.gfe a{color:var(--ac)}.infh{color:var(--ac);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 4px}.infl{font-size:15px;line-height:1.45;padding:2px 0}.axi.noimg{display:none}
+.axi.wide{aspect-ratio:16/9}.gifb{margin:10px 0 4px;aspect-ratio:auto!important}.axi.gifb img{object-fit:contain;height:auto;max-height:55vh;background:#fff}.gfe small{font-size:11px;opacity:.8;word-break:break-all}.gifb .gfe{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:13px;color:var(--mu);flex-direction:column;gap:4px}.gifb.gerr .gfe{display:flex}.gifb.gerr{min-height:72px}.gfe a{color:var(--ac)}.infh{color:var(--ac);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:16px 0 4px}.infl{font-size:15px;line-height:1.45;padding:2px 0}.axi.noimg{display:none}
 .cvr{padding:10px 0;border-bottom:1px solid var(--bd)}.cvr:last-child{border:0}.cvr b{font-size:14px;font-weight:600}.cvr select{margin-top:6px;padding:8px}
 .cvb{height:8px;border-radius:4px;background:rgba(120,120,128,.2);overflow:hidden;margin:12px 0 6px}.cvb i{display:block;height:100%;background:var(--ac);border-radius:4px;transition:width .2s}
 .cvt{font-size:14px;line-height:1.45;color:var(--mu);margin:8px 0}
@@ -678,7 +678,7 @@ const EXT={
 'Burpees':{how:['Hände schulterbreit aufsetzen, Füße zurück in die Plank-Position springen','Körper gerade halten, Brust kurz zum Boden (optional Liegestütz)','Füße kraftvoll zu den Händen springen, Rücken lang','Oben explosiv hochspringen, Arme über den Kopf','Weich in den Knien landen'],mistakes:['Hohlkreuz in der Plank-Position','Runder Rücken beim Heranspringen der Füße','Landung mit durchgestreckten Knien oder zu hastig ohne Technik']},
 'Mountain Climbers':{how:['Hochstütz: Hände unter den Schultern, Körper in einer Linie','Knie abwechselnd schnell Richtung Brust ziehen','Hüfte auf Höhe halten, Core fest','Arme gestreckt, Schultern über den Händen','Gleichmäßig atmen'],mistakes:['Hüfte wippt hoch oder hängt durch','Knie kommen nicht weit genug nach vorn','Hände rutschen nach vorn, Schultern sacken ein']}};
 const SEED=SEED0.map(s=>({name:s[0],muscles:s[1],notes:s[2],equip:'Eigengewicht',...EXT[s[0]]}));
-const APP_VER="4.1";
+const APP_VER="4.2";
 const TN={timer:"Start",routines:"Pläne",ex:"Übungen",ai:"Nivo",settings:"Einstellungen",log:"Historie",chatlog:"Log",progress:"Fortschritt",backup:"Datensicherung",setyou:"Über dich",setcoach:"Nivo",setmem:"Nivo-Gedächtnis",setvoice:"Stimme",setfont:"Schriftgröße"};
 const IC_DB='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><rect x="148" y="230" width="214" height="56"/><rect x="88" y="112" width="60" height="288" rx="30"/><rect x="362" y="112" width="60" height="288" rx="30"/><rect x="28" y="158" width="48" height="198" rx="24"/><rect x="436" y="158" width="48" height="198" rx="24"/></svg>';
 const IC_PAUSE='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',IC_PLAY='<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.4-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>',IC_SKIP='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a1 1 0 0 0 1.5.86l8.6-5.8a1 1 0 0 0 0-1.72L6.5 5.34A1 1 0 0 0 5 6.2z"/><rect x="17" y="5.5" width="2.6" height="13" rx="1.2"/></svg>',IC_STOP='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>';
@@ -1637,7 +1637,12 @@ Object.assign(ui,{
   if(!e||!(e.gif||e.pos||e.exec||e.mtxt)){el.innerHTML="";return}
   const bl=(t,x)=>{const L=ui.spl(x);return L.length?`<div class="infh">${t}</div>`+L.map(v=>`<div class="infl">${esc(v)}</div>`).join(""):""};
   el.innerHTML=(e.gif?ui.gifh(e):"")+bl("Muskelgruppe",e.mtxt)+bl("Körperposition",e.pos)+bl("Bewegungsausführung",e.exec)+bl("Häufige Fehler",(e.mistakes||[]).join(";"))+(e.page?`<a class="lnk" style="display:inline-block;margin:14px 0 4px" href="${esc(e.page)}" target="_blank" rel="noopener noreferrer">Mehr dazu ↗</a>`:"")},
- gifh(e){return`<div class="axi wide gifb"><img src="${esc(e.gif)}" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('gerr');this.remove()"><div class="gfe">GIF konnte nicht geladen werden.${e.page?` <a href="${esc(e.page)}" target="_blank" rel="noopener noreferrer">Auf der Seite ansehen</a>`:""}</div></div>`}
+ gifh(e){return`<div class="axi gifb"><img src="${esc(e.gif)}" alt="" referrerpolicy="no-referrer" data-s="0" data-id="${esc(e.id)}" onerror="ui.gerr(this)"><div class="gfe"></div></div>`},
+ gerr(im){const e=Store.d.ex.find(x=>x.id===im.dataset.id),st=+im.dataset.s||0,box=im.parentNode;if(!e)return;
+  if(st===0){im.dataset.s=1;im.removeAttribute("referrerpolicy");im.referrerPolicy="strict-origin-when-cross-origin";im.src=e.gif+(e.gif.includes("?")?"&":"?")+"r=1";return}
+  if(st===1&&/\.gif$/i.test(e.gif)){im.dataset.s=2;im.referrerPolicy="no-referrer";im.src=e.gif.replace(/\.gif$/i,"-1280x720.webp");return}
+  const sl=decodeURIComponent((e.gif.split("?")[0].split("/").pop()||"")).slice(0,60);
+  box.classList.add("gerr");im.remove();box.querySelector(".gfe").innerHTML=`GIF konnte nicht geladen werden.<small>${esc(sl)}</small>${e.page?`<a href="${esc(e.page)}" target="_blank" rel="noopener noreferrer">Auf der Seite ansehen</a>`:""}`},
 });
 Object.assign(A,{
  cvOpen(){ui.cvs={st:"intro",rows:[]};ui.cvr();$("#cvi").hidden=false},
