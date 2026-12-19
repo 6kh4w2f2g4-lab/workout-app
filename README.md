@@ -62,3 +62,15 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 ## v3.8
 - Übungsmodus neu: Zeit als großer Balken (läuft leer), Runde/Übung als Punkte, nächste Übung größer, Gewicht als Karte mit großen −/+ und Chips „zuletzt“ und „Vorschlag“.
 - Nivo-Zugang: orangefarbenes Logo oben rechts auf Start und in den Plänen.
+
+## v3.9
+- Start-Tab: Wochenkarte kompakter (kleiner Ring, „3 von 4 Trainings“, Vergleich zur Vorwoche, Serie, Wochentage) mit Zeit, Übungen und Volumen. Wischbar: Muskelgruppen, Verlauf (8 Wochen) und Rekorde, Punkte zeigen die Karte an.
+- „Nivo empfiehlt heute“: gleiche Größe wie bisher, dünner leuchtender Rahmen solange Nivo überlegt.
+- „Trainingsplan erstellen“: drei aufklappbare Schritte (1 Ablauf, 2 Übungen, 3 Dein Training) mit Kurzfassung und grünem Häkchen. Es ist immer nur ein Schritt offen. Nach „Zum Start“ von Nivo oder mit schon gewählten Übungen ist „Dein Training“ offen.
+- Volumen = Gewicht × Durchgänge, nur für Übungen mit eingetragenem Gewicht.
+
+## v4.0
+- Übungen: „Bilder aus CSV-Datei importieren“. Die CSV hat zwei Spalten (Übungsname, Bildadresse). Die App ordnet Namen vorhandenen Übungen zu (änderbar, auch „Neue Übung anlegen“), lädt die Bilder einmal und speichert sie im Zwischenspeicher des Geräts.
+- Die Datei und die Adressen bleiben auf dem Gerät. Im Code und im Repo steht keine Bildquelle. Die Bilder sind nicht in der Datensicherung.
+- Die Bilder erscheinen unter „Ausführung ansehen“ und bei der nächsten Übung im Training. Importierte Bilder lassen sich im Importfenster wieder löschen.
+- Technisch: Der Hintergrunddienst (sw.js) lädt die Bilder und liefert sie unter ./px/… aus. Erlaubt die Quelle kein Auslesen (CORS), wird die Antwort unlesbar gespeichert. Dafür steht in der Sicherheitsregel img-src jetzt „https:“.
