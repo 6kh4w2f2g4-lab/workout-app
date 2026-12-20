@@ -123,3 +123,13 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Native Übergänge: Unterseiten schieben sich herein, Zurück schiebt sie heraus, Tabs blenden über. Wischen vom linken Rand geht zurück.
 - Sheets federn hoch, lassen sich nach unten wegziehen, der Hintergrund wird kleiner.
 - Knöpfe reagieren schon beim Berühren.
+
+## v5.7
+- Fehler behoben: Chat blieb bei Google-Fehlern hängen; doppelte Zurück-Wischgeste; Gewicht-Plus über 60 kg; umbenannte Übungen verloren ihre Historie; Nivo-Gedächtnis konnte durch eine leere Antwort gelöscht werden; Chat-Pläne ließen sich mehrfach speichern.
+- Plan- und Übungseditor fragen beim Verlassen nach, wenn etwas ungesichert ist.
+- Start-Tab zeigt die Wochen-Serie; Wochenziel ist immer gesetzt (Standard 3).
+- Historie → Details als Unterseite mit Zurück; Knopf "Fertig".
+- Löschen von Plan, Übung, Eintrag und ganzer Historie mit Rückgängig.
+- Pläne von Nivo werden erst mit "Zum Start" übernommen; Hinweis, wenn ein gewählter Plan beim Start geändert wird.
+- Abgebrochene Trainings zählen erst ab 5 Minuten für Wochenziel, Level und Trophäen.
+- Einheitliche Texte: "Sek.", "Min.", "Sätze", "Weiter trainieren". Ungenutzter Code entfernt.
