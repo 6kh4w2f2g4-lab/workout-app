@@ -117,3 +117,9 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Plan bearbeiten nutzt dieselbe Liste wie "Dein Training": Griff zum Sortieren, Vorschaubild öffnet die Ausführung, Zeit antippen, nach links wischen zum Entfernen.
 - "Übung hinzufügen" zeigt alle Übungen; ein Haken lässt sich per Tipp wieder abwählen (Start-Tab und Plan-Editor).
 - Übungs-Editor (Reiter Anleitung): neues Feld "Bild-Link" für direkte Bild-/GIF-Links mit Vorschau. Der Link wird nur auf dem Gerät gespeichert.
+
+## v5.6
+- Schnellerer Start: Die App lädt aus dem Gerätespeicher statt bei jedem Start aus dem Netz; Updates werden im Hintergrund geholt ("Neue Version verfügbar"). Willkommensbild nur noch so lange wie nötig, nach dem Zurückkehren erst nach 30 Minuten.
+- Native Übergänge: Unterseiten schieben sich herein, Zurück schiebt sie heraus, Tabs blenden über. Wischen vom linken Rand geht zurück.
+- Sheets federn hoch, lassen sich nach unten wegziehen, der Hintergrund wird kleiner.
+- Knöpfe reagieren schon beim Berühren.
