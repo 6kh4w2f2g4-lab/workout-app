@@ -133,3 +133,10 @@ App heißt jetzt Nivo: neues Logo und Icon, Splash beim ersten Öffnen am Tag mi
 - Pläne von Nivo werden erst mit "Zum Start" übernommen; Hinweis, wenn ein gewählter Plan beim Start geändert wird.
 - Abgebrochene Trainings zählen erst ab 5 Minuten für Wochenziel, Level und Trophäen.
 - Einheitliche Texte: "Sek.", "Min.", "Sätze", "Weiter trainieren". Ungenutzter Code entfernt.
+
+## v5.9
+- Neue Zusammenfassung nach dem Training: Bilanz (Dauer, Sätze, Übungen, Volumen), Punkte und Level, Übungsliste. Antippen öffnet ein Sheet für Gewicht und Bewertung; das Gewicht lässt sich nachträglich ändern (bei frischen Trainings auch als Startgewicht fürs nächste Mal).
+- Muskelgruppen: Ringkarte als erste Karte auf dem Start-Tab. Eine Muskelgruppe zählt pro Woche (Mo–So) ab 2 Übungen. +15 Punkte je Muskelgruppe, +50 wenn alle sechs trainiert sind, Trophäe "Ganzkörper", Animation "Woche komplett".
+- Goldener Nivo-Joker: gibt es für eine komplette Woche (höchstens 2 auf Vorrat), einlösbar als Ruhetag (zählt als ein Training fürs Wochenziel, einmal pro Woche). Ersetzt den bisherigen Quartals-Joker.
+- Push-Mitteilungen über einen eigenen Cloudflare-Worker (Einstellungen → Mitteilungen). Die Worker-Adresse wird nur auf dem Gerät gespeichert. Der Worker-Code liegt nicht in diesem Repo.
+- Überall "Muskelgruppen" statt "Kategorien".
